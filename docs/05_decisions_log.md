@@ -132,3 +132,18 @@ Approval type: **G** = group meeting · **R** = lane reviewer in chat (see `04_a
 | Q-E-37 | 3 Dec 2026 | CP1-E2 | port105 spikes / 2024 cutoff | Do not single out port105. Re-run the >= 1 call/day (2024) cutoff for ALL ports with D-06b outlier days (|robust z| > 4) excluded. Show which ports change status. Do not change dim_port.csv yet. | Fatima | R |
 | E-R1 | 3 Dec 2026 | CP1-E2 | Rules for the date questions | Use the date the event took effect for shipping, in Gulf local time. Prefer primary official sources (IMO, UKMTO/JMIC, governments) over news reports. | Saneha | R |
 | E-R2 | 3 Dec 2026 | CP1-E2 | Phase boundaries | Phase boundaries only at high-confidence events. | Saneha | R |
+| E-CLOCK | 3 Dec 2026 | CP1-E2 | Meaning of 'Gulf local time' | "Gulf local time" = Gulf Standard Time (UAE/Oman, UTC+4) for all event dates. | Saneha | R |
+| Q-E-24 | 3 Dec 2026 | CP1-E2 | Final event list | D. Final events (17): E01, E02, E04, E05, E06, E07, E08, E09, E10, E13, E15, E16, E17, E18, E19, E20, E22. Keep confidence and flags in the file. | Saneha | R |
+| Q-E-25 | 3 Dec 2026 | CP1-E2 | MoU date (E15) | A (18 Jun). | Saneha | R |
+| Q-E-26 | 3 Dec 2026 | CP1-E2 | Breakdown date | E19 stays an event on 8 Jul; the phase boundary uses E20. | Saneha | R |
+| Q-E-27 | 3 Dec 2026 | CP1-E2 | PGSA date (E13) | A (5 May; note "officially launched 18 May"; stays medium). | Saneha | R |
+| Q-E-28 | 3 Dec 2026 | CP1-E2 | Ceasefire date (E07) | A (8 Apr). | Saneha | R |
+| Q-E-29 | 3 Dec 2026 | CP1-E2 | Salalah strike date (E05) | A (11 Mar). | Saneha | R |
+| Q-E-30 | 3 Dec 2026 | CP1-E2 | First blacklist date (E22) | A (23 Aug). | Saneha | R |
+| Q-E-31 | 3 Dec 2026 | CP1-E2 | Mine-clearance statement (E23) | C (drop E23). | Saneha | R |
+| Q-E-32 | 3 Dec 2026 | CP1-E2 | Karachi record (E11) | C (E11 is not an event; Lane D's official monthly data covers it). | Saneha | R |
+| Q-E-33 | 3 Dec 2026 | CP1-E2 | Blockade end (E16) | A (18 Jun). | Saneha | R |
+| Q-E-34 | 3 Dec 2026 | CP1-E2 | crisis_phase boundaries | B in Gulf Standard Time: E20 = 15 Jul. Phases: Pre-war (< 28 Feb 2026), Shock 28 Feb-12 Apr, Blockade 13 Apr-17 Jun, MoU window 18 Jun-14 Jul, Renewed conflict 15 Jul-27 Nov. Expected days 44/66/27/136. | Saneha | R |
+| Q-E-36 | 3 Dec 2026 | CP1-E2 | Dependence note | Accept the note. Taiwan's reason = LNG dependence (no crude figure needed). | Saneha | R |
+| Q-E-37 (apply) | 3 Dec 2026 | CP1-E2 | Cutoff rule | Apply: the >= 1 call/day (2024) cutoff is computed with D-06b outlier days (\|robust z\| > 4, per port and year) excluded, for all ports. port105 drops out; dim_port.csv has 70 ports. | Fatima | R |
+| E-Q37-result | 3 Dec 2026 | CP1-E2 | Re-run result (scripts/E12_cutoff_rerun.py; reports/checkpoints/CP1-E1_rerun_Q-E-37.csv) | 155 downloaded ports, 114 inside zone boxes: passing zone ports 56 -> 55. Only status change: port105 Bandar-E Pars Terminal (IRN, Z1), 2024 average 1.62 -> 0.71 (9 days excluded). No fail -> pass; 13 controls still pass; context-only ports unchanged. Where MAD = 0 (55 ports, none passing) no day is flagged. Only the 155 downloaded ports were recalculated. | Fatima (rule); result recorded by agent | R |

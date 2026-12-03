@@ -1,5 +1,4 @@
 port_id,portname_raw,port_name_std,country,ISO3,lat,lon,zone,inside_hormuz,control_group,context_only,label_note,dist_hormuz_km
-port105,Bandar-E Pars Terminal,Bandar-E Pars Terminal,Iran,IRN,27.56361956,52.51242998,Z1,True,False,False,,453.4
 port106,Bandar Shahid Rajaee,Bandar Shahid Rajaee,Iran,IRN,27.13960482,56.06282679,Z1,True,False,False,,122.7
 port107,Bandar Abbas,Bandar Abbas,Iran,IRN,27.14750008,56.20294512,Z1,True,False,True,Context only: below 1 call/day in 2024; raw counts only; on the Strait (D-02),114.9
 port108,Bandar Khomeini,Bandar Khomeini,Iran,IRN,30.4356647,49.06761425,Z1,True,False,False,,890.2

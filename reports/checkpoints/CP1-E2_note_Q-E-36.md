@@ -1,6 +1,6 @@
 # Report note: Gulf crude/LNG dependence (Q-E-22, Q-E-36)
 
-Draft for the report notes. The figures use different bases and years; do not add or compare them directly.
+Accepted by Saneha (Q-E-36). The figures use different bases and years; do not add or compare them directly.
 
 | Country | What the source says | Source |
 |---|---|---|
@@ -10,7 +10,9 @@ Draft for the report notes. The figures use different bases and years; do not ad
 | Taiwan | One third of its LNG passes through the Strait (expert quoted). Not covered by the IEA factsheet; no crude figure found | Zero Carbon Analytics briefing |
 | Singapore | Dependence on Middle Eastern oil rose to more than 70% in 2025 from about 50% in 2024, after an Exxon Mobil refinery expansion. Not named in the IEA factsheet (within "Other Asia", 6.2 mb/d crude) | Reuters via Baird Maritime, 4 Mar 2026 |
 
-Gaps: no Taiwan crude figure; no Singapore or Taiwan figure from an official source. The Singapore figure is a news report, and a
+Taiwan's reason is LNG dependence; a crude figure is not needed (Q-E-36).
+
+Gaps: no Singapore or Taiwan figure from an official source. The Singapore figure is a news report, and a
 Singapore source was found, so the fallback wording "refining and bunkering hub" was not needed.
 
 Sources:

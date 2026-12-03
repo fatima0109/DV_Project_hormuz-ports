@@ -36,3 +36,7 @@
 | 2026-12-03 15:55 | scripts/E09_build_events_candidates.py | data/raw/events/sources/ | data/raw/events/events_candidates.csv | 24 | candidates only; S-E 9, extra 15; date disagreement 8; all quotes verified verbatim |
 | 2026-12-03 15:56 | scripts/E12_cutoff_rerun.py | laneE_calls_* (2024) | reports/checkpoints/CP1-E1_rerun_Q-E-37.csv | 155 | zone ports pass 56 -> 55; 1 change; dim_port unchanged |
 | 2026-12-03 15:56 | scripts/E09 (Q-E-35, Q-E-36) | saved pages | events_candidates.csv, CP1-E2_note_Q-E-36.md | 24 | Wikipedia removed as source on E03,E05,E12,E13,E16,E19; confidence high 14 medium 10; CORRECTION: first CP1-E2 reply said high 8 / medium 16, the file then had 12 / 12 |
+| 2026-12-03 16:11 | manual | user answers (CP1-E2) | docs/05_decisions_log.md | 15 | logged E-CLOCK, Q-E-24..34, Q-E-36, Q-E-37 (apply) as type R, plus re-run result row |
+| 2026-12-03 16:13 | scripts/E14_write_events_final.py | events_candidates.csv + CP1-E2 answers | data/raw/events/events_final.csv, crisis_phase.csv | 24 -> 17; phases 5 | Q-E-24 D list; E20 = 15 Jul GST; days 44/66/27/136 |
+| 2026-12-03 16:14 | scripts/E13_apply_cutoff.py | data/clean/dim_port.csv + CP1-E1_rerun_Q-E-37.csv | data/clean/dim_port.csv | 71 -> 70 | removed port105 (Q-E-37); sha256 3f153865222b -> 2d69a3029b30 |
+| 2026-12-03 16:15 | scripts/E15_checkpoint_E2_final.py | events_final.csv, crisis_phase.csv, dim_port.csv, sources/ | reports/checkpoints/CP1-E2.html | 17 events; 70 ports | final state; all checks PASS; no open CP1-E2 questions; Gwadar pending Munazza |

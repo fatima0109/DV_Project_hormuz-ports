@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{CP_ID}} · {{LANE}} · Checkpoint</title>
+<!--
+  HOW AGENTS USE THIS TEMPLATE
+  - Replace every {{PLACEHOLDER}}. Keep all sections; write "None" if empty.
+  - Charts: save matplotlib figures as PNG, embed as <img src="data:image/png;base64,...">
+  - Tables: pandas DataFrame.to_html(classes="t", index=False), head(10) and tail(10).
+  - One self-contained file. No external CSS/JS.
+-->
+<style>
+  body{font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;max-width:1150px;margin:24px auto;padding:0 16px;color:#1b1f24}
+  h1{font-size:22px;margin:0} h2{font-size:18px;border-bottom:2px solid #e4e7eb;padding-bottom:4px;margin-top:32px}
+  .meta{color:#57606a;font-size:13px}
+  .stop{background:#fff4e5;border:2px solid #e8a33d;padding:12px 16px;border-radius:8px;font-weight:600}
+  .ok{color:#1a7f37;font-weight:600}.bad{color:#cf222e;font-weight:600}
+  table.t{border-collapse:collapse;font-size:12.5px;margin:8px 0;width:100%}
+  table.t th,table.t td{border:1px solid #d0d7de;padding:4px 6px;text-align:left;vertical-align:top}
+  table.t th{background:#f6f8fa}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  img{max-width:100%;border:1px solid #e4e7eb}
+  .q{border-left:4px solid #0969da;background:#f6f8fa;padding:8px 12px;margin:12px 0}
+  code{background:#f6f8fa;padding:1px 4px}
+</style>
+</head>
+<body>
+
+<h1>{{CP_ID}} · {{TITLE}}</h1>
+<p class="meta">Lane {{LANE}} · Agent {{MODEL}} · Generated {{UTC_TIME}} · Scripts: <code>{{SCRIPTS}}</code> · Reviewer: {{REVIEWER}}</p>
+
+<div class="stop">⏸ STOPPED: waiting for approval. Nothing below has been applied unless marked "DONE".</div>
+
+<h2>1. What I did (≤ 5 bullets)</h2>
+<ul>{{WHAT_I_DID}}</ul>
+
+<h2>2. Numbers at a glance</h2>
+<table class="t">
+  <tr><th>Item</th><th>Value</th><th>Expected</th><th>Status</th></tr>
+  {{KEY_NUMBERS_ROWS}}  <!-- e.g. rows in / rows out / missing % / duplicates -->
+</table>
+
+<h2>3. Integrity checks</h2>
+<table class="t">
+  <tr><th>#</th><th>Check</th><th>Result</th><th>Details</th></tr>
+  {{CHECK_ROWS}}  <!-- use <span class="ok">PASS</span> / <span class="bad">FAIL</span> -->
+</table>
+
+<h2>4. Pictures</h2>
+<!-- Every chart: title, the image, then 2 lines: what it shows / why it matters for a decision -->
+{{FIGURES}}
+
+<h2>5. Data samples</h2>
+<h3>First 10 rows</h3>{{HEAD_TABLE}}
+<h3>Last 10 rows</h3>{{TAIL_TABLE}}
+<h3>Column profile</h3>{{PROFILE_TABLE}} <!-- column, dtype, % missing, distinct, min, max, top values -->
+
+<h2>6. For PDF extraction only: source vs extracted</h2>
+<div class="grid">{{PDF_SIDE_BY_SIDE}}</div>
+
+<h2>7. Problems / surprises</h2>
+<ul>{{PROBLEMS}}</ul>
+
+<h2>8. Open questions (decisions needed)</h2>
+<!-- Repeat this block per question -->
+<div class="q">
+  <b>Q-{{LANE}}-1: {{QUESTION}}</b><br>
+  Option A: {{A}} → rows affected: {{A_ROWS}}; example: {{A_EX}}<br>
+  Option B: {{B}} → rows affected: {{B_ROWS}}; example: {{B_EX}}<br>
+  Option C: {{C}} (if any)<br>
+  <i>Agent's suggestion (NOT applied): {{SUGGESTION}} because {{REASON}}</i><br>
+  Status: <b>WAITING</b>
+</div>
+
+<h2>9. What I will do after approval</h2>
+<ol>{{NEXT_STEPS}}</ol>
+
+<h2>10. Files written</h2>
+<table class="t"><tr><th>Path</th><th>Rows</th><th>sha256 (first 12)</th></tr>{{FILES_ROWS}}</table>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+# 05 · Decisions Log (single source of truth)
+
+**How to use:** open decisions list their options and a *recommendation* (not yet applied). Humans write the answer in the **Decision** field. Agents copy every checkpoint answer here **before** continuing.
+
+| Status key | Meaning |
+|---|---|
+| 🔴 OPEN | not decided; blocking work waits |
+| 🟡 PARTLY DECIDED | direction agreed; a parameter is fixed later with evidence at a named checkpoint |
+| 🟢 DECIDED | decided, with date and approver |
+
+---
+
+## Phase 0 decisions (decided Tue 1 Dec 2026)
+
+### D-01 · Who is S1 / S2 / S3? 🟢
+- **S1 · Hormuz shock:** Saneha Akhtar (V1–V4; chokepoints, Brent, JMIC incidents, events)
+- **S2 · Winners & losers:** Fatima Malik (V5–V8; port list, port metadata, control group, merge owner)
+- **S3 · Pakistan:** Munazza (V9–V12; Pakistan official data, validation)
+- Date: 1 Dec 2026 · Approver: group
+
+### D-02 · Port selection rule and the control group 🟢
+- **Decision:** All PortWatch ports in Z1–Z5 with an average of **≥ 1 call/day in 2024**, plus **8–15 control ports (Z6)**.
+- **Port-count check:** if the ≥ 1/day cutoff gives far more than ~60 ports (e.g. 90+), Lane E shows the counts at CP1-E1 for cutoffs of 1, 1.5 and 2 calls/day, and humans choose. Never applied automatically.
+- **Bandar Abbas:** stays in **Z1** with a note (a 1-port zone would break zone averages and box plots).
+- **Control group (Z6):** **Colombo excluded** (transshipment hub, plausible rerouting gainer). Priority goes to truly distant mega-ports: **Rotterdam, Antwerp, Busan, Santos, Los Angeles** (+ similar). **Singapore, Port Klang and Durban are NOT assumed safe.** Lane E must check them at CP1-E1 for rerouting spillover (Asian transshipment for Singapore and Port Klang, the Cape route for Durban) and show the evidence before any is included.
+- Date: 1 Dec 2026 · Approver: group
+
+### D-03 · Incident data source 🟢
+- **Decision:** JMIC Advisory Note PDFs (via UKMTO). Extract the "Confirmed Maritime Security Incidents List". IMO totals are used **only as validation**.
+- At CP1-C1, Lane C checks whether the latest updates contain a **cumulative list since 28 Feb**. If so, parse only those, not 100+ PDFs.
+- Date: 1 Dec 2026 · Approver: group
+
+### D-04 · Pakistan official data scope 🟢
+- **Decision:** Monthly KPT + PQA vessel calls and cargo tonnes (Jan 2024 → latest) + PBS monthly petroleum imports. **D2b (weekly PQA daily-PDF sample) only if Lane D finishes early.**
+- Date: 1 Dec 2026 · Approver: group
+
+### D-05 · Baseline and comparison window 🟢
+- **Decision:** Comparison windows **Mar 1 → freeze** (default) and **May–Oct** (switchable). Baseline parameter: 2019, 2022, 2023, 2024, 2025, **Mean 2022–24 (default)**. 2020–21 excluded (COVID).
+- **"Mean 2022–24" definition:** pooled mean of **all valid days** in the window across 2022, 2023 and 2024 (one AVG over the pooled days), **not** the average of three yearly averages. Python and Tableau must both use this definition.
+- Date: 1 Dec 2026 · Approver: group
+
+### D-06 · AIS low-confidence flag and outlier rule
+**6a · low confidence 🟡 (direction agreed; km threshold set at CP2)**
+- **Decision (direction):** a two-part rule.
+  1. **Region rule:** flag port-days on/after 28 Feb 2026 for ports **inside the Gulf (Z1)** plus ports **within X km of the Hormuz chokepoint point**. **X is chosen at CP2** from a table of each candidate port's straight-line distance + its post-28-Feb AIS drop. *Do not assume any port is included.* Approximate guide: Fujairah, Khor Fakkan and Sohar are ~130–240 km away; Muscat ~380 km; Chabahar ~420–430 km (so a 300 km cutoff would **not** include Chabahar or Muscat).
+  2. **Day rule (any port, any date):** flag a day if `portcalls = 0` while the trailing 30-day mean ≥ 2.
+- Flagged days **stay in every calculation**. The flag only lightens marks and adds a footnote.
+- Pending: the value of X → CP2-A profile.
+
+**6b · outliers 🟢**
+- **Decision:** flag |robust z| > 4 (median/MAD) per port-year; keep them; review and justify the top 20 at a checkpoint and in report §d.
+- Date: 1 Dec 2026 · Approver: group
+
+### D-07 · Missing port-day rows in PortWatch 🔴 (waiting for evidence)
+- Decided **with evidence** at CP1-A1 / CP3a: does the API ever return explicit `portcalls = 0` rows?
+- A: missing row = 0 calls. B: missing row = NULL (no data). C: missing = 0 if the port has activity in the surrounding ±3 days, else NULL.
+- Note: the Phase 5 formulas use AVG, which gives correct results under either choice.
+
+### D-08 · Brent weekend gaps and rolling-window type 🟢
+- **Decision:** forward-fill the last trading-day price onto non-trading days, with a `brent_imputed` flag. 7-day **trailing** means (no look-ahead).
+- **V3 rule:** weekly average Brent for V3 (and any weekly Brent aggregate) uses **trading days only** (`brent_imputed = false`). Otherwise Friday's price would count three times.
+- Implementation in Prep: the bounded join described in `phases/phase2_profiling_cleaning.md` (2.1), with `"."` rows removed first and a 7-day lower bound (or the max gap found at CP2-B, if larger).
+- Date: 1 Dec 2026 · Approver: group
+
+### D-09 · Data freeze 🟢
+- **Decision:** download Wed 2 – Thu 3 Dec; freeze = last date in the download. **No re-downloads after CP3d.**
+- Date: 1 Dec 2026 · Approver: group
+
+### D-10 · Tool 🟢
+- **Decision:** Tableau only (Prep Builder + Desktop). No Power BI.
+- Date: 1 Dec 2026 · Approver: group
+
+### D-11 · Python for downloading & PDF extraction only: instructor OK? 🟢
+- Action: S1 emails the instructor (task T0.6). All *cleaning* stays in Tableau Prep either way.
+- **Decision:** Approved by instructor
+
+---
+
+## Checkpoint decisions (appended by agents)
+
+Approval type: **G** = group meeting · **R** = lane reviewer in chat (see `04_agent_protocol.md` §2a)
+
+| ID | Date | Checkpoint | Question | Decision | Approver | Type |
+|---|---|---|---|---|---|---|
+| E-Q1 | 3 Dec 2026 | Lane E pre-GO | Source of 2024 call counts | Option A. Lane E queries `Daily_Trade_Data` itself for candidate ports, 2024-01-01 → freeze. Saved under `data/raw/portwatch/laneE_calls*`. These files are evidence for port selection only. | Fatima | R |
+| E-Q2 | 3 Dec 2026 | Lane E pre-GO | Z1–Z5 candidate pool and zone rules | Option B, but zones are defined by **geography** (coastline / longitude), not by country. E.g. Saudi Gulf coast = Z1, Saudi Red Sea coast = Z5; UAE west coast = Z1, UAE east coast (Fujairah, Khor Fakkan) = Z2; Iran Gulf coast = Z1, Jask/Chabahar = Z2; India **west coast only** = Z4 (east coast excluded). Lane E proposes the rules, shows them on the map at CP1-E1, and lists every borderline port (e.g. Egyptian Red Sea ports, Khasab) as a question. | Fatima | R |
+| E-Q3 | 3 Dec 2026 | Lane E pre-GO | Extra write locations | Accepted. Lane E may also write `data/interim/ports_db.csv`, `data/raw/portwatch/chokepoints_db*`, `data/raw/portwatch/laneE_calls*`, `docs/05_decisions_log.md`, `reports/agent_log_E.md`, and `data/clean/dim_port.csv` (only after approval). | Fatima | R |
+| E-Q4 | 3 Dec 2026 | Lane E pre-GO | Control candidates | Option B: propose extra large, distant ports as well. For **every** control candidate show its tanker share and flag (a) big importers of Gulf crude (e.g. Korea, Japan, China, Rotterdam) and (b) oil exporters that may have gained (e.g. Houston, Corpus Christi). Prefer container-heavy hubs spread across regions. Busan must pass the same check. | Fatima | R |
+| E-Q5 | 3 Dec 2026 | Lane E pre-GO | Control median and "visible break" | Accepted suggestion: screening median from the 5 priority ports (Rotterdam, Antwerp, Busan, Santos, Los Angeles). Beside each chart show % change Mar→freeze 2026 vs the same window in 2024 **and** in 2025, for all ships and for tankers separately. No pass/fail threshold; agent may mark "look closely" but never excludes anyone. | Fatima | R |
+| E-Q6 | 3 Dec 2026 | Lane E pre-GO | Events beyond S-E | Yes. Extra events allowed, marked as extras, max ~25 candidates in total. Prefer official sources (IMO, UKMTO/JMIC, governments) and major news agencies. Single-source events stay in the table, flagged. | Saneha | R |
+| Q-E-1 | 3 Dec 2026 | CP1-E1a | Documented service Daily_Trade_Data does not exist (error 499). Which source? | Option A: use https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Ports_Data/FeatureServer for Lane E candidate-port calls, 2024-01-01 → freeze (amends E-Q1). Lane A uses the same dead name and needs to be told. | Fatima | R |
+| Q-E-2 | 3 Dec 2026 | CP1-E1a | Ports database has 2,071 ports vs about 1,650 in docs/02. Accept? | Option A: accept all 2,071 rows as the current database. No rows removed. | Fatima | R |
+| A-Q1 | 3 Dec 2026 | Lane A pre-GO | D-09 download window ends 3 Dec but A2 waits for CP1-E1 | D-09 amended, approver: Fatima; to be confirmed by the group at CP1. Freeze date = 2026-11-27 (last date in Daily_Ports_Data) for ALL sources. Downloads may continue until Sat 5 Dec, but every dataset is cut at 2026-11-27. If later dates appear, exclude them and report how many rows were cut. | Fatima | R |
+| A-Q2 | 3 Dec 2026 | Lane A pre-GO | Two "Singapore" matches in the ports database | Accepted: use port1201 (Singapore), not fso161. | Fatima | R |
+| A-Q3 | 3 Dec 2026 | Lane A pre-GO | Lane A interim folder | Accepted: data/interim/A/ if needed. | Fatima | R |
+| A-Q4 | 3 Dec 2026 | Lane A pre-GO | D-07 options if every port has a row for every day | Accepted: show the evidence on zeros and ask at CP1-A1. D-07 stays open. | Fatima | R |
+| A-Q5 | 3 Dec 2026 | Lane A pre-GO | Approver for the Daily_Ports_Data note (Daily_Trade_Data does not exist) | Accepted: approver Fatima. Lane A uses Daily_Ports_Data instead of Daily_Trade_Data (same fix as Q-E-1). | Fatima | R |
+| Q-A-1 | 3 Dec 2026 | CP1-A1 | D-07: no missing port-day rows, so how are explicit zeros treated? | Accepted suggestion, option A: keep every zero as 0 calls; suspicious zeros stay visible through the D-06a day rule (flag only). No values changed. Answers D-07. | User in chat (name not stated; assigned reviewer: Fatima) | R |
+| Q-A-2 | 3 Dec 2026 | CP1-A1 | Low-confidence flag for Hormuz zero-transit days / chokepoint_day | Accepted suggestion, option C: flag every Hormuz day from 28 Feb 2026 (273 rows up to the freeze), Hormuz only; all values kept. The other 3 chokepoints would need their own ruling. Not yet applied. | User in chat (name not stated; assigned reviewer: Saneha) | R |
+| Q-A-3 | 3 Dec 2026 | CP1-A1 | Tonnage and capacity totals differ from the sum of their types | Accepted suggestion, option A: keep reported totals and type columns unchanged. | User in chat (name not stated; assigned reviewers: Fatima, Saneha) | R |
+| Q-A-4 | 3 Dec 2026 | CP1-A1 | Chokepoint IDs for A2 | Accepted suggestion, option A: chokepoint6 (Hormuz), chokepoint4 (Bab el-Mandeb), chokepoint1 (Suez), chokepoint7 (Cape of Good Hope). | User in chat (name not stated; assigned reviewer: Saneha) | R |
+| A-Q6 | 3 Dec 2026 | CP1-A1 | Who approved Q-A-1 to Q-A-4 (approver name was not stated)? | Fatima approved all four (Q-A-1, Q-A-2, Q-A-3, Q-A-4). Q-A-2 and Q-A-4 had Saneha as assigned reviewer. | Fatima | R |
+| A-Q7 | 3 Dec 2026 | after CP1-A1 | Instruction on the freeze cut for downloads | Freeze date for all sources is 2026-11-27 (amended D-09): download everything, but report the rows after 2026-11-27 that will be cut. | User in chat (name not stated) | R |
+| A-Q8 | 3 Dec 2026 | A2 | Should the port download wait for the approved CP1-E1 port list? | Yes: wait for the approved CP1-E1 port list. Do NOT download all 2,071 ports. Lane A stays idle until told that CP1-E1 is approved. | User in chat (name not stated) | R |
+| A-Q9 | 3 Dec 2026 | A2 | Approver for A-Q7 (freeze rule), and status of the chokepoint download | Approver for A-Q7: Fatima; to be confirmed by the group at CP1. Chokepoint download approved as done. | Fatima named as approver of A-Q7 | R |
+| E-P1 | 3 Dec 2026 | CP1-E1 | Principle 1 | Inclusion follows the rule (inside a zone box AND >= 1 call/day in 2024), not the name. If several rows are in a box and pass, all are in; names only affect labels. | Fatima | R |
+| Q-E-3 | 3 Dec 2026 | CP1-E1 | Khalifa (Abu Dhabi) | B: Khalifa Port and Abu Dhabi, both. | Fatima | R |
+| Q-E-4 | 3 Dec 2026 | CP1-E1 | Khalifa Bin Salman (Bahrain) | By the rule: Sitrah (port1203) in; Khalifa Bin Salman (0.00) and Mina Salman (0.31) out. Note in dim_port: "Bahrain traffic captured under Sitrah". | Fatima | R |
+| Q-E-5 | 3 Dec 2026 | CP1-E1 | Shuwaikh/Shuaiba | A. | Fatima | R |
+| Q-E-6 | 3 Dec 2026 | CP1-E1 | Hamad (Doha) | B. | Fatima | R |
+| Q-E-7 | 3 Dec 2026 | CP1-E1 | Yanbu | A (cutoff decides: King Fahd in, Yanbu city out). | Fatima | R |
+| Q-E-8 | 3 Dec 2026 | CP1-E1 | JNPT and Mumbai one row | A: one row, label "Mumbai-JNPT (combined)". | Fatima | R |
+| Q-E-9 | 3 Dec 2026 | CP1-E1 | Santos | A. | Fatima | R |
+| Q-E-10 | 3 Dec 2026 | CP1-E1 | Singapore rows | A. | Fatima | R |
+| Q-E-11 | 3 Dec 2026 | CP1-E1 | Partial name matches | A: accept all 7; label Los Angeles-Long Beach as combined. | Fatima | R |
+| Q-E-12 | 3 Dec 2026 | CP1-E1 | Egyptian Red Sea ports | A. | Fatima | R |
+| Q-E-13 | 3 Dec 2026 | CP1-E1 | Eilat, Sudan, Eritrea | A. | Fatima | R |
+| Q-E-14 | 3 Dec 2026 | CP1-E1 | Gulf of Aden, Yemen, N Somalia | A. | Fatima | R |
+| Q-E-15 | 3 Dec 2026 | CP1-E1 | Ports outside the boxes | A. | Fatima | R |
+| Q-E-16 | 3 Dec 2026 | CP1-E1 | Ports at the Strait | A. | Fatima | R |
+| Q-E-17 | 3 Dec 2026 | CP1-E1 | Offshore terminal rows | A. | Fatima | R |
+| Q-E-18 | 3 Dec 2026 | CP1-E1 | Z1-Z5 cutoff | A: >= 1 call/day (2024 average). | Fatima | R |
+| E-P2 | 3 Dec 2026 | CP1-E1 | Principle 2 (controls) | Controls are chosen on PRIOR reasons only, never on their 2026 change (to avoid circularity). Excluded a priori: ports in countries heavily dependent on Gulf crude/LNG (China, Japan, Korea, Taiwan), Singapore (refining/bunkering hub supplied largely by Middle East crude), US oil exporters (Houston, Corpus Christi). Then the busiest remaining ports (2024 calls) per region. | Fatima | R |
+| Q-E-19 | 3 Dec 2026 | CP1-E1 | Control ports | C. Controls (13): Rotterdam, Antwerp, Algeciras, Barcelona, Tangier-Mediterranean, Durban, Port Klang, Hong Kong, Los Angeles-Long Beach, New York-New Jersey, Santos, Cartagena, Brisbane. Busan is excluded for the prior reason (Korea), not its numbers. | Fatima | R |
+| Q-E-20 | 3 Dec 2026 | CP1-E1 | 'Look closely' ports | A: exclude Corpus Christi (prior: oil exporter). Manzanillo stays eligible, not selected (size). | Fatima | R |
+| Q-E-21 | 3 Dec 2026 | CP1-E1 | Singapore, Port Klang, Durban | C: Port Klang and Durban eligible (both selected); Singapore excluded (prior reason in E-P2). | Fatima | R |
+| Q-E-22 | 3 Dec 2026 | CP1-E1 | Importer flag | C, NOT blocking: during E3, find one cited source on Gulf crude/LNG dependence for China, Japan, Korea, Taiwan and Singapore, and add it to the report notes. Do not wait for it to write dim_port.csv. | Fatima | R |
+| Q-E-23 | 3 Dec 2026 | CP1-E1 | Named ports below cutoff | C with a new column context_only = true for Bandar Abbas and Gwadar: kept in dim_port and shown as raw counts, but excluded from rankings, zone averages and % change. All other ports below the cutoff are out. Gwadar also needs Munazza's OK (PENDING; Munazza may veto). | Fatima | R |
+| E-CP1-E1 | 3 Dec 2026 | CP1-E1 | dim_port columns and total | Add columns zone, control_group, context_only, label_note, dist_hormuz_km. Expected total 56 + 2 context-only + 13 controls = 71; if different, stop and show. Then write data/clean/dim_port.csv, log, continue to E3, stop at CP1-E2. | Fatima | R |
+| Q-E-35 | 3 Dec 2026 | CP1-E2 | Wikipedia as a source | Wikipedia may be used only to FIND primary sources, never as one of the two required sources. Re-check events whose second source is Wikipedia; if no other source is found, mark them "single-source". | Saneha | R |
+| Q-E-36 | 3 Dec 2026 | CP1-E2 | Gulf-dependence note | Yes, download the IEA factsheet PDF and use what it covers. For Singapore, look for one source on its refineries' crude supply; if none, write the reason as "refining and bunkering hub" and note the gap. Non-blocking. | Saneha | R |
+| Q-E-37 | 3 Dec 2026 | CP1-E2 | port105 spikes / 2024 cutoff | Do not single out port105. Re-run the >= 1 call/day (2024) cutoff for ALL ports with D-06b outlier days (|robust z| > 4) excluded. Show which ports change status. Do not change dim_port.csv yet. | Fatima | R |
+| E-R1 | 3 Dec 2026 | CP1-E2 | Rules for the date questions | Use the date the event took effect for shipping, in Gulf local time. Prefer primary official sources (IMO, UKMTO/JMIC, governments) over news reports. | Saneha | R |
+| E-R2 | 3 Dec 2026 | CP1-E2 | Phase boundaries | Phase boundaries only at high-confidence events. | Saneha | R |

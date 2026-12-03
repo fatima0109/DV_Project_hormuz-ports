@@ -1,0 +1,72 @@
+port_id,portname_raw,port_name_std,country,ISO3,lat,lon,zone,inside_hormuz,control_group,context_only,label_note,dist_hormuz_km
+port105,Bandar-E Pars Terminal,Bandar-E Pars Terminal,Iran,IRN,27.56361956,52.51242998,Z1,True,False,False,,453.4
+port106,Bandar Shahid Rajaee,Bandar Shahid Rajaee,Iran,IRN,27.13960482,56.06282679,Z1,True,False,False,,122.7
+port107,Bandar Abbas,Bandar Abbas,Iran,IRN,27.14750008,56.20294512,Z1,True,False,True,Context only: below 1 call/day in 2024; raw counts only; on the Strait (D-02),114.9
+port108,Bandar Khomeini,Bandar Khomeini,Iran,IRN,30.4356647,49.06761425,Z1,True,False,False,,890.2
+port1090,Ras Laffan,Ras Laffan,Qatar,QAT,25.90850676,51.59049926,Z1,True,False,False,,527.9
+port1091,Ras Tanura,Ras Tanura,Saudi Arabia,SAU,26.67168923,50.12291543,Z1,True,False,False,,671.7
+port1203,Sitrah,Sitrah,Bahrain,BHR,26.18935646,50.66794163,Z1,True,False,False,Bahrain traffic captured under Sitrah,617.6
+port13,Ajman,Ajman,United Arab Emirates,ARE,25.41978684,55.45367849,Z1,True,False,False,,171.2
+port1341,Umm Qasr,Umm Qasr,Iraq,IRQ,30.1137845,47.90182168,Z1,True,False,False,,974.6
+port1342,Doha-Umm Said,Doha-Umm Said,Qatar,QAT,24.96358831,51.56713164,Z1,True,False,False,,550.9
+port196,Bushehr,Bushehr,Iran,IRN,28.99153747,50.83467263,Z1,True,False,False,,664.7
+port2025,Khalifa Port,Khalifa Port,United Arab Emirates,ARE,24.8063011338021,54.6931452546069,Z1,True,False,False,,273.3
+port2026,Hamad Port,Hamad Port,Qatar,QAT,25.0199084210527,51.6189139089543,Z1,True,False,False,,544.1
+port2067,Shuaiba,Shuaiba,Kuwait,KWT,29.0394783129701,48.1670519806477,Z1,True,False,False,,908.5
+port22,Al Hamriyah LPG Terminal,Al Hamriyah LPG Terminal,United Arab Emirates,ARE,25.46752849,55.49501172,Z1,True,False,False,,164.8
+port2237,Das Island,Das Island,United Arab Emirates,ARE,25.1459398379326,52.8754554358407,Z1,True,False,False,,419.1
+port24,Jubail,Jubail,Saudi Arabia,SAU,27.05573014,49.6603903,Z1,True,False,False,,720.2
+port2479,Basrah Oil Terminal,Basrah Oil Terminal,Iraq,IRQ,29.681608480330027,48.824837389348225,Z1,True,False,False,,873.8
+port25,Shuwaikh,Shuwaikh,Kuwait,KWT,29.35210588,47.92389677,Z1,True,False,False,,941.8
+port275,Dammam,Dammam,Saudi Arabia,SAU,26.47626701,50.19439715,Z1,True,False,False,,664.2
+port306,Dubai,Dubai,United Arab Emirates,ARE,25.27337362,55.290821,Z1,True,False,False,,194.0
+port5,Abu Dhabi,Abu Dhabi,United Arab Emirates,ARE,24.61243288,54.563683,Z1,True,False,False,,297.0
+port512,Jabal Az Zannah-Ruways,Jabal Az Zannah-Ruways,United Arab Emirates,ARE,24.12697586,52.71021364,Z1,True,False,False,,482.1
+port526,Juaymah,Juaymah,Saudi Arabia,SAU,26.80319051,49.97698013,Z1,True,False,False,,686.9
+port72,Sharjah,Sharjah,United Arab Emirates,ARE,25.36312735,55.37623329,Z1,True,False,False,,181.2
+port743,Mina Al Ahmadi,Mina Al Ahmadi,Kuwait,KWT,29.0455478,48.14514574,Z1,True,False,False,,910.7
+port744,Jebel Ali,Jebel Ali,United Arab Emirates,ARE,24.99941947,55.07781687,Z1,True,False,False,,229.6
+port747,Mina Saqr,Mina Saqr,United Arab Emirates,ARE,25.96728647,56.06305892,Z1,True,False,False,,87.6
+port362,Fujairah,Fujairah,United Arab Emirates,ARE,25.20017278,56.35942059,Z2,False,False,False,,131.8
+port561,Khor Fakkan,Khor Fakkan,United Arab Emirates,ARE,25.35368858,56.36875484,Z2,False,False,False,,115.8
+port746,Salalah,Salalah,Oman,OMN,16.94229498,54.0083198,Z2,False,False,False,,1081.0
+port988,Port of Sohar,Port of Sohar,Oman,OMN,24.51168743,56.6127179,Z2,False,False,False,,200.0
+port431,Gwadar,Gwadar,Pakistan,PAK,25.10895254,62.33856519,Z3,False,False,True,Context only: below 1 call/day in 2024; raw counts only; needs Munazza's OK,564.5
+port543,Karachi,Karachi,Pakistan,PAK,24.82327471,66.98321718,Z3,False,False,False,,1028.3
+port775,Muhammad Bin Qasim,Muhammad Bin Qasim,Pakistan,PAK,24.80838458,67.32181857,Z3,False,False,False,,1062.2
+port1199,Sikka,Sikka,India,IND,22.36483725,69.80786454,Z4,False,False,False,,1382.0
+port2039,Hazira,Hazira,India,IND,21.0867418434348,72.646256828019,Z4,False,False,False,,1707.0
+port271,Dahej,Dahej,India,IND,21.70299817,72.57511466,Z4,False,False,False,,1674.7
+port511,Jaigad Port,Jaigad Port,India,IND,17.29523509,73.21867272,Z4,False,False,False,,1960.4
+port540,Kandla,Kandla,India,IND,23.0091192,70.21565487,Z4,False,False,False,,1397.6
+port583,Cochin (Kochi),Cochin (Kochi),India,IND,9.969351911,76.25922208,Z4,False,False,False,,2730.7
+port679,Magdalla,Magdalla,India,IND,21.13429214,72.67743533,Z4,False,False,False,,1708.0
+port709,Mormugao,Mormugao,India,IND,15.40731887,73.80153102,Z4,False,False,False,,2132.8
+port776,Mumbai-Jawaharlal Nehru (Nhava Sheva),Mumbai-Jawaharlal Nehru (Nhava Sheva),India,IND,18.91732276,72.93965039,Z4,False,False,False,Mumbai-JNPT (combined),1841.0
+port777,Mundra,Mundra,India,IND,22.76296998,69.6220188,Z4,False,False,False,,1348.7
+port811,New Mangalore,New Mangalore,India,IND,12.93776393,74.81887955,Z4,False,False,False,,2391.5
+port907,Pipavav Port,Pipavav Port,India,IND,20.90789389,71.46568355,Z4,False,False,False,,1602.9
+port1081,Rabigh,Rabigh,Saudi Arabia,SAU,22.63873353,39.05376029,Z5,False,False,False,,1845.8
+port146,Berbera,Berbera,Somalia,SOM,10.4329427,44.9969791,Z5,False,False,False,,2159.9
+port18,Hudaydah (Hodeidah),Hudaydah (Hodeidah),Yemen,YEM,14.8331155,42.94343741,Z5,False,False,False,,1926.8
+port19,Aqaba,Aqaba,Jordan,JOR,29.45171189,34.95864074,Z5,False,False,False,,2177.8
+port294,Djibouti,Djibouti,Djibouti,DJI,11.59746443,43.10371866,Z5,False,False,False,,2179.0
+port321,Al Adabiyah,Al Adabiyah,Egypt,EGY,29.90416291,32.46211563,Z5,False,False,False,,2421.8
+port518,Jeddah,Jeddah,Saudi Arabia,SAU,21.46079659,39.16640594,Z5,False,False,False,,1875.7
+port570,Yanbu (King Fahd Port),Yanbu (King Fahd Port),Saudi Arabia,SAU,23.95087468,38.27170365,Z5,False,False,False,,1887.8
+port828,El Sokhna,El Sokhna,Egypt,EGY,29.64742882,32.35392159,Z5,False,False,False,,2430.6
+port9,Aden,Aden,Yemen,YEM,12.78186553,44.95494325,Z5,False,False,False,,1950.4
+port977,Port Sudan,Port Sudan,Sudan,SDN,19.603933,37.23334445,Z5,False,False,False,,2139.9
+port1114,Rotterdam,Rotterdam,The Netherlands,NLD,51.92228121,4.215144967,Z6,False,True,False,,5206.8
+port1160,Santos,Santos,Brazil,BRA,-23.91706787,-46.33656353,Z6,False,True,False,,12399.6
+port118,Barcelona,Barcelona,Spain,ESP,41.33797839,2.146489899,Z6,False,True,False,,5230.9
+port1265,Tangier-Mediterranean,Tangier-Mediterranean,Morocco,MAR,35.87985242,-5.511023901,Z6,False,True,False,,5935.5
+port174,Brisbane,Brisbane,Australia,AUS,-27.40850097,153.1455832,Z6,False,True,False,,11889.2
+port218,Cartagena,Cartagena,Colombia,COL,10.33500602,-75.51291158,Z6,False,True,False,,13453.7
+port31,Algeciras,Algeciras,Spain,ESP,36.16592191,-5.414266528,Z6,False,True,False,,5922.4
+port311,Durban,Durban,South Africa,ZAF,-29.88212961,31.02302243,Z6,False,True,False,,6825.9
+port474,Hong Kong,Hong Kong,Hong Kong SAR,HKG,22.33510926,114.0966519,Z6,False,True,False,,5770.3
+port57,Antwerp,Antwerp,Belgium,BEL,51.27935494,4.317802311,Z6,False,True,False,,5185.0
+port664,Los Angeles-Long Beach,Los Angeles-Long Beach,United States,USA,33.75569193,-118.2437881,Z6,False,True,False,Los Angeles-Long Beach (combined),13317.6
+port815,New York-New Jersey,New York-New Jersey,United States,USA,40.63298387,-74.17942126,Z6,False,True,False,,11019.7
+port960,Port Klang,Port Klang,Malaysia,MYS,2.972594826,101.3403063,Z6,False,True,False,,5400.2

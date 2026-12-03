@@ -1,0 +1,7 @@
+pandas
+requests
+pdfplumber
+pypdfium2
+matplotlib
+jinja2
+openpyxl

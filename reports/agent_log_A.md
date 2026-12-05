@@ -367,3 +367,4 @@
 | 2026-12-05 11:41 | scripts/A07_checkpoint_A2.py | ports_daily_raw.csv, chokepoints_daily_raw.csv, data/interim/A/A2_* | reports/checkpoints/CP1-A2.html | 202160 + 11552 read | checkpoint built; open Q-A-5; STOPPED |
 | 2026-12-05 11:41 | scripts/A07_checkpoint_A2.py | - | reports/checkpoints/CP1-A2.html | - | Rebuilt after adding the late-period zero list; charts F2 and F3 checked by eye. Open: Q-A-5. STOPPED. |
 | 2026-12-05 12:23 | (none) | chat answer | docs/05_decisions_log.md | 1 row appended | Logged Q-A-5 = A (Fatima). CP2 open item: September zero-runs (see CP1-A2 section 7); nothing changed. Lane A Phase 1 complete; idle; no commit. |
+| 2026-12-05 12:28 | (none) | CP1 group review answers (chat) | docs/05_decisions_log.md | 6 rows appended | Logged CP1-G1..G6, type G. CP1 complete; data/raw/ read-only. No data changed, no commit. Stopped. |

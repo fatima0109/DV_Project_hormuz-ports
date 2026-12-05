@@ -40,3 +40,5 @@
 | 2026-12-03 16:13 | scripts/E14_write_events_final.py | events_candidates.csv + CP1-E2 answers | data/raw/events/events_final.csv, crisis_phase.csv | 24 -> 17; phases 5 | Q-E-24 D list; E20 = 15 Jul GST; days 44/66/27/136 |
 | 2026-12-03 16:14 | scripts/E13_apply_cutoff.py | data/clean/dim_port.csv + CP1-E1_rerun_Q-E-37.csv | data/clean/dim_port.csv | 71 -> 70 | removed port105 (Q-E-37); sha256 3f153865222b -> 2d69a3029b30 |
 | 2026-12-03 16:15 | scripts/E15_checkpoint_E2_final.py | events_final.csv, crisis_phase.csv, dim_port.csv, sources/ | reports/checkpoints/CP1-E2.html | 17 events; 70 ports | final state; all checks PASS; no open CP1-E2 questions; Gwadar pending Munazza |
+| 2026-12-05 11:26 | manual | user answers | docs/05_decisions_log.md | 2 | logged CP1-E2 approval (Saneha) and Q-E-23 Gwadar approval (Munazza), type R |
+| 2026-12-05 11:28 | scripts/E00_run_all.py | saved raw files, 15 scripts, network blocked | C:\Users\SHININ~1\AppData\Local\Temp\claude\s\795634579885\scratchpad\laneE_rebuild | 70 ports | from-scratch run: 12/12 checks PASS; dim_port sha256 2d69a3029b3074509523277d67da74e7797545aff54262ea9b0288db45376be0 |

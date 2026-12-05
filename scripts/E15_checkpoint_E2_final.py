@@ -7,7 +7,6 @@ import hashlib
 import html
 import io
 import json
-import subprocess
 import sys
 from urllib.parse import urlparse
 
@@ -39,10 +38,11 @@ calls = load_calls()
 freeze = pd.Timestamp("2026-11-27")
 assert calls.date.max() == freeze
 
-# old file from the last commit, to prove exactly one row changed
-old_bytes = subprocess.run(["git", "show", "HEAD:data/clean/dim_port.csv"], cwd=ROOT, capture_output=True, check=True).stdout
-if hashlib.sha256(old_bytes).hexdigest() != OLD_SHA:  # git may normalise line endings
-    old_bytes = old_bytes.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+# rebuild the 71-row file by putting the removed row back; the hash proves exactly one row changed
+REMOVED = b"port105,Bandar-E Pars Terminal,Bandar-E Pars Terminal,Iran,IRN,27.56361956,52.51242998,Z1,True,False,False,,453.4"
+lines = DIM.read_bytes().splitlines(keepends=True)
+eol = lines[0][len(lines[0].rstrip(b"\r\n")):]
+old_bytes = b"".join(lines[:1] + [REMOVED + eol] + lines[1:])  # port105 sorts first (zone Z1)
 assert hashlib.sha256(old_bytes).hexdigest() == OLD_SHA
 old = pd.read_csv(io.BytesIO(old_bytes))
 removed = old[~old.port_id.isin(dim.port_id)]

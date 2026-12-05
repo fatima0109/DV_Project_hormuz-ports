@@ -11,7 +11,8 @@ SERVICES = ["Daily_Trade_Data", "Daily_Ports_Data", "Daily_Trade_Data_TEST4",
             "Daily_Trade_Data_REG", "Daily_Trade_Data_WLD"]
 
 if OUT.exists():
-    raise SystemExit(f"{OUT.name} exists, skipping")
+    print(f"{OUT.name} exists, skipping")
+    raise SystemExit(0)
 
 probe = {"probe_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "services": {}}
 for s in SERVICES:

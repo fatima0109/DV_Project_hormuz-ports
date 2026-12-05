@@ -1,8 +1,10 @@
-# 02 · Data Sources: what, where, how, and what can go wrong
+# 02 · Data Sources: what, where, how, and what we actually found
 
-Six sources. Four are the ones in the proposal; one is a **replacement** (JMIC/UKMTO instead of IMO for incident rows), and one is a small **events table** we build ourselves for annotations.
+> **Updated after Phase 1 (CP1 complete, Sat 5 Dec 2026).** Each source's "Phase 1 result" row states what was really downloaded. Where the original plan was wrong, the correction is marked **⚠ Corrected**.
 
-> **Rule:** every raw file is saved with a sidecar `<file>.meta.json`: `{source, url, download_utc, http_status, rows, sha256, notes}`. Raw files are never edited after CP1.
+Six sources: PortWatch ports, PortWatch chokepoints, the PortWatch ports database, FRED Brent, JMIC incident reports (replacing "IMO"), Pakistan official statistics, plus an events table we built.
+
+> **Rules:** every raw file has a sidecar `<file>.meta.json` (`source, url, download_utc, http_status, rows, sha256, notes`). **`data/raw/` has been read-only since CP1 (5 Dec).** **Freeze date = 2026-11-27 for all sources** (D-09, group-confirmed): later rows are kept in raw and cut in Phase 2.
 
 ---
 
@@ -10,35 +12,35 @@ Six sources. Four are the ones in the proposal; one is a **replacement** (JMIC/U
 
 | Item | Detail |
 |---|---|
-| What | Daily port calls per port, by vessel type, plus estimated import/export volumes (metric tonnes), from satellite AIS. Covers 2019-01-01 → present, about 1,650 ports |
-| Portal | https://portwatch.imf.org → *Datasets* → "Daily Port Activity Data and Trade Estimates" |
-| API (ArcGIS FeatureServer) | `https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Trade_Data/FeatureServer/0/query` |
-| Query pattern | `?where=portid='port1234'&outFields=*&orderByFields=date&resultOffset=0&resultRecordCount=1000&f=json` → loop `resultOffset += 1000` until `exceededTransferLimit` is false / no features |
-| Expected fields (verify at CP1-A) | `date` (epoch ms or date string), `year`, `month`, `day`, `portid`, `portname`, `country`, `ISO3`, `portcalls_container`, `portcalls_dry_bulk`, `portcalls_general_cargo`, `portcalls_roro`, `portcalls_tanker`, `portcalls_cargo`, `portcalls`, `import_container`, `import_dry_bulk`, `import_general_cargo`, `import_roro`, `import_tanker`, `import_cargo`, `import`, `export_…` (same 7), `export`, `ObjectId` |
-| Our slice | ~60 ports (list decided at CP1-E) × 2019-01-01 → freeze date ≈ **172k rows × ~30 cols** |
-| Grain | one row = one port × one day |
-| Known issues | (1) days with no row (no activity, or no data?); (2) AIS gaps / spoofing in the Gulf in 2026 → undercounts; (3) trade volumes are *preliminary estimates* (model-based), so treat them as indicative; (4) weekly updates with ~10 days' lag, so recent weeks may be revised; (5) `portcalls` should equal the sum of the 5 type columns, which we check |
-| Owner / lane | S2 / Lane A |
+| What | Daily port calls per port by vessel type, plus estimated import/export volumes (metric tonnes), from satellite AIS |
+| Portal | https://portwatch.imf.org → Datasets → "Daily Port Activity Data and Trade Estimates" |
+| API | **⚠ Corrected:** the service is **`Daily_Ports_Data`** (the old name `Daily_Trade_Data` returns error 499). `https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Ports_Data/FeatureServer/0/query` |
+| Query pattern | `?where=portid='port543'&outFields=*&orderByFields=date&resultOffset=0&resultRecordCount=1000&f=json`, paging with `resultOffset` |
+| Fields (verified CP1-A1) | 30 fields: `date, year, month, day, portid, portname, country, ISO3, portcalls_container, portcalls_dry_bulk, portcalls_general_cargo, portcalls_roro, portcalls_tanker, portcalls_cargo, portcalls, import_container … import, export_container … export, ObjectId` |
+| Coverage | **⚠ Corrected:** 2,071 ports (not ~1,650); 2019-01-01 → 2026-11-27 = 2,888 days |
+| **Phase 1 result** | **70 ports × 2,888 days = 202,160 rows** in `data/raw/portwatch/ports_daily_raw.csv`. No missing days, no duplicate keys, no failures |
+| Grain | one row = one port × one day; **every port has a row for every day** |
+| Known issues (found) | (1) **Zeros are explicit rows**, never NULL: there are no missing rows, so "missing row = ?" (D-07) became "**zero = 0 calls**" (Q-A-1), with the D-06a day rule flagging suspicious zeros. (2) `portcalls` = sum of the 5 type columns ✅. (3) Import/export totals differ from their type sums by up to 4 units (rounding; kept as reported, Q-A-3). (4) **September 2026 zero-runs**: Yanbu (89% of days zero), Rabigh (97%), Mina Al Ahmadi (100%) and 6 other Gulf ports. Real or AIS effect? → CP2. (5) AIS spoofing/jamming in the Gulf in 2026 → possible undercounts (D-06a) |
+| Owner | S2 Fatima / Lane A |
 
 ## S-A2 · IMF PortWatch: Daily Chokepoint Transits
 
 | Item | Detail |
 |---|---|
-| What | Daily transit counts and capacity through 24+ chokepoints, by vessel type |
-| API | `https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query` |
-| Fields | `date, year, month, day, portid, portname, n_container, n_dry_bulk, n_general_cargo, n_roro, n_tanker, n_cargo, n_total, capacity_container, capacity_dry_bulk, capacity_general_cargo, capacity_roro, capacity_tanker, capacity_cargo, capacity, ObjectId` |
-| Our slice | **Strait of Hormuz** (main) + **Bab el-Mandeb**, **Suez Canal**, **Cape of Good Hope** (to see re-routing) ≈ 4 × 2,870 ≈ 11.5k rows |
-| Chokepoint IDs | Look up in `PortWatch_chokepoints_database/FeatureServer/0` (fields include `portid`, `portname`, `lat`, `lon`). **Do not guess IDs.** List them at CP1-A |
-| Owner | S1 / Lane A |
+| API | `…/Daily_Chokepoints_Data/FeatureServer/0/query` (name verified CP1-A1) |
+| Fields | 21: `date, year, month, day, portid, portname, n_container, n_dry_bulk, n_general_cargo, n_roro, n_tanker, n_cargo, n_total, capacity_* (6), capacity, ObjectId` |
+| IDs (verified) | **chokepoint6** Strait of Hormuz (26.2969 N, 56.8598 E) · **chokepoint4** Bab el-Mandeb · **chokepoint1** Suez Canal · **chokepoint7** Cape of Good Hope |
+| **Phase 1 result** | 4 × 2,890 = 11,560 raw rows; 8 rows after 27 Nov to be cut → **11,552** |
+| Known issues | Hormuz zeros on 15 days; `n_total` = sum of types ✅; capacity totals differ by up to 4 units (kept). **All Hormuz days from 28 Feb 2026 (273 days) get `low_confidence = true`** (Q-A-2); in the dashboard this is shown as a footnote on V1, not by fading the line |
+| Owner | S1 Saneha / Lane A |
 
 ## S-A3 · IMF PortWatch: Ports database (metadata)
 
 | Item | Detail |
 |---|---|
-| What | One row per port: id, name, country, ISO3, lat/lon, region and other attributes |
-| API | `https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_ports_database/FeatureServer/0/query?where=1=1&outFields=*&f=json` (verify the exact service name on the portal's "API" button; if it differs, **stop and report**) |
-| Used for | Choosing our ~60 ports, the map, the zone classification, distance from Hormuz |
-| Owner | S2 / Lane E |
+| API | `…/PortWatch_ports_database/FeatureServer/0/query` (verified) |
+| **Phase 1 result** | 2,071 ports, 28 chokepoints → `data/interim/ports_db.csv`; selection → **`data/clean/dim_port.csv`, 70 rows** (sha256 `2d69a302…`), reproducible with `scripts/E00_run_all.py` |
+| Owner | S2 Fatima / Lane E |
 
 ---
 
@@ -46,60 +48,51 @@ Six sources. Four are the ones in the proposal; one is a **replacement** (JMIC/U
 
 | Item | Detail |
 |---|---|
-| Series | `DCOILBRENTEU`: Crude Oil Prices, Brent – Europe, USD/barrel, daily, source EIA |
-| Page | https://fred.stlouisfed.org/series/DCOILBRENTEU |
-| Download | `https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU` (CSV, no API key needed). Optional: `MCOILBRENTEU` (monthly) for monthly joins |
-| Fields | `observation_date` (or `DATE`), `DCOILBRENTEU` |
-| Slice | 2019-01-01 → freeze date (~2,000 trading days) |
-| Known issues | **Missing values are written as `"."`**, so the column loads as text (good cleaning evidence). No rows on weekends and holidays (≈30% of calendar days missing when joined to daily ship data). Price spiked in March–April 2026 (>$120), which is a real value, not an outlier to delete |
-| Owner | S1 / Lane B |
+| Series | `DCOILBRENTEU` (daily, USD/barrel, source EIA); `MCOILBRENTEU` (monthly) as a cross-check only |
+| Download | `https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU` |
+| **Phase 1 result** | Daily: 10,315 rows (1987-05-20 → 2026-12-01). Monthly: 475 rows. In our window (2019-01-01 → 2026-11-27): 2,064 weekday rows = 2,006 prices + 58 missing. Max 138.21 (2026-04-07), min 9.12 (2020-04-21) |
+| Known issues (found) | **⚠ Corrected: missing values are blank cells, not `"."`** (58 in the window, 1,173 in the full file; no `"."` anywhere). **Max gap = 5 calendar days → K = 7** for the fill-in join. **2019-01-01 is blank**, so keep the 2018-12-28 price until *after* the fill-in join. 2 rows after the freeze (30 Nov, 1 Dec) to be cut. The 2026 spike is real (keep). Monthly Brent is computed from the daily series cut at the freeze |
+| Owner | S1 Saneha / Lane B |
 
 ---
 
-## S-C · JMIC Advisory Notes (distributed by UKMTO): confirmed incidents *(replaces "IMO")*
+## S-C · JMIC Advisory Notes (via UKMTO): confirmed incidents *(replaces "IMO")*
 
 | Item | Detail |
 |---|---|
-| What | Regular advisory notes ("Update NNN to JMIC Advisory Note 001-26") since 1 Mar 2026. They contain a table **"Confirmed Maritime Security Incidents List"** with columns *Date, Vessel, Vessel Type, Event Type, Location, Narrative/Summary*, plus operational indicators (attack counts, observed transits) |
-| Where | UKMTO products: `https://www.ukmto.org/` → Products / Advisories (PDF links look like `https://www.ukmto.org/-/media/ukmto/products/update-080-jmic-advisory-note-04-august.pdf`). Mirrors: `mscio.eu/media/documents/Update_0NN_…pdf`, `londonpandi.com/documents/update-0NN-jmic-advisory-note-…/` |
-| How | (1) Agent builds an **index** of all available update PDFs (number, date, URL) and **shows it at CP1-C before downloading**. (2) Downloads them. (3) Extracts incident tables with `pdfplumber` → raw CSV, one row per table row, **plus** `source_pdf`, `page`, `update_no`. (4) No cleaning yet |
-| Why this source | IMO publishes *counts* of confirmed attacks in press briefings, but its GISIS database covers piracy/armed robbery, not war-related strikes. JMIC gives per-incident rows. IMO counts (e.g. 121 attacks by 27 Oct per IMO via Seatrade) become our **validation total** |
-| Known issues | Same incident repeated across many updates (de-duplication needed); vessel names "withheld"; locations in free text ("10 NM north of Kumzar", "Omani TTW"), so we derive zone and, where possible, approximate lat/lon; mixed date formats ("02 August 2026, UKMTO 103-26"); multi-line cells split across rows; event types inconsistent ("Attack", "Advisory", "Suspicious activity", "Hijack") |
-| Expected size | ~150–250 unique incidents (Mar–Nov 2026) |
-| Owner | S1 / Lane C |
-| Fallback (D-03) | If PDFs prove unreadable: hand-enter incidents from 10–15 key updates, with the PDF page cited per row |
+| What | "Update NNN to JMIC Advisory Note 001-26" PDFs with incident tables (Date, Vessel, Vessel Type, Event Type, Location, Narrative) plus running totals ("Operational Indicators") |
+| **⚠ Corrected: how to get them** | **ukmto.org and londonpandi.com block scripts (HTTP 403, Cloudflare); mscio.eu partly.** PDFs were **downloaded by a person in a normal browser** into Downloads, then copied into `data/raw/jmic_ukmto/` by the agent. Index: 102 updates (1–118), from mscio.eu + search results + the saved UKMTO listing |
+| **⚠ Corrected: which documents** | **Update 080** contains the **full list 28 Feb → 3 Aug** (86 rows). From 9 Aug the full list moved to "JMIC Monthly Statistics", which **has no locations**, so it's usable for count cross-checks only. Incident rows after 3 Aug come from the **"since last report" tables in Updates 081–118** (118 only for incidents ≤ 27 Nov) |
+| **Phase 1 result** | 37 of 39 PDFs (084 and 088 missing; running totals show **0 incidents lost** there) → **215 incident rows, 214 up to the freeze** → `data/interim/jmic_ukmto/incidents_extracted_raw.csv` + `indicators_raw.csv`. 20 monthly-statistics PDFs (Oct 2024 – Apr 2026) kept for cross-checks |
+| De-dup | Proposed key **K3 = UKMTO reference + vessel name** → 213 groups; catches the AZINI repeat; doesn't wrongly merge SAFESEA VISHNU/ZEFYROS (K1 did). Possible duplicates for manual review: 097/098, 113/116 |
+| Validation | IMO: **121 attacks up to 27 Oct** (Strait, Gulf, Gulf of Oman; includes US blockade enforcement), confirmed from the saved Seatrade article. Ours at 27 Oct: 136 incidents in that area, 97 of them Attack/Hijack; JMIC's own total 156. **The gap is reported, not forced** (definitions differ) |
+| Known issues (found) | Our rows exceed JMIC's total by 12 (6 explained; Update 080's list has 6 more rows than its stated total); 5 rows JMIC appears not to count (kept + flagged, Q-C-10); split rows across pages; "NSTR"/"NIL" rows; 094 (3 rows vs "NIL") and 095 (8 vs 7) mismatches; free-text locations; colour-coded types in monthly reports |
+| Owner | S1 Saneha / Lane C |
 
 ---
 
 ## S-D · Pakistan official statistics (validation set)
 
-Small and hand-verified. **Purpose: check whether AIS-based port calls at Karachi / Port Qasim agree with official counts.** It also gives us cargo tonnes and TEU, which AIS can't measure well.
-
-| Sub-source | What | Where (agent must find & show links at CP1-D) | Grain |
-|---|---|---|---|
-| D1 · KPT | Ship movements, cargo tonnes (import/export, dry/liquid), TEU | kpt.gov.pk (statistics / annual reports), Ministry of Maritime Affairs releases, press reports quoting KPT (Business Recorder, Profit) | monthly / fiscal period |
-| D2 · PQA | Vessel calls, cargo tonnes, by terminal | pqa.gov.pk (statistics; **daily shipping & cargo statement PDFs** under `/Content/Media/daily-shipping-and-cargo-handling-reports/`) | monthly; daily PDFs |
-| D3 · PBS | Monthly imports: petroleum group (crude, products, LNG) value and quantity | pbs.gov.pk → Trade statistics → monthly "External Trade" releases | monthly, national |
-
 | Item | Detail |
 |---|---|
-| Output | `data/raw/pakistan_official/official_monthly_raw.csv` with columns `port_or_country, metric, unit, period_label_as_written, value_as_written, source_name, source_url, page_or_table, retrieved_utc, entered_by` |
-| Known issues | Fiscal year (Jul–Jun) vs calendar; "July–March" cumulative figures need differencing to get monthly; units in tonnes, '000 tonnes or million tonnes; TEU vs boxes; press figures may round |
-| Optional D2b (cut first if late) | Sample **one PQA daily statement per week**, May–Oct 2025 and May–Oct 2026 (~52 PDFs), read the "TOTAL SHIPS" counts. This is an independent daily count against AIS. Agent shows 3 parsed examples next to the PDF images before doing the rest |
-| Owner | S3 / Lane D |
+| **⚠ Corrected: key finding** | **No official monthly vessel-call series exists** for Karachi or Port Qasim. **V12 therefore compares AIS calls with official *period totals*** (fiscal years, Jul–Mar, Oct–Mar, the occasional month quoted in press), summed over the same dates |
+| **Phase 1 result** | `data/raw/pakistan_official/official_monthly_raw.csv`: **1,589 rows exactly as written**: 574 PBS petroleum rows (41 monthly files; Aug–Nov 2024 and May 2025 missing), KPT/PQA official figures, 28 press rows. **KPT monthly cargo + TEU for 9 months** from official newsletters (the online query tool never worked) |
+| Notable figures | KPT FY 2025-26: 2,115 calls (5 ship types); KPT 2,182 vessels Mar 2025 – Mar 2026; KPT ship movements 1,045 (Oct 2025 – Mar 2026) vs 994 (INP-WealthPk citing KPT); PQA 1,161 vessels Jul–Mar FY26 vs 1,176; PQA cargo 36.548 m tonnes Jul–Mar FY26. April 2026 record 111,300 TEU: **press only, not an event** |
+| Known issues (found) | 6 failed checks: missing PBS months, 2 PBS revisions, PQA ship-count inconsistency, KPT Dec 2025 dry cargo, KPT FY 2023-24 ship types (1,751 vs 1,767). Units "tons" (press) vs "tonnes". Pending for Phase 2: Q-D-8 (+70 rows), Q-D-10 (−36), Q-D-14 (−218), processed layer only |
+| Owner | S3 Munazza / Lane D |
 
 ---
 
-## S-E · Events table (we build it) + port classification
+## S-E · Events table and port classification (we built these)
 
 | Item | Detail |
 |---|---|
-| Events | ~10–20 rows: `event_date, event_label, event_type (military / diplomatic / shipping / port), source_url`. Candidates the agent must *verify with sources and show*: 28 Feb war begins; US blockade from 13 Apr; IMO evacuation initiative (late Jun) and its pause; US–Iran MoU 18 Jun; ceasefire breakdown (Jul); Persian Gulf Strait Authority / blacklist; KPT monthly TEU record (Apr). **Humans approve the final list** |
-| Port classification | Each selected port gets `zone` (see `03_…md` §3), `inside_hormuz` (bool), `distance_to_hormuz_km` (haversine from the PortWatch Hormuz chokepoint lat/lon) |
-| Owner | S2 (ports), S1 (events) / Lane E |
+| Events | **17 events** (10 high, 7 medium confidence) in `data/raw/events/events_final.csv`, dated in **Gulf Standard Time (UTC+4)**. Two independent sources each; Wikipedia only to find sources |
+| Crisis phases | `crisis_phase.csv`: **Pre-war** (< 28 Feb) · **Shock** 28 Feb–12 Apr (44 days) · **Blockade** 13 Apr–17 Jun (66) · **MoU window** 18 Jun–14 Jul (27) · **Renewed conflict** 15 Jul–27 Nov (136). Every boundary is a high-confidence event (E01, E08, E16, E20) |
+| Port classification | Zones by **geography (lat/lon boxes)**, not country (see `03_…md` §3). Cutoff: ≥ 1 call/day in 2024, **computed with D-06b outlier days excluded** (removed port105). 55 ports pass + **2 context-only** (Bandar Abbas, Gwadar: raw counts only, no % change or ranking) + **13 controls** chosen on prior reasons only |
+| Owner | S2 Fatima (ports), S1 Saneha (events) / Lane E |
 
 ---
 
-## Attribute count (for Task 2 "8–10 meaningful attributes")
-
-From the merged daily table alone: date, port, country, zone, lat, lon, 5 ship-type call counts, total calls, import tonnes, export tonnes, Brent price, daily incident count, distance to Hormuz, plus derived fields. That is **20+ meaningful attributes**, comfortably above the requirement.
+## Attribute count (Task 2: "8–10 meaningful attributes")
+The merged daily table alone has date, port, country, zone, lat, lon, 5 ship-type call counts, total calls, import tonnes, export tonnes, Brent price, daily incident count, distance to Hormuz, crisis phase, plus derived fields: **20+ meaningful attributes**.

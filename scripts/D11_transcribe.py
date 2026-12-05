@@ -395,6 +395,16 @@ for rel, label, quote, note in [
     ("web/press_dailytimes_1510713.html", "'In April' (June 2026 article)", "In April, the port set a new record by handling 111,300 (TEUs)", "")]:
     press("TEU", "KPT", "containers, record month (press-only, D1-A3)", "TEUs", label, "111,300", rel, *APR, "month", quote, note)
 
+# INP-WealthPk (May 11, 2026) citing KPT; only the four figures named in Q-D-13. Appended last so earlier row numbers do not move.
+rel = "web/press_inp_kpt_octmar.html"
+om, om_prev = ("2025-10-01", "2026-03-31"), ("2024-10-01", "2025-03-31")
+for group, metric, unit, label, v, (s, e), quote in [
+        ("vessel calls", "ship movement", "vessels", "Oct 2025-March 2026", "1,045", om, "Ship movement rose 5.13% to 1,045 during Oct 2025-March 2026"),
+        ("vessel calls", "ship movement", "ships", "a year earlier (to Oct 2025-March 2026)", "994", om_prev, "compared to 994 ships a year earlier"),
+        ("cargo", "cargo handled", "million tons", "October 2025–March 2026", "28.335", om, "handled 28.335 million tons of cargo during October 2025–March 2026"),
+        ("cargo", "cargo handled", "million tons", "corresponding period of FY25 (to October 2025–March 2026)", "27.717", om_prev, "compared with 27.717 million tons in the corresponding period of FY25")]:
+    press(group, "KPT", metric, unit, label, v, rel, s, e, "multi-month", quote, "press citing KPT")
+
 # ---------------------------------------------------------------- write
 INTERIM.mkdir(parents=True, exist_ok=True)
 for path, head, data in [(OUT, SPEC, rows), (INTERIM / "official_monthly_raw_flags.csv", FLAG, flags),

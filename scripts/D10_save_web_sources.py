@@ -19,6 +19,7 @@ PAGES = [  # (saved name, url, source label)
     ("press_profit_april_record", PROFIT + "/2026/04/30/karachi-port-handles-record-111300-teus-amid-middle-east-crisis/", "press, April record"),
     ("press_brecorder_40426332", "https://www.brecorder.com/news/40426332/karachi-port-sets-national-record-with-265mn-teus-handled-in-fiscal-year", "press, April record"),
     ("press_dailytimes_1510713", "https://dailytimes.com.pk/1510713/karachi-port-sets-national-record-with-2-65m-teus-handled-in-fiscal-year/", "press, April record"),
+    ("press_inp_kpt_octmar", "https://inp.net.pk/article-detail/inp-wealthpk/kpt-cargo-handling-rises-223-on-strong-dry-bulk-container-growth", "press (INP-WealthPk) citing KPT; link given by reviewer, Q-D-13"),
 ]
 OUT.mkdir(parents=True, exist_ok=True)
 for name, url, source in PAGES:

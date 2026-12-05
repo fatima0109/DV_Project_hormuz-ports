@@ -184,6 +184,18 @@ quotes = d[d.source_class == "press"].quote_under_15_words
 check("press rows: quote under 15 words, found in the saved page", [x for x in quotes if not x or len(x.split()) >= 15], f"{len(quotes)} rows (presence asserted in D11)")
 
 
+def one_value(src, metric, label):
+    x = d[(d.source_file == src) & (d.metric == metric) & (d.period_label_as_written == label)]
+    assert len(x) == 1, (src, metric, label, len(x))
+    return x.n.iloc[0]
+
+
+months_ = sum(one_value("kpt_newsletters/KPT_newsletter_oct-dec_2025.pdf", "IMPORTS & EXPORTS | TOTAL", m) for m in ("OCT, 25", "NOV, 25", "DEC, 25"))
+quarter_ = one_value("kpt_newsletters/KPT_newsletter_jan-mar_2026.pdf", "IMPORTS & EXPORTS | TOTAL", "JAN - MAR, 2026")
+inp_ = one_value("web/press_inp_kpt_octmar.html", "cargo handled", "October 2025–March 2026")
+check("INP press cargo Oct 2025–Mar 2026 agrees with official KPT Oct–Dec months + Jan–Mar quarter (tolerance 0.0015)",
+      [] if abs(months_ + quarter_ - inp_) <= 0.0015 else [f"{months_ + quarter_:.3f} vs {inp_:.3f}"], f"official {months_ + quarter_:.3f} vs press {inp_:.3f}")
+
 # ---------------------------------------------------------------- pictures
 def png(fig):
     b = io.BytesIO()
@@ -248,7 +260,7 @@ for ax, metric, title in [(axs[0], "IMPORTS & EXPORTS | TOTAL", "KPT cargo, offi
     ax.margins(y=.15)
 fig3 = png(fig)
 
-v = d[(d.metric_group == "vessel calls") & d.metric.isin(["ship movement | TOTAL", "vessels | TOTAL", "vessel calls | total", "vessels handled", "ship calls", "vessel calls", "PORT TOTALS | TOTAL NO. OF SHIPS", "ships handled"])]
+v = d[(d.metric_group == "vessel calls") & d.metric.isin(["ship movement | TOTAL", "vessels | TOTAL", "vessel calls | total", "vessels handled", "ship calls", "vessel calls", "PORT TOTALS | TOTAL NO. OF SHIPS", "ships handled", "ship movement"])]
 vt = v[["port_or_country", "period_label_as_written", "period_start", "period_end", "value_as_written", "source_class", "source_file"]].sort_values(["port_or_country", "period_start", "period_end"])
 vt.to_csv(INTERIM / "D2_vessel_call_totals.csv", index=False, encoding="utf-8")
 fig, axs = plt.subplots(1, 2, figsize=(14, 7))
@@ -359,40 +371,34 @@ def q_(n, text, opts, sugg, extra=""):
     return f'<div class="q"><b>Q-D-{n}: {text}</b><br>{extra}{o}<i>Agent\'s suggestion (NOT applied): {sugg}</i><br>Status: <b>WAITING</b></div>'
 
 
-questions = "".join([
-    q_(8, f"PBS petroleum: {len(gaps)} months have no usable file ({', '.join(gaps)}). Fill them?",
-       [("A", f"From the 'same month previous year' column of the file one year later (already saved) → adds {14 * len(gaps)} rows, flagged; e.g. 2024-08 from the 2025-08 file. One method for all five months."),
-        ("B", "From the next month's 'previous month' column → works only where that file exists (not 2024-08, 2024-09, 2024-10) → at most 28 rows."),
-        ("C", "Leave them missing → 0 rows; any monthly petroleum chart has two holes.")],
-       "A, because it covers all five with one rule; the values are later revisions, so they must stay flagged.", table(gap_t)),
-    q_(9, f"PBS figures are revised later. Which version goes into the processed layer? Group dollars differ in {len(revs)} months against the next month's file and {len(revs_y)} against the next year's file.",
-       [("A", f"First publication (what is in the raw file now) → {len(p)} rows unchanged."),
-        ("B", f"Next month's 'previous month' column where available → {detail[chr(110) + 'ext month' + chr(39) + 's ' + chr(39) + 'previous month' + chr(39) + ' column'][1]} cells would change."),
-        ("C", f"Next year's column where available, first publication otherwise → {detail[chr(110) + 'ext year' + chr(39) + 's ' + chr(39) + 'same month' + chr(39) + ' column'][1]} cells would change; recent months stay unrevised, so the series mixes versions.")],
-       "A, plus a revision note: mixing versions would put a step inside the crisis window.",
-       "<details><summary>Group value differences (U.S dollars in thousand)</summary>against next month:" + table(revs) + "against next year:" + table(revs_y) + "</details>"),
-    q_(10, f"Fallback C meant KPT cargo/TEU = annual only (K6, M1). The raw file also holds {n_beyond} KPT cargo/TEU rows from newsletters (monthly, quarterly, annual), the performance report, the default query view and two daily reports. Keep them?",
-       [("A", f"Keep all, flagged → {len(d)} rows."),
-        ("B", f"Keep newsletter tables; drop the default view and daily reports (straddle or follow the freeze) → {int(((d.beyond_fallback_C == 'yes') & d.period_type.isin(['rolling window', 'single day'])).sum())} rows removed."),
-        ("C", f"Strict fallback C → {n_beyond} rows removed; no official monthly KPT cargo at all.")],
-       "B, because the newsletter months are the only official monthly KPT values and the other two cannot be compared with anything."),
-    q_(11, "Official KPT sources disagree (table in section 7). Which one wins in the processed layer? Raw keeps all.",
-       [("A", "The latest KPT publication covering the period → e.g. Jan–Mar 2025 ships 512, FY 2024-25 cargo 53.951."),
-        ("B", "MoMA Year Book / the publication closest to the period → 514 and 53.954."),
-        ("C", "Decide figure by figure.")],
-       "A, as a stated single rule. FY 2023-24 ships needs a separate call: 1,751 (four types) vs 1,767 (printed total whose types add to 1,764)."),
-    q_(12, "V12: which period totals enter the AIS vessel-call comparison?",
-       [("A", "Official totals with exact dates, plus press totals with exact dates (KPT 1 Jul 2025–13 Jun 2026: 2,003; PQA Jul–Mar: 1,161 and 1,176), shown as a separate class. Excluded: PQA 107/122 (month not named) and KPT 2,182 (title spans 13 months, text says 12)."),
-        ("B", "Official only → press rows kept in raw but not compared; PQA then has fiscal years only, so no window that isolates the crisis."),
-        ("C", "A plus 2,182 as March 2025–March 2026.")],
-       "A. Overlapping periods (for example FY and Jan–Mar) must not be counted as independent points."),
-    q_(13, "KPT 1,045 vs 994 ship movements (Oct 2025–Mar 2026, INP-WealthPk, 11 May 2026): I found no article containing these numbers, so they are NOT recorded.",
-       [("A", "You send the link; I verify the numbers on the page and add 2 press rows."), ("B", "Leave them out → 0 rows.")], "A."),
-    q_(14, f"{n_pre} rows end before 2024: {n_pre_pbs} are PBS 2023 (approved); {n_pre - n_pre_pbs} are FY 2021-22 and 2022-23 columns of the PQA and KPT five-year web tables. You also said no other pre-2024 data.",
-       [("A", f"Keep them, flagged → {len(d)} rows."), ("B", f"Remove the {n_pre - n_pre_pbs} FY 2021-22 / 2022-23 rows from the raw file.")],
-       "B, to follow 'no other pre-2024 data' literally; the saved web pages still hold them."),
-    q_(15, "docs/02 fixes ten columns. Freeze status, source class, period dates, quotes and notes are in data/interim/D/official_monthly_raw_flags.csv (joined by row number). Keep it that way?",
-       [("A", "Yes → raw file unchanged."), ("B", "Add the flag columns to the raw CSV → 13 extra columns on all rows.")], "A."),
+n_drop = int(((d.beyond_fallback_C == "yes") & d.period_type.isin(["rolling window", "single day"])).sum())
+answered = pd.DataFrame([
+    ("Newsletter downloads", "within D1-A4", "confirmed"),
+    ("Q-D-8", "A, with condition", "NOT APPLIED: would fill. Waiting below"),
+    ("Q-D-9", "A, with condition", "in effect: first publication stays in raw. Revision note: later PBS columns revise earlier values; see the two comparison checks"),
+    ("Q-D-10", "B, with condition", "NOT APPLIED: would delete. Waiting below"),
+    ("Q-D-11", "A, with condition", "recorded as a Phase 2 selection rule; raw keeps every value. FY 2023-24 ships (1,751 vs 1,767) is not settled by it"),
+    ("Q-D-12", "A, with condition", "recorded: V12 compares official and press totals with exact dates; 107/122 and 2,182 stay in raw, not compared. The INP ship rows have exact periods"),
+    ("Q-D-13", "article link given", "done: 4 press rows added"),
+    ("Q-D-14", "B, with condition", "NOT APPLIED: would delete. Waiting below"),
+    ("Q-D-15", "A, with condition", "in effect: ten columns, flags in companion file"),
+    ("Failed checks", "stay as found", "carried to the Phase 2 rules meeting"),
+], columns=["item", "answer (Munazza, type R, 5 Dec 2026)", "what happened"])
+WAIT = [("A", "Take to the Phase 2 rules meeting; apply there to the processed layer only → 0 raw rows change."),
+        ("B", "Apply to the raw file now (needs an exception to 'Phase 1 is raw only')."),
+        ("C", "Drop the suggestion → 0 rows change.")]
+inp_other = ("Not recorded, seen in the same article: imports 18.185 vs 17.139 and their split (dry bulk, liquid, dry general, general cargo); exports 10.149 vs 10.578 and split; "
+             "containers 1.364 vs 1.338 million TEUs, import/export and terminal split (the article calls this 'H1 FY26'); oil tankers 275, bulk carriers 134, container ships 542.")
+questions = "<h3>Answers received</h3>" + answered.to_html(classes="t", index=False) + "<h3>Still waiting</h3>" + "".join([
+    q_(8, f"(accepted A, not applied) Filling {len(gaps)} PBS months ({', '.join(gaps)}) from the file one year later would add {14 * len(gaps)} rows. Where should it happen?",
+       WAIT, "A: a gap filled in the processed layer, flagged, leaves raw as published.", table(gap_t)),
+    q_(10, f"(accepted B, not applied) Dropping the default query view and the two daily reports would remove {n_drop} rows. Where should it happen?",
+       WAIT, "A: these rows are already flagged straddles / after freeze, so a processed-layer filter can exclude them."),
+    q_(14, f"(accepted B, not applied) Removing the FY 2021-22 and 2022-23 columns of the PQA and KPT web tables would remove {n_pre - n_pre_pbs} rows. Where should it happen?",
+       WAIT, "A: the pre_2024 flag lets the processed layer exclude them."),
+    q_(16, "The INP article holds more figures than the four you named. Record them too?",
+       [("A", "No → raw keeps the four rows."), ("B", "Yes → add them as press rows citing KPT.")],
+       "A, because the same periods are largely covered by official newsletters (October–December 2025 months, January–March 2026).", f"<p>{inp_other}</p>"),
 ])
 
 problems = [
@@ -402,10 +408,11 @@ problems = [
     "PBS Import files for August, September and October 2024 answer HTTP 404 (twice each). November 2024 and May 2025 have no Import file link. Summary_November_2024.pdf also 404 twice.",
     "<b>What the summary files contain</b> (revised November 2024, May 2025, revised May 2025): total exports, imports and trade balance only (monthly, yearly, cumulative; rupees and US dollars in million). <b>No petroleum rows.</b> Not used.",
     "PBS gives quantity only for petroleum products and crude. LNG, LPG and 'others' have values only; V-checks on LNG tonnes are not possible from these files.",
-    "KPT newsletters (seven issues, about 52 MB) were downloaded under your instruction to collect every official vessel-call figure (D1-A4); please confirm that was within it. Several are image-only, so their figures were read by eye and checked by the sums in section 3.",
+    "KPT newsletters (seven issues, about 52 MB) were downloaded under D1-A4 (confirmed by Munazza). Several are image-only, so their figures were read by eye and checked by the sums in section 3.",
     "PQA web table: terminal ship counts do not add to the printed total in three years: 2021-22 1718 vs 1691; 2022-23 1489 vs 1490; 2024-25 1396 vs 1544 (the FOTCO cell is blank there). Nothing filled or corrected.",
     "KPT Oct–Dec 2025 newsletter prints combined Total Dry Cargo for DEC as 3.496; its own components give 3.469 (and the grand total 4.688 agrees with 3.469). Looks like swapped digits in the source (page image in section 6). Recorded as printed.",
-    "The two FAILs on 'first publication equals later column' are PBS revisions, not transcription errors (Q-D-9). The FAIL on missing months is Q-D-8.",
+    "The six FAILs (missing PBS months; two PBS revision comparisons; PQA ship counts; KPT December 2025 dry cargo; KPT FY 2023-24 ship types) stay recorded as found and go to the Phase 2 rules meeting.",
+    "INP-WealthPk (May 11, 2026), press citing KPT: 4 rows added. The article writes 'million tons' (the answer said tonnes); recorded as the article writes it. 994 is labelled 'ships' and 1,045 is a 'ship movement' count of 'vessels'. The saved page was fetched on 3 Dec 17:46 PKT in an earlier attempt at this step and reused; its sha256 matches its meta.json.",
     "While checking, one transcription error of mine was found and fixed before this report: the PQA container 'TOTAL (IMP + EXP)' rows had been given unit '000 Tonnes' instead of TEUs.",
     "KPT Apr–Jun 2025 newsletter: FY 2023-24 vessel types add to 1,764, printed total 1,767. Nothing corrected.",
     "No official monthly vessel-call figure exists in anything collected. Press monthly PQA figures (107, 122; 3.629, 3.676) do not name the month; the dates in the flags file are only the window of the article.",
@@ -453,11 +460,11 @@ page = re.sub(r"<!--.*?-->", "", page, flags=re.S)
 rep = {
     "{{CP_ID}}": "CP1-D2", "{{LANE}}": "D", "{{TITLE}}": "Pakistan official statistics: raw transcription", "{{MODEL}}": "Claude Sonnet 5.5",
     "{{UTC_TIME}}": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "{{SCRIPTS}}": "scripts/D06–D12, D_common.py", "{{REVIEWER}}": "Munazza (R)",
-    "{{WHAT_I_DID}}": "<li>Opened KPT's two http reports; retried the April 2026 query twice more; fell back (Q-D-2 C).</li><li>Downloaded PBS Import files 2023-01..2026-10 where available (first-file check passed) and the gap-month summaries.</li><li>Downloaded KPT newsletters 2024–2026 and saved the source web and press pages.</li><li>Transcribed figures as written into official_monthly_raw.csv; no conversion, no filling.</li><li>Ran integrity checks; changed no value.</li>",
+    "{{WHAT_I_DID}}": "<li><b>5 Dec update:</b> logged Munazza's answers; added 4 INP press rows at the end (earlier rows unchanged); applied nothing that deletes, fills, converts or corrects (section 8).</li><li>Opened KPT's two http reports; retried the April 2026 query twice more; fell back (Q-D-2 C).</li><li>Downloaded PBS Import files 2023-01..2026-10 where available (first-file check passed) and the gap-month summaries.</li><li>Downloaded KPT newsletters 2024–2026 and saved the source web and press pages.</li><li>Transcribed figures as written into official_monthly_raw.csv and ran integrity checks; no conversion, no filling.</li>",
     "{{KEY_NUMBERS_ROWS}}": key, "{{CHECK_ROWS}}": check_rows, "{{FIGURES}}": figures,
     "{{HEAD_TABLE}}": table(short.head(10)), "{{TAIL_TABLE}}": table(short.tail(10)), "{{PROFILE_TABLE}}": table(prof),
     "{{PDF_SIDE_BY_SIDE}}": side, "{{PROBLEMS}}": "".join(f"<li>{x}</li>" for x in problems) + "<li><b>Sources that disagree:</b>" + table(dis) + "</li>",
-    "{{NEXT_STEPS}}": "<li>Copy your answers into docs/05_decisions_log.md.</li><li>Apply only the approved options (gap filling, rows to keep or drop), rerun D11 and D12.</li><li>Hand the approved raw file to the merge step; log it.</li>",
+    "{{NEXT_STEPS}}": "<li>Log the answers to the waiting questions in docs/05_decisions_log.md.</li><li>Carry the failed checks and any deferred item to the Phase 2 rules meeting; change no raw value.</li>",
     "{{FILES_ROWS}}": file_rows,
 }
 for key_, v_ in rep.items():

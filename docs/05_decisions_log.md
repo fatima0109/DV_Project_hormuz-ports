@@ -220,3 +220,247 @@ Approval type: **G** = group meeting · **R** = lane reviewer in chat (see `04_a
 | CP2-D-defer | 5 Dec 2026 | CP2-D-profile | Handling of Q-D-8, Q-D-10, Q-D-14, Q-D-17 to Q-D-28 | These questions go to the group rules meeting; don't apply anything. Write all your open Phase 2 questions to reports/checkpoints/CP2-D-questions.md (ID, question, every option with rows affected, suggestion with reason, who should decide; plain text). Then stay idle. Don't commit. All 15 questions remain open. | User in chat (name not stated) | R |
 | CP2-E-defer | 5 Dec 2026 | CP2-E-profile | Handling of Q-E-38, Q-E-39, Q-E-40 | These questions go to the group rules meeting; don't apply anything. Open Phase 2 questions written to reports/checkpoints/CP2-E-questions.md (ID, question, options with rows affected, suggestion, who decides). Stay idle. Don't commit. | User in chat (name not stated) | R |
 | C-P2-Q | 5 Dec 2026 | CP2-C-profile | Answers to Q-C-12..21 | Not answered here: they go to the group rules meeting; apply nothing. Agent writes all open Phase 2 questions to reports/checkpoints/CP2-C-questions.md, then stays idle. Do not commit. | User in chat (name not stated; assigned reviewer: Saneha) | R |
+| Q-E-38 | 5 Dec 2026 | CP2 rules meeting | R-E1: new Gwadar label_note text | A: "Context only: below 1 call/day in 2024; raw counts only (Q-E-23)" (port431, 1 row). Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-E-39 | 5 Dec 2026 | CP2 rules meeting | R-E1: how to apply the Gwadar change | A: change the text in scripts/E07_write_dim_port.py and update the pinned hashes in E00, E13 and E15. Lane A must also update the pinned hash in A06 and A09. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-E-40 | 5 Dec 2026 | CP2 rules meeting | R-E3: blank Pre-war start date | A: fill start_date = 2019-01-01 and days = 2615 in the clean copy made in Phase 3 (item C8); raw file unchanged. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-E2 | 5 Dec 2026 | CP2 rules meeting | dim_port columns (14 of 14 checks pass) | Confirmed. 0 rows affected. | Saneha, Fatima, Munazza | G |
+| Q-B-3 | 5 Dec 2026 | CP2 rules meeting | Approve the Brent fill-in dry run and rules R-B1 to R-B5 (incl. R-B1b) | A: approve all as proposed. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-B-4 | 5 Dec 2026 | CP2 rules meeting | R-B6: which days go into the monthly Brent mean | A: trading days only (brent_imputed = false). Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-B-5 | 5 Dec 2026 | CP2 rules meeting | Columns of the Brent output (brent_filled) | B: date, brent_usd, brent_imputed, last_trading_date (keep last_trading_date). Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-A-6 | 5 Dec 2026 | CP2 rules meeting | D-06a: distance X | A: X = 300 km (adds Khor Fakkan, Fujairah, Port of Sohar). Sets the open D-06a parameter. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-A-7 | 5 Dec 2026 | CP2 rules meeting | D-06a day rule: does the trailing 30-day mean include the tested day? | A: no, use the 30 days before the tested day (3,395 port-days). Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-A-8 | 5 Dec 2026 | CP2 rules meeting | R-A11 / C1: what counts as previously active before a zero-run of >= 14 days | A: mean >= 1 call/day in the 90 days before (15 runs, 12 ports, 535 port-days). Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-A-9 | 5 Dec 2026 | CP2 rules meeting | C1: treatment of qualifying zero-runs | B: flag (zero_run column) and footnote, and also set low_confidence on run days; rows stay in all calculations. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-A-10 | 5 Dec 2026 | CP2 rules meeting | R-A7: D-06b where MAD = 0, and which columns | B: portcalls only; where MAD = 0 use the mean-absolute-deviation fallback. CONDITION: Lane A confirms no port changes cutoff status (confirmation pending). Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-A-11 | 5 Dec 2026 | CP2 rules meeting | D-06b: 2026 mixes two regimes | B: D-06b amended: 2026 computed separately before 28 Feb and from 28 Feb (ports and chokepoints). Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-A2 | 5 Dec 2026 | CP2 rules meeting | Type for import and export tonnes | A: float. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-A3 | 5 Dec 2026 | CP2 rules meeting | Port name | A: take port_name_std from dim_port, joined on port_id. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-A5 | 5 Dec 2026 | CP2 rules meeting | Days with calls but zero import and export tonnes | A: no action. | Saneha, Fatima, Munazza | G |
+| R-K2 | 5 Dec 2026 | CP2 rules meeting | Type for chokepoint capacity | A: integer. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-A1 | 5 Dec 2026 | CP2 rules meeting | Parse date to a date type | Approved. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-A4 | 5 Dec 2026 | CP2 rules meeting | Confirm portcalls = sum of the 5 types | Approved (0 violations found). | Saneha, Fatima, Munazza | G |
+| R-A6 | 5 Dec 2026 | CP2 rules meeting | Confirm no duplicate (port_id, date) | Approved (0 found). | Saneha, Fatima, Munazza | G |
+| R-A9 | 5 Dec 2026 | CP2 rules meeting | Keep NULL import/export if any appears | Approved (0 rows). | Saneha, Fatima, Munazza | G |
+| R-A10 | 5 Dec 2026 | CP2 rules meeting | Keep the date-window filter as a guard | Approved (0 rows removed). | Saneha, Fatima, Munazza | G |
+| R-A12 | 5 Dec 2026 | CP2 rules meeting | Carry context_only (Bandar Abbas, Gwadar); exclude from % change and rankings | Approved. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-K1 | 5 Dec 2026 | CP2 rules meeting | Parse chokepoint date to a date type | Approved. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-K4 | 5 Dec 2026 | CP2 rules meeting | Confirm n_total = sum of types; capacity differences kept (Q-A-3) | Approved (0 violations). | Saneha, Fatima, Munazza | G |
+| R-K5 | 5 Dec 2026 | CP2 rules meeting | Confirm no negative chokepoint values | Approved (0 found). | Saneha, Fatima, Munazza | G |
+| R-K6 | 5 Dec 2026 | CP2 rules meeting | Confirm no duplicate chokepoint keys | Approved (0 found). | Saneha, Fatima, Munazza | G |
+| R-K7 | 5 Dec 2026 | CP2 rules meeting | Chokepoint outlier flag, keep values | Approved; method follows Q-A-11 B. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-8 | 5 Dec 2026 | CP2 rules meeting | R-D5: PBS gap months (2024-08 to 2024-11, 2025-05) | A: fill from next year's "same month" column, flagged (+70 rows, processed layer only). Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-10 | 5 Dec 2026 | CP2 rules meeting | R-D5: 36 default-view and daily-report rows ending after or straddling the freeze | A: exclude them from the processed layer. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-14 | 5 Dec 2026 | CP2 rules meeting | R-D5: 386 rows ending before 2024 | B: keep all rows with the pre_2024 flag. | Saneha, Fatima, Munazza | G |
+| Q-D-17 | 5 Dec 2026 | CP2 rules meeting | R-D1: periods with no named month or ambiguous labels | A: unnamed months get empty dates (type "month not named"); April record stays 2026-04; March to March rows stay as written. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-18 | 5 Dec 2026 | CP2 rules meeting | R-D1: derive monthly figures by differencing cumulative totals | A: record the rule as written (same source only). | Saneha, Fatima, Munazza | G |
+| Q-D-19 | 5 Dec 2026 | CP2 rules meeting | R-D2 / C6: are "tons"/"Tons" metric tonnes | A: yes, on all 292 rows; the assumption is stated in the report. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-20 | 5 Dec 2026 | CP2 rules meeting | R-D2: scale of PQA unit "TEUS" | A: thousand TEU, with an inferred-scale flag (15 rows). Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-21 | 5 Dec 2026 | CP2 rules meeting | R-D2: standard unit for ship counts and PBS money; dash values | A: "ship calls", "PKR million", "USD thousand"; no currency conversion; a dash becomes empty. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-22 | 5 Dec 2026 | CP2 rules meeting | R-D3: port ID for the 574 PBS national rows | A: no port ID; entity "Pakistan". Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-23 | 5 Dec 2026 | CP2 rules meeting | R-D4: KPT FY 2023-24 ship total, which gets source_rank 1 | A: 1,767 rank 1; 1,751 rank 2 (both kept). Not yet applied. | Saneha, Fatima, Munazza (item marked: Munazza) | G |
+| Q-D-24 | 5 Dec 2026 | CP2 rules meeting | R-D4: ranking rule for the other 11 conflicting figures | A: official beats press; latest publication wins; within one publication table or chart beats headline or prose. "Latest" = latest retrieved for undated pages. Not yet applied. | Saneha, Fatima, Munazza (item marked: Munazza) | G |
+| Q-D-25 | 5 Dec 2026 | CP2 rules meeting | R-D4: PBS revisions (110 values) | A: keep the first publication and add a revision note. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-26 | 5 Dec 2026 | CP2 rules meeting | R-D4: PQA terminal ship counts that do not add to the printed total | A: use the printed total and flag the three years. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-27 | 5 Dec 2026 | CP2 rules meeting | R-D4: KPT December 2025 Total Dry Cargo (3.496 vs 3.469 million) | B: use 3.469 calculated from the components, flagged "corrected" (1 value, processed layer). Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-28 | 5 Dec 2026 | CP2 rules meeting | R-D6: vessel-call period totals for validation_periods | A: all 12 official rows (rank 2 kept, not plotted) plus 7 press rows as a separate class. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-C1 | 5 Dec 2026 | CP2 rules meeting | Text split across pages | Approved, option A: join each fragment to its parent row. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-C2 | 5 Dec 2026 | CP2 rules meeting | NSTR rows | Approved, option A: remove from incidents and count them (2 rows). Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-C9 | 5 Dec 2026 | CP2 rules meeting | Incidents after the freeze | Approved, option A: remove from incidents and report it (1 row, 225-26). Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-C13 | 5 Dec 2026 | CP2 rules meeting | Reference typos and reuse | Approved, option A: keep as written and add a note. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-C14 | 5 Dec 2026 | CP2 rules meeting | Words split by line wrapping in PDF cells | Approved, option A: replace line breaks by spaces and repair split words from a reviewed list. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-C15 | 5 Dec 2026 | CP2 rules meeting | Placeholder vessel names | Approved, option A: vessel name empty with name_withheld = true; raw kept. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-C16 | 5 Dec 2026 | CP2 rules meeting | Indicators file | Approved, option A: use 166 for Update 110's total (167 kept); leave the 8 blank new-since-last-report values blank. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-C-12 | 5 Dec 2026 | CP2 rules meeting | R-C3: which date is the incident date | C: use the narrative date where earlier than the report date, only after a person has checked each moved row; report date kept in its own column. Saneha checks the 38 rows (pending). | Saneha, Fatima, Munazza | G |
+| Q-C-13 | 5 Dec 2026 | CP2 rules meeting | R-C4: gas carriers and generic cargo vessels | A: Gas carrier is its own category; "Cargo"/"Cargo Vessel" go to Other. Plus a helper column portwatch_type. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-C-14 | 5 Dec 2026 | CP2 rules meeting | R-C5: category for Blockade enforcement | A: category Other; raw label kept. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-C-15 | 5 Dec 2026 | CP2 rules meeting | R-C5: soft labels whose narrative describes a strike or boarding | B: map the label only, plus a column narrative_says_hit. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-C-16 | 5 Dec 2026 | CP2 rules meeting | R-C6: zone rules and Unknown rows | B: keywords approved and a person assigns the Unknown rows: Saneha assigns the 17 (pending). The 36 place-to-zone assignments are approved. | Saneha, Fatima, Munazza | G |
+| Q-C-17 | 5 Dec 2026 | CP2 rules meeting | R-C7: surviving AZINI row and possible duplicates | A: keep the Update 110 row, add the Update 111 narrative as a later note; keep pairs 097/098 and 113/116 as two incidents each. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-C-18 | 5 Dec 2026 | CP2 rules meeting | R-C10: approximate coordinates | A: coordinates only for written positions (7 rows), all others zone level; V4 drawn at zone level at documented representative points. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-C-19 | 5 Dec 2026 | CP2 rules meeting | R-C11 / C5: Update 080 list has 6 rows more than its stated total | A: keep all rows and state the difference in the reconciliation. | Saneha, Fatima, Munazza | G |
+| Q-C-20 | 5 Dec 2026 | CP2 rules meeting | R-C12: ZEFYROS event type lost in extraction | A: restore "Attack (serious)" in cleaning, citing Update 080 page 13; raw not edited. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-C17 | 5 Dec 2026 | CP2 rules meeting | NEW rule: spot check of extraction accuracy | Spot-check 20 random incident rows against their PDF pages and record the error rate (pending). | Saneha, Fatima, Munazza | G |
+| Q-C-21 | 5 Dec 2026 | CP2 rules meeting | R-C11: which count is set against IMO's 121 at 27 Oct | C: show the whole table of definitions with no single headline. | Saneha, Fatima, Munazza | G |
+| Q-E-38 | 5 Dec 2026 | CP2 rules meeting (Lane E) | R-E1: new text for Gwadar's label_note | A: 'Context only: below 1 call/day in 2024; raw counts only (Q-E-23)'. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-E-39 | 5 Dec 2026 | CP2 rules meeting (Lane E) | R-E1: how to apply the Gwadar change | A: change the text in E07 and update the pinned hashes in E00, E13 and E15. Lane A must also update the pinned hash in A06 and A09. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-E-40 | 5 Dec 2026 | CP2 rules meeting (Lane E) | R-E3: blank Pre-war start date | A: fill start_date = 2019-01-01 and days = 2615 in the Phase 3 clean copy (C8); raw file unchanged. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-E2 | 5 Dec 2026 | CP2 rules meeting (Lane E) | dim_port columns complete | Confirmed. | Saneha, Fatima, Munazza | G |
+| Q-B-3 | 5 Dec 2026 | CP2 rules meeting (Lane B) | Approve the fill-in dry run and rules R-B1 to R-B5 (incl. R-B1b) | A: approve all as proposed. | Saneha, Fatima, Munazza | G |
+| Q-B-4 | 5 Dec 2026 | CP2 rules meeting (Lane B) | R-B6: days in the monthly Brent mean | A: trading days only (brent_imputed = false). | Saneha, Fatima, Munazza | G |
+| Q-B-5 | 5 Dec 2026 | CP2 rules meeting (Lane B) | Columns kept in brent_filled | B: date, brent_usd, brent_imputed, last_trading_date (keep last_trading_date). | Saneha, Fatima, Munazza | G |
+| Q-A-6 | 5 Dec 2026 | CP2 rules meeting (Lane A) | D-06a: distance X | A: X = 300 km. Sets the open value in D-06a. | Saneha, Fatima, Munazza | G |
+| Q-A-7 | 5 Dec 2026 | CP2 rules meeting (Lane A) | D-06a day rule: does the trailing 30-day mean include the tested day? | A: no, use the 30 days before the tested day. | Saneha, Fatima, Munazza | G |
+| Q-A-8 | 5 Dec 2026 | CP2 rules meeting (Lane A) | R-A11: meaning of 'previously active' before a zero-run | A: mean of 1 call/day or more in the 90 days before. | Saneha, Fatima, Munazza | G |
+| Q-A-9 | 5 Dec 2026 | CP2 rules meeting (Lane A) | C1: what happens to qualifying zero-runs | B: zero_run flag and footnote, and also low_confidence on run days; rows stay in all calculations. | Saneha, Fatima, Munazza | G |
+| Q-A-10 | 5 Dec 2026 | CP2 rules meeting (Lane A) | R-A7: D-06b where MAD = 0, and which columns | B: portcalls only; mean-absolute-deviation fallback where MAD = 0. CONDITION: Lane A confirms no port changes cutoff status (PENDING). | Saneha, Fatima, Munazza | G |
+| Q-A-11 | 5 Dec 2026 | CP2 rules meeting (Lane A) | D-06b: 2026 mixes two regimes | B: D-06b amended: 2026 is computed separately before 28 Feb and from 28 Feb. | Saneha, Fatima, Munazza | G |
+| R-A2 | 5 Dec 2026 | CP2 rules meeting (Lane A) | Type for import and export tonnes | A: float. | Saneha, Fatima, Munazza | G |
+| R-A3 | 5 Dec 2026 | CP2 rules meeting (Lane A) | Port name | A: port_name_std from dim_port, joined on port_id. | Saneha, Fatima, Munazza | G |
+| R-A5 | 5 Dec 2026 | CP2 rules meeting (Lane A) | Days with calls but zero import and export tonnes | A: no action. | Saneha, Fatima, Munazza | G |
+| R-K2 | 5 Dec 2026 | CP2 rules meeting (Lane A) | Type for chokepoint capacity | A: integer. | Saneha, Fatima, Munazza | G |
+| R-A1 | 5 Dec 2026 | CP2 rules meeting (Lane A) | Parse date to a date type | Approved. | Saneha, Fatima, Munazza | G |
+| R-A4 | 5 Dec 2026 | CP2 rules meeting (Lane A) | Confirm portcalls = sum of the 5 types | Approved. | Saneha, Fatima, Munazza | G |
+| R-A6 | 5 Dec 2026 | CP2 rules meeting (Lane A) | Confirm no duplicate (port_id, date) | Approved. | Saneha, Fatima, Munazza | G |
+| R-A9 | 5 Dec 2026 | CP2 rules meeting (Lane A) | Keep NULL import/export if any appears | Approved. | Saneha, Fatima, Munazza | G |
+| R-A10 | 5 Dec 2026 | CP2 rules meeting (Lane A) | Keep the date-window filter as a guard | Approved. | Saneha, Fatima, Munazza | G |
+| R-A12 | 5 Dec 2026 | CP2 rules meeting (Lane A) | Carry context_only; exclude from % change and rankings | Approved. | Saneha, Fatima, Munazza | G |
+| R-K1 | 5 Dec 2026 | CP2 rules meeting (Lane A) | Chokepoints: parse date to a date type | Approved. | Saneha, Fatima, Munazza | G |
+| R-K4 | 5 Dec 2026 | CP2 rules meeting (Lane A) | Chokepoints: confirm n_total = sum of types; keep capacity differences | Approved. | Saneha, Fatima, Munazza | G |
+| R-K5 | 5 Dec 2026 | CP2 rules meeting (Lane A) | Chokepoints: confirm no negative values | Approved. | Saneha, Fatima, Munazza | G |
+| R-K6 | 5 Dec 2026 | CP2 rules meeting (Lane A) | Chokepoints: confirm no duplicate keys | Approved. | Saneha, Fatima, Munazza | G |
+| R-K7 | 5 Dec 2026 | CP2 rules meeting (Lane A) | Chokepoints: add outlier flag, keep values | Approved (method follows the Q-A-11 amendment). | Saneha, Fatima, Munazza | G |
+| Q-D-8 | 5 Dec 2026 | CP2 rules meeting (Lane D) | R-D5: PBS months with no import file | A (flagged): fill from next year's 'same month' column in the processed layer, flagged; raw unchanged. | Saneha, Fatima, Munazza | G |
+| Q-D-10 | 5 Dec 2026 | CP2 rules meeting (Lane D) | R-D5: 36 rows ending after or straddling the freeze | A: exclude them from the processed layer. | Saneha, Fatima, Munazza | G |
+| Q-D-14 | 5 Dec 2026 | CP2 rules meeting (Lane D) | R-D5: rows ending before 2024 | B: keep all rows with the pre_2024 flag. | Saneha, Fatima, Munazza | G |
+| Q-D-17 | 5 Dec 2026 | CP2 rules meeting (Lane D) | R-D1: dating unnamed or ambiguous periods | A: unnamed months get empty dates ('month not named'); April record stays 2026-04; March-to-March rows stay as written. | Saneha, Fatima, Munazza | G |
+| Q-D-18 | 5 Dec 2026 | CP2 rules meeting (Lane D) | R-D1: derive monthly figures from cumulative totals | A: record the rule as written (same source only). | Saneha, Fatima, Munazza | G |
+| Q-D-19 | 5 Dec 2026 | CP2 rules meeting (Lane D) | R-D2: are 'tons' / 'Tons' metric tonnes | A: yes, on all of them; assumption stated in the report. | Saneha, Fatima, Munazza | G |
+| Q-D-20 | 5 Dec 2026 | CP2 rules meeting (Lane D) | R-D2: scale of the PQA unit 'TEUS' | A: thousand TEU, with an inferred-scale flag. | Saneha, Fatima, Munazza | G |
+| Q-D-21 | 5 Dec 2026 | CP2 rules meeting (Lane D) | R-D2: standard unit for other rows and dash values | A: 'ship calls', 'PKR million', 'USD thousand'; no currency conversion; a dash becomes empty. | Saneha, Fatima, Munazza | G |
+| Q-D-22 | 5 Dec 2026 | CP2 rules meeting (Lane D) | R-D3: port ID for PBS national rows | A: no port ID; entity 'Pakistan'. | Saneha, Fatima, Munazza | G |
+| Q-D-23 | 5 Dec 2026 | CP2 rules meeting (Lane D) | R-D4: KPT FY 2023-24 ship total with source_rank 1 | A (Munazza): 1,767 rank 1, 1,751 rank 2. | Saneha, Fatima, Munazza | G |
+| Q-D-24 | 5 Dec 2026 | CP2 rules meeting (Lane D) | R-D4: ranking rule for the other 11 conflicts | A (Munazza): official beats press; latest publication wins; table or chart beats headline or prose. 'Latest' = latest retrieved for undated pages. | Saneha, Fatima, Munazza | G |
+| Q-D-25 | 5 Dec 2026 | CP2 rules meeting (Lane D) | R-D4: PBS revisions | A: keep the first publication and add a revision note. | Saneha, Fatima, Munazza | G |
+| Q-D-26 | 5 Dec 2026 | CP2 rules meeting (Lane D) | R-D4: PQA terminal counts vs printed total | A: use the printed total and flag the three years. | Saneha, Fatima, Munazza | G |
+| Q-D-27 | 5 Dec 2026 | CP2 rules meeting (Lane D) | R-D4: KPT December 2025 Total Dry Cargo | B: use 3.469 calculated from the components, flagged 'corrected'; raw unchanged. | Saneha, Fatima, Munazza | G |
+| Q-D-28 | 5 Dec 2026 | CP2 rules meeting (Lane D) | R-D6: totals in validation_periods | A: all 12 official rows (rank 2 kept, not plotted) plus 7 press rows as a separate class. | Saneha, Fatima, Munazza | G |
+| R-C1 | 5 Dec 2026 | CP2 rules meeting (Lane C) | Text split across pages | Approved, option A: join each fragment to its parent row. | Saneha, Fatima, Munazza | G |
+| R-C2 | 5 Dec 2026 | CP2 rules meeting (Lane C) | NSTR rows | Approved, option A: remove from incidents and count them. | Saneha, Fatima, Munazza | G |
+| R-C9 | 5 Dec 2026 | CP2 rules meeting (Lane C) | Incidents after the freeze | Approved, option A: remove from incidents and report it. | Saneha, Fatima, Munazza | G |
+| R-C13 | 5 Dec 2026 | CP2 rules meeting (Lane C) | Reference typos and reuse | Approved, option A: keep as written and add a note. | Saneha, Fatima, Munazza | G |
+| R-C14 | 5 Dec 2026 | CP2 rules meeting (Lane C) | Words split by line wrapping | Approved, option A: replace line breaks by spaces; repair split words from a reviewed list. | Saneha, Fatima, Munazza | G |
+| R-C15 | 5 Dec 2026 | CP2 rules meeting (Lane C) | Placeholder vessel names | Approved, option A: vessel name empty with name_withheld = true; raw kept. | Saneha, Fatima, Munazza | G |
+| R-C16 | 5 Dec 2026 | CP2 rules meeting (Lane C) | Indicators file | Approved, option A: use 166 for Update 110's total (167 kept); leave blank 'new since last report' values blank. | Saneha, Fatima, Munazza | G |
+| Q-C-12 | 5 Dec 2026 | CP2 rules meeting (Lane C) | R-C3: which date is the incident date | C: narrative date where earlier, only after a person checks each moved row. Saneha checks the 38 rows (PENDING). | Saneha, Fatima, Munazza | G |
+| Q-C-13 | 5 Dec 2026 | CP2 rules meeting (Lane C) | R-C4: gas carriers and generic cargo vessels | A: Gas carrier its own category, generic cargo to Other; plus a helper column portwatch_type. | Saneha, Fatima, Munazza | G |
+| Q-C-14 | 5 Dec 2026 | CP2 rules meeting (Lane C) | R-C5: category for Blockade enforcement | A: Other; raw label kept. | Saneha, Fatima, Munazza | G |
+| Q-C-15 | 5 Dec 2026 | CP2 rules meeting (Lane C) | R-C5: soft-labelled rows whose narrative describes a strike or boarding | B: map the label only, plus column narrative_says_hit. | Saneha, Fatima, Munazza | G |
+| Q-C-16 | 5 Dec 2026 | CP2 rules meeting (Lane C) | R-C6: zone rules and Unknown rows | B: keywords approved; Saneha assigns the 17 Unknown rows (PENDING); the 36 place-to-zone assignments approved. | Saneha, Fatima, Munazza | G |
+| Q-C-17 | 5 Dec 2026 | CP2 rules meeting (Lane C) | R-C7: AZINI survivor and possible duplicates | A: keep the Update 110 row, Update 111 narrative as a later note; keep both pairs as two incidents each. | Saneha, Fatima, Munazza | G |
+| Q-C-18 | 5 Dec 2026 | CP2 rules meeting (Lane C) | R-C10: approximate coordinates | A: coordinates only for written positions, others at zone level; V4 drawn at zone level at documented representative points. | Saneha, Fatima, Munazza | G |
+| Q-C-19 | 5 Dec 2026 | CP2 rules meeting (Lane C) | R-C11/C5: Update 080 list has 6 rows more than its total | A: keep all rows and state the difference in the reconciliation. | Saneha, Fatima, Munazza | G |
+| Q-C-20 | 5 Dec 2026 | CP2 rules meeting (Lane C) | R-C12: ZEFYROS event type lost in extraction | A: restore 'Attack (serious)' in cleaning, citing Update 080 page 13. | Saneha, Fatima, Munazza | G |
+| R-C17 | 5 Dec 2026 | CP2 rules meeting (Lane C) | NEW rule: extraction accuracy | Added: spot-check 20 random incident rows against their PDF pages and record the error rate (PENDING). | Saneha, Fatima, Munazza | G |
+| Q-C-21 | 5 Dec 2026 | CP2 rules meeting (Lane C) | R-C11: which count is set against IMO's 121 | C: show the whole table of definitions with no single headline. | Saneha, Fatima, Munazza | G |
+| Q-E-38 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Gwadar label_note text | A: "Context only: below 1 call/day in 2024; raw counts only (Q-E-23)". | Saneha, Fatima, Munazza | G |
+| Q-E-39 | 5 Dec 2026 | Phase 2 rules meeting (type G) | How to apply the Gwadar change | A: change the text in E07 and update the pinned hashes in E00, E13 and E15. Condition: Lane A must also update the pinned hash in A06 and A09. | Saneha, Fatima, Munazza | G |
+| Q-E-40 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Blank Pre-war start | A: fill it in the Phase 3 clean copy (start 2019-01-01, days 2615); raw file untouched. | Saneha, Fatima, Munazza | G |
+| R-E2 | 5 Dec 2026 | Phase 2 rules meeting (type G) | dim_port columns complete | Confirmed; no change. | Saneha, Fatima, Munazza | G |
+| Q-B-3 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Brent fill-in dry run and rules R-B1 to R-B5 | A: approve all as proposed. | Saneha, Fatima, Munazza | G |
+| Q-B-4 | 5 Dec 2026 | Phase 2 rules meeting (type G) | R-B6: days in the monthly Brent mean | A: trading days only (brent_imputed = false). | Saneha, Fatima, Munazza | G |
+| Q-B-5 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Columns kept in brent_filled | B: keep last_trading_date as well. | Saneha, Fatima, Munazza | G |
+| Q-A-6 | 5 Dec 2026 | Phase 2 rules meeting (type G) | D-06a distance cutoff X | A: X = 300 km. | Saneha, Fatima, Munazza | G |
+| Q-A-7 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Day rule: does the trailing 30-day mean include the tested day? | A: no, the 30 days before it. | Saneha, Fatima, Munazza | G |
+| Q-A-8 | 5 Dec 2026 | Phase 2 rules meeting (type G) | R-A11: what counts as previously active before a zero-run | A: mean of at least 1 call/day in the 90 days before. | Saneha, Fatima, Munazza | G |
+| Q-A-9 | 5 Dec 2026 | Phase 2 rules meeting (type G) | C1: what happens to qualifying zero-runs | B: also set low_confidence on run days; rows stay in calculations. | Saneha, Fatima, Munazza | G |
+| Q-A-10 | 5 Dec 2026 | Phase 2 rules meeting (type G) | R-A7: D-06b where MAD = 0 | B: portcalls only, with the mean-absolute-deviation fallback where MAD = 0. Condition: Lane A confirms no port changes cutoff status. | Saneha, Fatima, Munazza | G |
+| Q-A-11 | 5 Dec 2026 | Phase 2 rules meeting (type G) | D-06b in 2026 | B: D-06b amended: 2026 is computed separately before and from 28 Feb. | Saneha, Fatima, Munazza | G |
+| R-A2 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Type for import and export tonnes | A: float. | Saneha, Fatima, Munazza | G |
+| R-A3 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Port name | A: take port_name_std from dim_port, joined on port_id. | Saneha, Fatima, Munazza | G |
+| R-A5 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Days with calls but zero import and export tonnes | A: no action. | Saneha, Fatima, Munazza | G |
+| R-K2 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Type for chokepoint capacity | A: integer. | Saneha, Fatima, Munazza | G |
+| R-A1 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Parse date to a date type (ports) | Approved. | Saneha, Fatima, Munazza | G |
+| R-A4 | 5 Dec 2026 | Phase 2 rules meeting (type G) | portcalls = sum of the 5 types | Approved. | Saneha, Fatima, Munazza | G |
+| R-A6 | 5 Dec 2026 | Phase 2 rules meeting (type G) | No duplicate (port_id, date) | Approved. | Saneha, Fatima, Munazza | G |
+| R-A9 | 5 Dec 2026 | Phase 2 rules meeting (type G) | NULL import/export while calls > 0 stays NULL | Approved. | Saneha, Fatima, Munazza | G |
+| R-A10 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Date-window filter on ports | Approved. | Saneha, Fatima, Munazza | G |
+| R-A12 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Context-only ports: carry flag, exclude from % change and rankings | Approved. | Saneha, Fatima, Munazza | G |
+| R-K1 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Parse date to a date type (chokepoints) | Approved. | Saneha, Fatima, Munazza | G |
+| R-K4 | 5 Dec 2026 | Phase 2 rules meeting (type G) | n_total = sum of types; capacity differences kept | Approved. | Saneha, Fatima, Munazza | G |
+| R-K5 | 5 Dec 2026 | Phase 2 rules meeting (type G) | No negative values (chokepoints) | Approved. | Saneha, Fatima, Munazza | G |
+| R-K6 | 5 Dec 2026 | Phase 2 rules meeting (type G) | No duplicate keys (chokepoints) | Approved. | Saneha, Fatima, Munazza | G |
+| R-K7 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Chokepoint outlier flag, values kept | Approved. | Saneha, Fatima, Munazza | G |
+| Q-D-8 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Fill the 5 missing PBS months in the processed layer | A: fill from next year's 'same month' column, flagged (+70 rows). | Saneha, Fatima, Munazza | G |
+| Q-D-10 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Rows ending after the freeze or straddling it | A: exclude from the processed layer (36 rows). | Saneha, Fatima, Munazza | G |
+| Q-D-14 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Rows ending before 2024 | B: keep all, with the pre_2024 flag. | Saneha, Fatima, Munazza | G |
+| Q-D-17 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Periods that name no month or are ambiguous | A: unnamed months get NULL dates; April record stays 2026-04; March 2025 to March 2026 stays as written. | Saneha, Fatima, Munazza | G |
+| Q-D-18 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Deriving months by differencing | A: record the same-source rule; it derives nothing from today's data. | Saneha, Fatima, Munazza | G |
+| Q-D-19 | 5 Dec 2026 | Phase 2 rules meeting (type G) | 'tons' / 'Tons' as metric tonnes | A: yes, on all rows; the assumption is stated in the report. | Saneha, Fatima, Munazza | G |
+| Q-D-20 | 5 Dec 2026 | Phase 2 rules meeting (type G) | PQA 'TEUS' scale | A: thousand TEU (x 1,000), with an inferred-scale flag. | Saneha, Fatima, Munazza | G |
+| Q-D-21 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Units other than tonnes and TEU; values written as a dash | A: unit_std 'ship calls', 'PKR million', 'USD thousand'; no currency conversion; dash becomes NULL. | Saneha, Fatima, Munazza | G |
+| Q-D-22 | 5 Dec 2026 | Phase 2 rules meeting (type G) | port_id for PBS national rows | A: NULL port_id, entity 'Pakistan'. | Saneha, Fatima, Munazza | G |
+| Q-D-23 | 5 Dec 2026 | Phase 2 rules meeting (type G) | KPT FY 2023-24 ship total, source_rank | A (decided by Munazza): 1,767 rank 1; 1,751 rank 2; both kept. | Saneha, Fatima, Munazza | G |
+| Q-D-24 | 5 Dec 2026 | Phase 2 rules meeting (type G) | source_rank rule for the other 11 conflicts | A (decided by Munazza): official beats press; latest publication wins; table or chart beats headline or prose. 'Latest' = latest retrieved for undated pages. | Saneha, Fatima, Munazza | G |
+| Q-D-25 | 5 Dec 2026 | Phase 2 rules meeting (type G) | PBS revisions in later files | A: keep the first publication and add a revision note. | Saneha, Fatima, Munazza | G |
+| Q-D-26 | 5 Dec 2026 | Phase 2 rules meeting (type G) | PQA terminal ship counts differ from the printed total | A: use the printed total; flag the three years. | Saneha, Fatima, Munazza | G |
+| Q-D-27 | 5 Dec 2026 | Phase 2 rules meeting (type G) | KPT December 2025 Total Dry Cargo | B: use 3.469 from the components, flagged "corrected" (processed layer). | Saneha, Fatima, Munazza | G |
+| Q-D-28 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Contents of validation_periods (V12) | A: all official rows (rank 2 kept, not plotted) plus press rows as a separate class. | Saneha, Fatima, Munazza | G |
+| R-C1 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Text split across pages | Approved, option A: join each fragment to its parent row. | Saneha, Fatima, Munazza | G |
+| R-C2 | 5 Dec 2026 | Phase 2 rules meeting (type G) | NSTR rows | Approved, option A: remove from incidents and count them. | Saneha, Fatima, Munazza | G |
+| R-C9 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Incidents after the freeze | Approved, option A: remove from incidents and report it. | Saneha, Fatima, Munazza | G |
+| R-C13 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Reference typos and reuse | Approved, option A: keep as written and add a note. | Saneha, Fatima, Munazza | G |
+| R-C14 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Words split by line wrapping | Approved, option A: replace line breaks by spaces; repair split words from a reviewed list. | Saneha, Fatima, Munazza | G |
+| R-C15 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Placeholder vessel names | Approved, option A: vessel name empty with name_withheld = true; raw kept. | Saneha, Fatima, Munazza | G |
+| R-C16 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Indicators file | Approved, option A: use 166 for Update 110's total (167 kept); blanks stay blank. | Saneha, Fatima, Munazza | G |
+| Q-C-12 | 5 Dec 2026 | Phase 2 rules meeting (type G) | R-C3: which date is the incident date | C: the narrative's earlier explicit date, only after a person has checked each row. Saneha checks the 38 rows. | Saneha, Fatima, Munazza | G |
+| Q-C-13 | 5 Dec 2026 | Phase 2 rules meeting (type G) | R-C4: gas carriers and generic cargo vessels | A: as in the mapping table; plus a helper column portwatch_type. | Saneha, Fatima, Munazza | G |
+| Q-C-14 | 5 Dec 2026 | Phase 2 rules meeting (type G) | R-C5: 'Blockade enforcement' category | A: Other, raw label kept. | Saneha, Fatima, Munazza | G |
+| Q-C-15 | 5 Dec 2026 | Phase 2 rules meeting (type G) | R-C5: soft label but narrative describes a strike or boarding | B: map the label and add a column narrative_says_hit. | Saneha, Fatima, Munazza | G |
+| Q-C-16 | 5 Dec 2026 | Phase 2 rules meeting (type G) | R-C6: zone rules and Unknown rows | B: approve; Saneha assigns the 17 Unknown rows; the 36 place-to-zone assignments are approved. | Saneha, Fatima, Munazza | G |
+| Q-C-17 | 5 Dec 2026 | Phase 2 rules meeting (type G) | R-C7: AZINI survivor and the two manual-review pairs | A: keep Update 110's row, add Update 111's narrative as a later note; both pairs stay as two incidents. | Saneha, Fatima, Munazza | G |
+| Q-C-18 | 5 Dec 2026 | Phase 2 rules meeting (type G) | R-C10: coordinates | A: coordinates only for written positions; V4 is drawn at zone level at documented representative points. | Saneha, Fatima, Munazza | G |
+| Q-C-19 | 5 Dec 2026 | Phase 2 rules meeting (type G) | Update 080 list has 6 rows more than its stated total | A: keep all; state the difference in the reconciliation. | Saneha, Fatima, Munazza | G |
+| Q-C-20 | 5 Dec 2026 | Phase 2 rules meeting (type G) | R-C12: ZEFYROS event type lost in extraction | A: restore 'Attack (serious)' in cleaning, citing Update 080 page 13. | Saneha, Fatima, Munazza | G |
+| R-C17 | 5 Dec 2026 | Phase 2 rules meeting (type G) | NEW rule: accuracy spot check of incident extraction | New: spot-check 20 random incident rows against their PDF pages and record the error rate. | Saneha, Fatima, Munazza | G |
+| Q-C-21 | 5 Dec 2026 | Phase 2 rules meeting (type G) | R-C11: which count is set against IMO's 121 | C: show the whole definitions table and no single headline. | Saneha, Fatima, Munazza | G |
+| Q-E-38 | 5 Dec 2026 | Rules meeting (Phase 2) | R-E1: new text for Gwadar's label_note | A: 'Context only: below 1 call/day in 2024; raw counts only (Q-E-23)' (1 row, port431). Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-E-39 | 5 Dec 2026 | Rules meeting (Phase 2) | R-E1: how to apply the Gwadar change | A: change the text in scripts/E07_write_dim_port.py and update the pinned hashes in E00, E13 and E15. Lane A must also update the pinned hash in scripts/A06_download_ports.py and scripts/A09_checkpoint_CP2A.py. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-E-40 | 5 Dec 2026 | Rules meeting (Phase 2) | R-E3: blank Pre-war start date | A: fill start_date = 2019-01-01 and days = 2615 in the clean copy made in Phase 3 (item C8); raw file unchanged. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-E2 | 5 Dec 2026 | Rules meeting (Phase 2) | dim_port columns | Confirmed (14 of 14 checks pass, 0 rows affected). | Saneha, Fatima, Munazza | G |
+| Q-B-3 | 5 Dec 2026 | Rules meeting (Phase 2) | Approve the fill-in dry run and rules R-B1 to R-B5 (including R-B1b) | A: approve all as proposed. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-B-4 | 5 Dec 2026 | Rules meeting (Phase 2) | R-B6: days in the monthly Brent mean | A: trading days only (brent_imputed = false). Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-B-5 | 5 Dec 2026 | Rules meeting (Phase 2) | Columns of brent_filled | B: date, brent_usd, brent_imputed, last_trading_date (keep last_trading_date). Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-A-6 | 5 Dec 2026 | Rules meeting (Phase 2) | D-06a: distance X | A: X = 300 km (adds Khor Fakkan, Fujairah, Port of Sohar to the region rule). Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-A-7 | 5 Dec 2026 | Rules meeting (Phase 2) | D-06a day rule: does the trailing 30-day mean include the tested day? | A: no, use the 30 days before the tested day. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-A-8 | 5 Dec 2026 | Rules meeting (Phase 2) | R-A11 / C1: 'previously active' before a zero-run of 14 days or more | A: mean of 1 call/day or more in the 90 days before. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-A-9 | 5 Dec 2026 | Rules meeting (Phase 2) | C1: handling of qualifying zero-runs | B: zero_run flag and footnote, and low_confidence on run days; rows stay in all calculations. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-A-10 | 5 Dec 2026 | Rules meeting (Phase 2) | R-A7: D-06b where MAD = 0, and which columns | B: portcalls only; where MAD = 0 use z = (x - median) / (1.253314 x mean absolute deviation). CONDITION: Lane A confirms no port changes cutoff status (confirmation PENDING). Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-A-11 | 5 Dec 2026 | Rules meeting (Phase 2) | D-06b: 2026 mixes two regimes | B: D-06b amended: 2026 is computed separately before 28 Feb and from 28 Feb. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-A2 | 5 Dec 2026 | Rules meeting (Phase 2) | Type for import and export tonnes | A: float. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-A3 | 5 Dec 2026 | Rules meeting (Phase 2) | Port name | A: port_name_std from dim_port, joined on port_id. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-A5 | 5 Dec 2026 | Rules meeting (Phase 2) | Days with calls but zero import and export tonnes | A: no action. | Saneha, Fatima, Munazza | G |
+| R-K2 | 5 Dec 2026 | Rules meeting (Phase 2) | Type for chokepoint capacity | A: integer. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-A1 | 5 Dec 2026 | Rules meeting (Phase 2) | Parse port date to a date type | Approved. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-A4 | 5 Dec 2026 | Rules meeting (Phase 2) | Confirm portcalls = sum of the 5 types | Approved. | Saneha, Fatima, Munazza | G |
+| R-A6 | 5 Dec 2026 | Rules meeting (Phase 2) | Confirm no duplicate (port_id, date) | Approved. | Saneha, Fatima, Munazza | G |
+| R-A9 | 5 Dec 2026 | Rules meeting (Phase 2) | Keep NULL import/export if any appears | Approved. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-A10 | 5 Dec 2026 | Rules meeting (Phase 2) | Keep the port date-window filter as a guard | Approved. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-A12 | 5 Dec 2026 | Rules meeting (Phase 2) | Carry context_only (Bandar Abbas, Gwadar); exclude from % change and rankings | Approved. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-K1 | 5 Dec 2026 | Rules meeting (Phase 2) | Parse chokepoint date to a date type | Approved. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-K4 | 5 Dec 2026 | Rules meeting (Phase 2) | Confirm n_total = sum of types; capacity differences kept (Q-A-3) | Approved. | Saneha, Fatima, Munazza | G |
+| R-K5 | 5 Dec 2026 | Rules meeting (Phase 2) | Confirm no negative chokepoint values | Approved. | Saneha, Fatima, Munazza | G |
+| R-K6 | 5 Dec 2026 | Rules meeting (Phase 2) | Confirm no duplicate chokepoint keys | Approved. | Saneha, Fatima, Munazza | G |
+| R-K7 | 5 Dec 2026 | Rules meeting (Phase 2) | Chokepoint outlier flag, values kept | Approved (2026 split per Q-A-11 B). Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-8 | 5 Dec 2026 | Rules meeting (Phase 2) | R-D5: five PBS months with no import file | A: fill from next year's 'same month' column in the processed layer, flagged. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-10 | 5 Dec 2026 | Rules meeting (Phase 2) | R-D5: 36 rows ending after or straddling the freeze | A: exclude them from the processed layer. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-14 | 5 Dec 2026 | Rules meeting (Phase 2) | R-D5: rows ending before 2024 | B: keep all rows with the pre_2024 flag. | Saneha, Fatima, Munazza | G |
+| Q-D-17 | 5 Dec 2026 | Rules meeting (Phase 2) | R-D1: periods with no named month or an ambiguous label | A: unnamed months get empty dates (type 'month not named'); April record stays 2026-04; March-to-March rows stay as written. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-18 | 5 Dec 2026 | Rules meeting (Phase 2) | R-D1: derive monthly figures by differencing cumulatives? | A: record the rule as written (same source only). | Saneha, Fatima, Munazza | G |
+| Q-D-19 | 5 Dec 2026 | Rules meeting (Phase 2) | R-D2 / C6: are 'tons' and 'Tons' metric tonnes? | A: yes, on all of them; the assumption is stated in the report. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-20 | 5 Dec 2026 | Rules meeting (Phase 2) | R-D2: scale of the PQA unit 'TEUS' | A: thousand TEU (x 1,000), with an inferred-scale flag. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-21 | 5 Dec 2026 | Rules meeting (Phase 2) | R-D2: standard units for other rows, and dash values | A: 'ship calls', 'PKR million', 'USD thousand'; no currency conversion; a dash becomes empty. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-22 | 5 Dec 2026 | Rules meeting (Phase 2) | R-D3: port ID for PBS national rows | A: no port ID; entity 'Pakistan'. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-23 | 5 Dec 2026 | Rules meeting (Phase 2) | R-D4: source_rank 1 for KPT FY 2023-24 ship total | A: 1,767 rank 1, 1,751 rank 2 (Munazza). Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-24 | 5 Dec 2026 | Rules meeting (Phase 2) | R-D4: ranking rule for the other 11 conflicting figures | A: official beats press; latest publication wins; table or chart beats headline or prose. 'Latest' = latest retrieved for undated pages (Munazza). Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-25 | 5 Dec 2026 | Rules meeting (Phase 2) | R-D4: PBS revisions | A: keep the first publication and add a revision note. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-26 | 5 Dec 2026 | Rules meeting (Phase 2) | R-D4: PQA ship counts that do not add up | A: use the printed total and flag the three years. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-27 | 5 Dec 2026 | Rules meeting (Phase 2) | R-D4: KPT December 2025 Total Dry Cargo | B: use 3.469 million (from components), flagged 'corrected'; raw unchanged. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-D-28 | 5 Dec 2026 | Rules meeting (Phase 2) | R-D6: totals in validation_periods | A: all 12 official rows (rank 2 kept, not plotted) plus 7 press rows as a separate class. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-C1 | 5 Dec 2026 | Rules meeting (Phase 2) | Join text split across pages | Approved, option A: join each fragment to its parent row. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-C2 | 5 Dec 2026 | Rules meeting (Phase 2) | NSTR rows | Approved, option A: remove from incidents and count them. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-C9 | 5 Dec 2026 | Rules meeting (Phase 2) | Incidents after the freeze | Approved, option A: remove from incidents and report. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-C13 | 5 Dec 2026 | Rules meeting (Phase 2) | Reference typos and reuse | Approved, option A: keep as written and add a note. | Saneha, Fatima, Munazza | G |
+| R-C14 | 5 Dec 2026 | Rules meeting (Phase 2) | Words split by line wrapping | Approved, option A: replace line breaks by spaces and repair split words from a reviewed list. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-C15 | 5 Dec 2026 | Rules meeting (Phase 2) | Placeholder vessel names | Approved, option A: vessel name empty with name_withheld = true; raw kept. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-C16 | 5 Dec 2026 | Rules meeting (Phase 2) | Indicators file | Approved, option A: use 166 for Update 110's total (167 kept); the 8 blank values stay blank. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-C-12 | 5 Dec 2026 | Rules meeting (Phase 2) | R-C3: which date is the incident date? | C: narrative date where earlier than the UKMTO-number date, only after a person checks each moved row; report date kept in its own column. Saneha checks the 38 rows (PENDING). | Saneha, Fatima, Munazza | G |
+| Q-C-13 | 5 Dec 2026 | Rules meeting (Phase 2) | R-C4: gas carriers and generic cargo vessels | A: Gas carrier is its own category, generic cargo goes to Other; plus a helper column portwatch_type. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-C-14 | 5 Dec 2026 | Rules meeting (Phase 2) | R-C5: category for 'Blockade enforcement' | A: Other; raw label kept. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-C-15 | 5 Dec 2026 | Rules meeting (Phase 2) | R-C5: soft-label rows whose narrative describes a strike or boarding | B: map the label only and add column narrative_says_hit. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-C-16 | 5 Dec 2026 | Rules meeting (Phase 2) | R-C6: zone rules and Unknown rows | B: approve the keywords; Saneha assigns the 17 Unknown rows (PENDING). The 36 place-to-zone assignments are approved. | Saneha, Fatima, Munazza | G |
+| Q-C-17 | 5 Dec 2026 | Rules meeting (Phase 2) | R-C7: surviving AZINI row and two possible duplicates | A: keep the Update 110 row, add the Update 111 narrative as a later note; keep both pairs as two incidents each. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-C-18 | 5 Dec 2026 | Rules meeting (Phase 2) | R-C10: approximate coordinates | A: coordinates only for written positions, others at zone level; V4 is drawn at zone level at documented representative points. Not yet applied. | Saneha, Fatima, Munazza | G |
+| Q-C-19 | 5 Dec 2026 | Rules meeting (Phase 2) | R-C11 / C5: Update 080 list has 6 rows more than its stated total | A: keep all rows and state the difference in the reconciliation. | Saneha, Fatima, Munazza | G |
+| Q-C-20 | 5 Dec 2026 | Rules meeting (Phase 2) | R-C12: ZEFYROS event type lost in extraction | A: restore 'Attack (serious)' in cleaning, citing Update 080 page 13; raw unchanged. Not yet applied. | Saneha, Fatima, Munazza | G |
+| R-C17 | 5 Dec 2026 | Rules meeting (Phase 2) | New rule: extraction accuracy check | Added: spot-check 20 random incident rows against their PDF pages and record the error rate (PENDING). | Saneha, Fatima, Munazza | G |
+| Q-C-21 | 5 Dec 2026 | Rules meeting (Phase 2) | R-C11: which count is set against IMO's 121 at 27 Oct? | C: show the whole table of definitions with no single headline. Not yet applied. | Saneha, Fatima, Munazza | G |

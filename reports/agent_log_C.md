@@ -40,3 +40,4 @@
 | 2026-12-05 12:46 | C20_profile_p2.py | incidents_extracted_raw.csv, indicators_raw.csv | data/interim/jmic_ukmto/p2/, reports/checkpoints/CP2-C-profile.html | 221 -> 221 (preview 213) | Profile only; no rule applied. Q-C-12..21 waiting. |
 | 2026-12-05 12:46 | (note) | C20_profile_p2.py | - | - | Re-run several times while fixing: a missing column, two-date cells (date now the one written with the UKMTO number in the preview), regex characters broken by an in-place edit, chart/text updates. The last run is the one on the checkpoint. |
 | 2026-12-05 12:56 | (manual write) | CP2-C-profile.html, p2/preview_rows.csv | reports/checkpoints/CP2-C-questions.md | no rows changed | Q-C-12..21 written for the group rules meeting; option counts checked by read-only queries. Nothing applied. |
+- 2026-12-05 17:35 PKT Rules meeting (type G) logged: 61 rows appended to docs/05_decisions_log.md for Lanes A-E, as instructed. Nothing applied, no data changed, no commit. Stopped.

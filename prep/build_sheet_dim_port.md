@@ -11,7 +11,7 @@ Python reference: `scripts/P2_reference_E.py` → `data/interim/E/p2_reference/d
 | | |
 |---|---|
 | Input | `data\clean\dim_port.csv`: 70 rows, 13 fields, sha256 `74d4dea1087b11c9ccb323a4627326c83c6a397816d708c0a880278f4735c446` (after Q-E-38 A / Q-E-39 A). **Open it read-only; never overwrite it.** |
-| Output | `data\clean\dim_port_typed.csv` and `data\clean\dim_port_typed.hyper`: 70 rows, 13 fields. **The file name is open: see Q-E-41.** |
+| Output | `data\clean\dim_port_typed.csv` and `data\clean\dim_port_typed.hyper`: 70 rows, 13 fields. Name decided: Q-E-41 A. |
 
 ## Steps
 
@@ -37,5 +37,5 @@ If step 4 or 5 shows another count, **stop and send the screenshot**: do not pat
 
 ## Questions for the group
 
-- **Q-E-41 · Output file names.** `data\clean\dim_port.csv` is the approved file (sha256 74d4dea1…), pinned by `E00`, by Lane A's A06 and A09, and by the decisions log. A Prep CSV written to the same name would replace it with different bytes (quoting, Boolean text) and break those pins. This sheet therefore uses `dim_port_typed.csv/.hyper`. Option A: use the `_typed` names (suggested). Option B: write `dim_port.csv` and re-pin the hash in all four places after the run. Only the group can choose.
+- **Q-E-41 · decided A (type R; Fatima and Saneha).** Prep outputs are named `dim_port_typed`, `events_typed` and `crisis_phase_typed`, so the approved `data\clean\dim_port.csv` (sha256 74d4dea1…) and its pins in E00, A06, A09 and the decisions log are never overwritten.
 - **Verification (step 2.5) will compare values, not bytes:** Prep may write Boolean and number text differently from pandas; the comparison will normalise `True/true` and trailing zeros.

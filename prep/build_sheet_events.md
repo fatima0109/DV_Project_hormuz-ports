@@ -12,7 +12,7 @@ Python reference: `scripts/P2_reference_E.py` → `data/interim/E/p2_reference/`
 | | |
 |---|---|
 | Inputs | `data\raw\events\events_final.csv` (17 rows, 17 fields) and `data\raw\events\crisis_phase.csv` (5 rows, 6 fields). Raw files: **open read-only, never overwrite.** For the coverage check also Lane A's `dim_date` output (2,888 rows; file name as in `build_sheet_dim_date.md`). |
-| Outputs | `data\clean\events_typed.csv/.hyper` (17 rows) and `data\clean\crisis_phase_typed.csv/.hyper` (5 rows). **Names open: Q-E-41 (see `build_sheet_dim_port.md`).** |
+| Outputs | `data\clean\events_typed.csv/.hyper` (17 rows) and `data\clean\crisis_phase_typed.csv/.hyper` (5 rows). Names decided: Q-E-41 A (`_typed`; see `build_sheet_dim_port.md`). |
 
 ## Steps · phases (`crisis_phase`)
 

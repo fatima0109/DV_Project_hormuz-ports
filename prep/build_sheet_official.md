@@ -23,7 +23,7 @@ Python reference: `scripts/P2_reference_D.py` → `data/interim/D/p2_reference/`
 | Lookup tables (joined) | `entity_map.csv` (3 rows), `unit_map.csv` (25), `period_map.csv` (95: 90 labels in the raw file + 5 labels of the Q-D-8 fill rows), `row_flags.csv` (114), `source_rank.csv` (33), `vcall_map.csv` (8). All in `prep\mappings\`, key columns named like the raw columns so Prep suggests the join clause itself. |
 | Output 1 | `data\clean\official_clean.csv` and `.hyper`: **1,623 rows**, 29 fields: the 10 raw fields + `row_key, entity, port_id, unit_std, unit_multiplier, unit_assumption, value_std, period_start, period_end, period_type, source_class, freeze_status, pre_2024, filled, fill_source_file, figure_id, source_rank, check_flag, revision_note`. |
 | Output 2 | `data\clean\validation_periods.csv` and `.hyper`: **19 rows**, 15 fields: `entity, port_id, period_start, period_end, days, v12_class, calls_reported, source_rank_v12, n_sources, metric, unit_std, source_name, page_or_table, source_url, check_flag`. |
-| Names | Follow the Q-E-41 outcome (see `build_sheet_dim_port.md`). No file of these names exists in `data\clean` now. |
+| Names | **Confirmed (Munazza, type R, 6 Dec 2026): `official_clean` and `validation_periods`**, in line with the _clean naming decided for Lanes A and C. The sheet already used exactly these names, so no step changed. No file of these names exists in `data\clean` now. |
 
 ## What each lookup table encodes
 

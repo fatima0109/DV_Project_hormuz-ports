@@ -18,8 +18,8 @@ sys.dont_write_bytecode = True
 from E_common import ROOT, log  # noqa: E402
 
 SCRIPT = "scripts/E00_run_all.py"
-EXPECTED_SHA = "2d69a3029b3074509523277d67da74e7797545aff54262ea9b0288db45376be0"  # 70 ports (Q-E-37)
-EXPECTED_71 = "3f153865222b88a710c80a9bda5523c951dac979dbcd4c392ebd8625751624b8"   # 71 ports (CP1-E1)
+EXPECTED_SHA = "74d4dea1087b11c9ccb323a4627326c83c6a397816d708c0a880278f4735c446"  # 70 ports (Q-E-37, Gwadar note Q-E-38 A)
+EXPECTED_71 = "f0709d7957ce531ea3a1db9341532de17dce8763a837ff9f21a33534bbf559c7"   # 71 ports (CP1-E1, Gwadar note Q-E-38 A)
 
 ORDER = [
     "E01_download_portwatch_dbs.py",     # ports and chokepoints databases -> data/interim/ports_db.csv
@@ -107,7 +107,7 @@ def main():
     final = sha(work / "data" / "clean" / "dim_port.csv")
     rows = len((work / "data" / "clean" / "dim_port.csv").read_bytes().splitlines()) - 1
     results = [("dim_port after E07 is the 71-port file", after_e07 == EXPECTED_71),
-               ("final dim_port sha256 matches 2d69a302...", final == EXPECTED_SHA),
+               ("final dim_port sha256 matches 74d4dea1...", final == EXPECTED_SHA),
                ("final dim_port has 70 ports", rows == 70)]
     results += [(f"rebuilt {p} is byte-identical to the project file", sha(work / p) == sha(ROOT / p) != "missing")
                 for p in COMPARE]

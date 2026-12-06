@@ -8,7 +8,7 @@ from E_common import ROOT, log, sha256
 SCRIPT = "scripts/E07_write_dim_port.py"
 OUT = ROOT / "data" / "clean" / "dim_port.csv"
 CUTOFF = 1.0  # Q-E-18 = A
-CONTEXT_ONLY = ["port107", "port431"]  # Q-E-23: Bandar Abbas, Gwadar (Gwadar pending Munazza)
+CONTEXT_ONLY = ["port107", "port431"]  # Q-E-23: Bandar Abbas, Gwadar (Munazza approved)
 CONTROLS = ["port1114", "port57", "port31", "port118", "port1265", "port311", "port960",
             "port474", "port664", "port815", "port1160", "port218", "port174"]  # Q-E-19
 CONTROL_NAMES = ["Rotterdam", "Antwerp", "Algeciras", "Barcelona", "Tangier-Mediterranean", "Durban", "Port Klang",
@@ -18,7 +18,7 @@ LABELS = {
     "port776": "Mumbai-JNPT (combined)",
     "port664": "Los Angeles-Long Beach (combined)",
     "port107": "Context only: below 1 call/day in 2024; raw counts only; on the Strait (D-02)",
-    "port431": "Context only: below 1 call/day in 2024; raw counts only; needs Munazza's OK",
+    "port431": "Context only: below 1 call/day in 2024; raw counts only (Q-E-23)",  # Q-E-38 A, Q-E-39 A (5 Dec 2026)
 }
 
 p, d, m, freeze, matches, extras, controls, pool, draft = build()

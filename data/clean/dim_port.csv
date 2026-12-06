@@ -30,7 +30,7 @@ port362,Fujairah,Fujairah,United Arab Emirates,ARE,25.20017278,56.35942059,Z2,Fa
 port561,Khor Fakkan,Khor Fakkan,United Arab Emirates,ARE,25.35368858,56.36875484,Z2,False,False,False,,115.8
 port746,Salalah,Salalah,Oman,OMN,16.94229498,54.0083198,Z2,False,False,False,,1081.0
 port988,Port of Sohar,Port of Sohar,Oman,OMN,24.51168743,56.6127179,Z2,False,False,False,,200.0
-port431,Gwadar,Gwadar,Pakistan,PAK,25.10895254,62.33856519,Z3,False,False,True,Context only: below 1 call/day in 2024; raw counts only; needs Munazza's OK,564.5
+port431,Gwadar,Gwadar,Pakistan,PAK,25.10895254,62.33856519,Z3,False,False,True,Context only: below 1 call/day in 2024; raw counts only (Q-E-23),564.5
 port543,Karachi,Karachi,Pakistan,PAK,24.82327471,66.98321718,Z3,False,False,False,,1028.3
 port775,Muhammad Bin Qasim,Muhammad Bin Qasim,Pakistan,PAK,24.80838458,67.32181857,Z3,False,False,False,,1062.2
 port1199,Sikka,Sikka,India,IND,22.36483725,69.80786454,Z4,False,False,False,,1382.0

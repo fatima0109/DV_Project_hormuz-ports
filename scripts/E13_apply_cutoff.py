@@ -9,7 +9,7 @@ from E_common import ROOT, log
 SCRIPT = "scripts/E13_apply_cutoff.py"
 DIM = ROOT / "data" / "clean" / "dim_port.csv"
 RERUN = ROOT / "reports" / "checkpoints" / "CP1-E1_rerun_Q-E-37.csv"
-OLD_SHA = "3f153865222b88a710c80a9bda5523c951dac979dbcd4c392ebd8625751624b8"
+OLD_SHA = "f0709d7957ce531ea3a1db9341532de17dce8763a837ff9f21a33534bbf559c7"  # 71 rows, Gwadar note Q-E-38 A
 
 raw = DIM.read_bytes()
 old = hashlib.sha256(raw).hexdigest()

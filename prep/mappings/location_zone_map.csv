@@ -1,0 +1,114 @@
+location_key,location_as_extracted,incident_zone,zone_rule,incident_rows
+"23NM NORTHEAST OF DOHA, QATAR","23NM northeast of DOHA, QATAR",Arabian Gulf,2 place name: DOHA,1
+36NM N OF DUBAI,36NM N of Dubai,Arabian Gulf,2 place name: DUBAI,1
+"40NM SOUTHEAST OF UMM QASR, IRAQ","40NM southeast of Umm Qasr, Iraq",Arabian Gulf,2 place name: UMMQASR,1
+ARABIAN GULF,Arabian Gulf,Arabian Gulf,1 sea name: ARABIANGULF,16
+ARABIAN GULF (NORTH OF JEBEL ALI),Arabian Gulf (North of Jebel Ali),Arabian Gulf,1 sea name: ARABIANGULF,1
+"ARABIAN GULF 24NM NORTHWEST OF PORT RASHID, UAE","Arabian Gulf 24NM northwest of Port Rashid, UAE",Arabian Gulf,1 sea name: ARABIANGULF,1
+"ARABIAN GULF 28NM SOUTH OF AL-FAW, IRAQ","Arabian Gulf 28NM south of Al-Faw, Iraq",Arabian Gulf,1 sea name: ARABIANGULF,1
+ARABIAN GULF IVO KHARG ISLAND,Arabian Gulf IVO Kharg Island,Arabian Gulf,1 sea name: ARABIANGULF,1
+"ARABIAN GULF, APPROX 12 NM FROM THE COAST OF UAE.","Arabian Gulf, approx 12 NM from the coast of UAE.",Arabian Gulf,1 sea name: ARABIANGULF,1
+"ARABIAN GULF, AT ANCHOR IN UAE TTW ABOUT 11–13 NM OFF THE COAST.","Arabian Gulf, at anchor in UAE TTW about 11–13 NM off the coast.",Arabian Gulf,1 sea name: ARABIANGULF,1
+"ARABIAN GULF, EASTBOUND PRIOR TO ENTERING THE STRAIT OF HORMUZ","Arabian Gulf, eastbound prior to entering the Strait of Hormuz",Arabian Gulf,1 sea name: ARABIANGULF,1
+BAHRAIN,Bahrain,Arabian Gulf,2 place name: BAHRAIN,1
+CENTRAL ARABIAN GULF,Central Arabian Gulf,Arabian Gulf,1 sea name: ARABIANGULF,2
+"IN TRANSIT WESTBOUND ARABIAN GULF, 25 NM OFF THE COST OF IRAN.","In transit westbound Arabian Gulf, 25 NM off the cost of Iran.",Arabian Gulf,1 sea name: ARABIANGULF,1
+"INNER ANCHORAGE AT RAS LAFFAN PORT, APPROX 4 NM OUT.","Inner anchorage at Ras Laffan Port, approx 4 NM out.",Arabian Gulf,2 place name: RASLAFFAN,1
+NORTHERN ARABIAN GULF,Northern Arabian Gulf,Arabian Gulf,1 sea name: ARABIANGULF,1
+NORTHERN ARABIAN GULF (STS AREA),Northern Arabian Gulf (STS area),Arabian Gulf,1 sea name: ARABIANGULF,2
+"OFF THE COAST OF KHARG ISLAND, IRAN.","Off the coast of Kharg Island, Iran.",Arabian Gulf,2 place name: KHARG,1
+STATIONARY 12NM FROM THE COAST OF QATAR.,Stationary 12NM from the coast of Qatar.,Arabian Gulf,2 place name: QATAR,1
+"STATIONARY, 31NM FROM THE COAST OF UAE, ARABIAN GULF.","Stationary, 31NM from the coast of UAE, Arabian Gulf.",Arabian Gulf,1 sea name: ARABIANGULF,1
+"TRANSITING EASTBOUND VIA THE ARABIAN GULF, 22NM FROM SAUDI ARABIA","Transiting eastbound via the Arabian Gulf, 22NM from Saudi Arabia",Arabian Gulf,1 sea name: ARABIANGULF,1
+112NM SE OF RAS-AL-HADD,112nm SE of Ras-al-Hadd,Arabian Sea,2 place name: RASALHADD,1
+"15NM NORTHEAST OF MASIRAH, OMAN","15NM northeast of Masirah, Oman",Arabian Sea,2 place name: MASIRAH,1
+ARABIAN SEA,Arabian Sea,Arabian Sea,1 sea name: ARABIANSEA,2
+"16NM EAST OF KHOR FAKKAN, UAE.","16NM east of Khor Fakkan, UAE.",Gulf of Oman,2 place name: KHORFAKKAN,1
+"17NM EAST OF DIBBA, UNITED ARAB EMIRATES.","17NM east of Dibba, United Arab Emirates.",Gulf of Oman,2 place name: DIBBA,1
+"20NM NORTHEAST OF SOHAR, OMAN.","20NM northeast of Sohar, Oman.",Gulf of Oman,2 place name: SOHAR,1
+"21NM NORTHEAST OF SOHAR, OMAN","21NM northeast of Sohar, Oman",Gulf of Oman,2 place name: SOHAR,1
+"38NM NORTHEAST OF FUJAIRAH, UNITED ARAB EMIRATES.","38NM northeast of Fujairah, United Arab Emirates.",Gulf of Oman,2 place name: FUJAIRAH,1
+"40NM NORTHEAST OF QALHAT, OMAN","40NM northeast of Qalhat, Oman",Gulf of Oman,2 place name: QALHAT,1
+"60NM EAST OF MUSCAT, OMAN","60NM east of Muscat, Oman",Gulf of Oman,2 place name: MUSCAT,1
+"ALONGSIDE IN KHORFAKKAN PORT, UAE","Alongside in Khorfakkan port, UAE",Gulf of Oman,2 place name: KHORFAKKAN,1
+GULF OF OMAN,Gulf of Oman,Gulf of Oman,1 sea name: GULFOFOMAN,14
+"GULF OF OMAN IN INTERNATIONAL WATERS, 38NM NE FROM THE COAST OF DIBBA, UAE.","Gulf of Oman In international Waters, 38NM NE from the coast of Dibba, UAE.",Gulf of Oman,1 sea name: GULFOFOMAN,1
+"IVO ANCHORAGE SOHAR, OMAN","IVO anchorage Sohar, Oman",Gulf of Oman,2 place name: SOHAR,1
+"TRANSITING WESTBOUND IN THE GULF OF OMAN, IN INTERNATIONAL WATERS, 71 NM FROM THE COAST OF PAKISTAN.","Transiting westbound in the Gulf of Oman, in International Waters, 71 NM from the coast of Pakistan.",Gulf of Oman,1 sea name: GULFOFOMAN,1
+"VICINITY OF JASK, GULF OF OMAN","Vicinity of Jask, Gulf of Oman",Gulf of Oman,1 sea name: GULFOFOMAN,1
+INDIAN OCEAN,Indian Ocean,Other,1 sea name: INDIANOCEAN,1
+"PORT OF DAMIETTA, EGYPT","Port of Damietta, Egypt",Other,1 sea name: DAMIETTA,2
+SOMALI BASIN,Somali Basin,Other,1 sea name: SOMALIBASIN,2
+SOMALI COAST,Somali Coast,Other,1 sea name: SOMALICOAST,1
+TRANSITING SOUTHBOUND THROUGH THE SOMALI BASIN 3NM FROM THE COAST OF SOMALIA.,Transiting southbound through the Somali basin 3NM from the coast of Somalia.,Other,1 sea name: SOMALIBASIN,1
+"TRANSITING WESTBOUND THROUGH THE INDIAN OCEAN IN INTERNATIONAL WATERS, 57 NM FROM THE COAST OF OMAN.","Transiting westbound through the Indian Ocean in international Waters, 57 NM from the coast of Oman.",Other,1 sea name: INDIANOCEAN,1
+"105NM NORTHEAST OF ADEN, YEMEN.","105NM northeast of Aden, Yemen.",Red Sea/Gulf of Aden,2 place name: ADEN,1
+"111NM SOUTHEAST OF ADEN, YEMEN.","111NM southeast of Aden, Yemen.",Red Sea/Gulf of Aden,2 place name: ADEN,1
+14NM SOUTH OFF THE COAST OF YEMEN.,14NM south off the coast of Yemen.,Red Sea/Gulf of Aden,2 place name: YEMEN,1
+"30NM SOUTHWEST OF AL HUDAYDAH, YEMEN.","30NM southwest of Al Hudaydah, Yemen.",Red Sea/Gulf of Aden,2 place name: HUDAYDAH,1
+"50NM SE OF AL-SHIH, YEMEN","50NM SE of Al-Shih, Yemen",Red Sea/Gulf of Aden,2 place name: ALSHIH,1
+"50NM SOUTH OF ADEN, YEMEN","50NM south of Aden, Yemen",Red Sea/Gulf of Aden,2 place name: ADEN,1
+"65NM SOUTH OF AL MUKALLA, YEMEN.","65NM south of Al Mukalla, Yemen.",Red Sea/Gulf of Aden,2 place name: MUKALLA,1
+"88NM SOUTHWEST OF BALHAF, YEMEN.","88NM southwest of Balhaf, Yemen.",Red Sea/Gulf of Aden,2 place name: BALHAF,1
+BAB EL MANDEB,Bab el Mandeb,Red Sea/Gulf of Aden,1 sea name: BABELMANDEB,1
+"BAB EL MANDEB, APPROXIMATELY 5NM OFF THE COAST IN YEMENI TTW.","Bab el Mandeb, approximately 5NM off the coast in Yemeni TTW.",Red Sea/Gulf of Aden,1 sea name: BABELMANDEB,1
+BAB EL-MANDEB,Bab el-Mandeb,Red Sea/Gulf of Aden,1 sea name: BABELMANDEB,2
+GULF OF ADEN,Gulf of Aden,Red Sea/Gulf of Aden,1 sea name: GULFOFADEN,6
+GULF OF ADEN 32NM SOUTH OF YEMEN,Gulf of Aden 32NM south of Yemen,Red Sea/Gulf of Aden,1 sea name: GULFOFADEN,1
+"INTERNATIONAL WATERS, 76 NM SOUTH OF BALHAF, YEMEN","International waters, 76 NM south of Balhaf, Yemen",Red Sea/Gulf of Aden,2 place name: BALHAF,1
+"INTERNATIONAL WATERS, 85NM SOUTH OF BALHAF, YEMEN","International waters, 85NM south of Balhaf, Yemen",Red Sea/Gulf of Aden,2 place name: BALHAF,1
+"IRTC, GULF OF ADEN","IRTC, Gulf of Aden",Red Sea/Gulf of Aden,1 sea name: IRTC,1
+"RED SEA, 9NM FROM THE COAST IN YEMENI TTW","Red Sea, 9NM from the coast in Yemeni TTW",Red Sea/Gulf of Aden,1 sea name: REDSEA,1
+SOUTHERN RED SEA,Southern Red Sea,Red Sea/Gulf of Aden,1 sea name: REDSEA,2
+"SOUTHERN RED SEA, 70 NM FROM THE COAST OF SAUDI ARABIA","Southern Red Sea, 70 NM from the coast of Saudi Arabia",Red Sea/Gulf of Aden,1 sea name: REDSEA,1
+"STATIONARY IN THE BAB EL MANDEB IN YEMENI TTW, 5.0NM FROM THE COAST, IVO AL MOKHA.","Stationary in the Bab el Mandeb in Yemeni TTW, 5.0NM from the coast, IVO Al Mokha.",Red Sea/Gulf of Aden,1 sea name: BABELMANDEB,1
+"TRANSITING IN THE NORTHERN RED SEA, 63NM FROM THE COAST OF YANBU, SAUDI ARABIA.","Transiting in the Northern Red Sea, 63NM from the coast of Yanbu, Saudi Arabia.",Red Sea/Gulf of Aden,1 sea name: REDSEA,1
+"TRANSITING WESTBOUND THROUGH THE CENTRAL GULF OF ADEN IN INTERNATIONAL WATERS, 34 NM FROM THE COAST OF YEMEN.","Transiting westbound through the central Gulf of Aden in international waters, 34 NM from the coast of Yemen.",Red Sea/Gulf of Aden,1 sea name: GULFOFADEN,1
+TRANSITING WESTBOUND THROUGH THE GULF OF ADEN.,Transiting westbound through the Gulf of Aden.,Red Sea/Gulf of Aden,1 sea name: GULFOFADEN,1
+"11NM WEST OF SIRIK, IRAN","11NM west of Sirik, Iran",Strait of Hormuz,2 place name: SIRIK,1
+"13NM SOUTHEAST OF LIMAH, OMAN","13NM southeast of Limah, Oman",Strait of Hormuz,2 place name: LIMAH,2
+"6NM EAST OF MUSANDAM PENINSULA, OMAN.","6NM east of Musandam Peninsula, Oman.",Strait of Hormuz,2 place name: MUSANDAM,1
+"6NM FROM THE COAST OF LIMAH, OMAN","6NM from the coast of Limah, Oman",Strait of Hormuz,2 place name: LIMAH,1
+"8NM EAST OF LIMAH, OMAN.","8NM east of Limah, Oman.",Strait of Hormuz,2 place name: LIMAH,1
+"8NM NORTHWEST OF KUMZAR, OMAN","8NM northwest of Kumzar, Oman",Strait of Hormuz,2 place name: KUMZAR,1
+"IVO LIMAH, OMAN","IVO Limah, Oman",Strait of Hormuz,2 place name: LIMAH,1
+STRAIT OF HORMUZ,Strait of Hormuz,Strait of Hormuz,1 sea name: STRAITOFHORMUZ,54
+"STRAIT OF HORMUZ, IN OMANI TTW, 11NM NORTH EAST FROM THE COAST OF LIMA. THE VESSEL WAS TRANSITING EASTBOUND.","Strait of Hormuz, in Omani TTW, 11NM north east from the coast of Lima. The vessel was transiting eastbound.",Strait of Hormuz,1 sea name: STRAITOFHORMUZ,1
+"STRAIT OF HORMUZ, IN OMANI TTW, 21NM NORTHEAST FROM THE COAST OF KHASAB. THE VESSEL WAS TRANSITING WESTBOUND.","Strait of Hormuz, in Omani TTW, 21NM northeast from the coast of Khasab. The vessel was transiting westbound.",Strait of Hormuz,1 sea name: STRAITOFHORMUZ,1
+"STRAIT OF HORMUZ, IN TTW, 3NM FROM THE COAST OF OMAN.","Strait of Hormuz, in TTW, 3NM from the coast of Oman.",Strait of Hormuz,1 sea name: STRAITOFHORMUZ,1
+"STRAIT OF HORMUZ, IVO THE COAST OF OMAN","Strait of Hormuz, IVO the coast of Oman",Strait of Hormuz,1 sea name: STRAITOFHORMUZ,1
+TRANSIT EAST OUTBOUND THROUGH THE STRAIT OF HORMUZ.,Transit east outbound through the Strait of Hormuz.,Strait of Hormuz,1 sea name: STRAITOFHORMUZ,1
+TRANSITING EASTBOUND IN THE STRAIT OF HORMUZ,Transiting eastbound in the Strait of Hormuz,Strait of Hormuz,1 sea name: STRAITOFHORMUZ,1
+TRANSITING INBOUND IN THE STRAIT OF HORMUZ.,Transiting inbound in the Strait of Hormuz.,Strait of Hormuz,1 sea name: STRAITOFHORMUZ,1
+TRANSITING INBOUND THROUGH THE STRAIT OF HORMUZ,Transiting inbound through the Strait of Hormuz,Strait of Hormuz,1 sea name: STRAITOFHORMUZ,3
+TRANSITING INBOUND THROUGH THE STRAIT OF HORMUZ.,Transiting inbound through the Strait of Hormuz.,Strait of Hormuz,1 sea name: STRAITOFHORMUZ,1
+TRANSITING OUTBOUND THROUGH THE STRAIT OF HORMUZ,Transiting outbound through the Strait of Hormuz,Strait of Hormuz,1 sea name: STRAITOFHORMUZ,5
+TRANSITING OUTBOUND THROUGH THE STRAIT OF HORMUZ IN OMANI TTW.,Transiting outbound through the Strait of Hormuz in Omani TTW.,Strait of Hormuz,1 sea name: STRAITOFHORMUZ,2
+"TRANSITING OUTBOUND THROUGH THE STRAIT OF HORMUZ IN TTW, APPROXIMATELY 15NM NORTHEAST OF KHASAB, OMAN.","Transiting outbound through the Strait of Hormuz in TTW, approximately 15NM northeast of Khasab, Oman.",Strait of Hormuz,1 sea name: STRAITOFHORMUZ,1
+"TRANSITING OUTBOUND THROUGH THE STRAIT OF HORMUZ IN TTW, OFF THE COAST OF THE MUSANDAM PENINSULA, OMAN.","Transiting outbound through the Strait of Hormuz in TTW, off the coast of the Musandam Peninsula, Oman.",Strait of Hormuz,1 sea name: STRAITOFHORMUZ,1
+"TRANSITING OUTBOUND THROUGH THE STRAIT OF HORMUZ IS IN TTW, 3NM FROM THE COAST OF OMAN.","Transiting outbound through the Strait of Hormuz is in TTW, 3NM from the coast of Oman.",Strait of Hormuz,1 sea name: STRAITOFHORMUZ,1
+TRANSITING OUTBOUND THROUGH THE STRAIT OF HORMUZ.,Transiting outbound through the Strait of Hormuz.,Strait of Hormuz,1 sea name: STRAITOFHORMUZ,2
+"TRANSITING SOUTHBOUND THROUGH THE STRAIT OF HORMUZ IN TTW, 4NM FROM THE COAST OF OMAN.","Transiting southbound through the Strait of Hormuz in TTW, 4NM from the coast of Oman.",Strait of Hormuz,1 sea name: STRAITOFHORMUZ,1
+"TRANSITING SOUTHBOUND THROUGH THE STRAIT OF HORMUZ, 0.5NM FROM THE COAST OF OMAN","Transiting southbound through the Strait of Hormuz, 0.5NM from the coast of Oman",Strait of Hormuz,1 sea name: STRAITOFHORMUZ,1
+TRANSITING THROUGH THE STRAIT OF HORMUZ AT,Transiting through the Strait of Hormuz at,Strait of Hormuz,1 sea name: STRAITOFHORMUZ,1
+"TRANSITING THROUGH THE STRAIT OF HORMUZ, 4NM FROM THE COAST OF OMAN IN TTW.","Transiting through the Strait of Hormuz, 4NM from the coast of Oman in TTW.",Strait of Hormuz,1 sea name: STRAITOFHORMUZ,1
+TRANSITING WESTBOUND THROUGH THE STRAIT OF HORMUZ,Transiting westbound through the Strait of Hormuz,Strait of Hormuz,1 sea name: STRAITOFHORMUZ,1
+VESSEL WAS TRANSITING NORTHBOUND IN THE STRAIT OF HORMUZ IN OMANI TTW.,Vessel was transiting northbound in the Strait of Hormuz in Omani TTW.,Strait of Hormuz,1 sea name: STRAITOFHORMUZ,1
+VESSELS WERE TRANSITING EASTBOUND/W ESTBOUND THROUGH THE STRAIT OF HORMUZ IN OMANI TTW.,Vessels were transiting eastbound/w estbound through the Strait of Hormuz in Omani TTW.,Strait of Hormuz,1 sea name: STRAITOFHORMUZ,1
+15NM FROM THE COAST OF OMAN,15NM from the coast of Oman,Unknown,no keyword,1
+200NM WEST OF SOCOTRA,200NM west of Socotra,Unknown,no keyword,1
+20NM NE OF OMAN,20NM NE of Oman,Unknown,no keyword,1
+25NM NE OF OMAN,25NM NE of Oman,Unknown,no keyword,1
+3NM E OF OMAN,3NM E of Oman,Unknown,no keyword,1
+40NM OFF THE COAST OF UAE,40NM off the coast of UAE,Unknown,no keyword,1
+6 NM EAST OF OMAN.,6 NM east of Oman.,Unknown,no keyword,1
+6NM WEST OF IRAN,6NM west of Iran,Unknown,no keyword,1
+78NM OF COAST OF UAE,78NM of coast of UAE,Unknown,no keyword,1
+8NM FROM THE COAST OF OMAN,8NM from the coast of Oman,Unknown,no keyword,1
+8NM WEST OF IRAN,8NM west of Iran,Unknown,no keyword,1
+98NM NORTH OF SOCOTRA,98NM north of Socotra,Unknown,no keyword,1
+9NM EAST OF OMAN,9NM east of Oman,Unknown,no keyword,1
+APPROX 23 NM OF THE COAST OF UAE,Approx 23 NM of the coast of UAE,Unknown,no keyword,1
+"TTW, 6NM FROM THE COAST OF OMAN","TTW, 6NM from the coast of Oman",Unknown,no keyword,1
+"TTW, 7.5NM FROM THE COAST OF OMAN","TTW, 7.5NM from the coast of Oman",Unknown,no keyword,1
+"VESSEL IN TTW OF UAE, 11NM OFF THE COAST","Vessel in TTW of UAE, 11NM off the coast",Unknown,no keyword,1

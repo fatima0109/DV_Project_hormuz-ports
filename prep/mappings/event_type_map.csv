@@ -1,0 +1,14 @@
+event_type_key,event_type_as_extracted,event_type_cat,note,incident_rows
+ADVISORY,Advisory,Advisory,,19
+ATTACK,Attack,Attack,,128
+ATTACK (SERIOUS),Attack (serious),Attack,,13
+NEAR MISS,Near Miss,Attempted attack,,2
+NEAR MISS (SERIOUS),Near Miss (serious),Attempted attack,,1
+SUSPICIOUS ACTIVITY,Suspicious activity,Harassment/Suspicious,,37
+BLOCKADE ENFORCEMENT,Blockade Enforcement,Other,Other (Q-C-14 A); the raw label stays available,5
+INCIDENT,Incident,Other,no type given,2
+MILITARY INTERACTION,Military interaction,Other,,1
+UNKNOWN,Unknown,Other,,1
+ARMED ROBBERY,Armed Robbery,Seizure/Hijack,narrative: hijacking of a fishing vessel,1
+HIJACK,Hijack,Seizure/Hijack,,4
+ILLEGAL BORDING,Illegal bording,Seizure/Hijack,spelling as written,1

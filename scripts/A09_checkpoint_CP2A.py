@@ -412,7 +412,7 @@ tail = "".join(details(n, table(d.tail(10))) for n, d in rawv + produced)
 ok, bad = '<span class="ok">PASS</span>', '<span class="bad">FAIL</span>'
 checks = [("Rows: ports 70 × 2,888; chokepoints 4 × 2,890", len(raw_p) == 202160 and len(raw_c) == 11560, f"{len(raw_p):,}; {len(raw_c):,}"),
           ("Raw files unchanged since CP1 (sha256 = sidecar)", all(sha256(ROOT / "data" / "raw" / "portwatch" / f) == __import__("json").loads((ROOT / "data" / "raw" / "portwatch" / (f + ".meta.json")).read_text())["sha256"] for f, _ in rawv), "both combined files"),
-          ("dim_port.csv is the approved file", sha256(ROOT / "data" / "clean" / "dim_port.csv").startswith("2d69a302"), "sha256 2d69a302…"),
+          ("dim_port.csv is the approved file", sha256(ROOT / "data" / "clean" / "dim_port.csv").startswith("74d4dea1"), "sha256 74d4dea1… (Q-E-39 A)"),
           ("No duplicate keys", dup_p + dup_c == 0, f"{dup_p}, {dup_c}"),
           ("portcalls and n_total = sum of 5 types", viol + sumn == 0, f"{viol}, {sumn}"),
           ("No negative values", neg_p + neg_c == 0, f"{neg_p}, {neg_c}"),

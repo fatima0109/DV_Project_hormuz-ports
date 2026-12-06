@@ -13,7 +13,7 @@ from A_common import BASE, FREEZE, INTERIM, RAW, ROOT, fetch_raw, log, sha256
 SCRIPT = "scripts/A06_download_ports.py"
 URL = f"{BASE}/Daily_Ports_Data/FeatureServer/0/query"
 DIM = ROOT / "data" / "clean" / "dim_port.csv"
-DIM_SHA = "2d69a3029b3074509523277d67da74e7797545aff54262ea9b0288db45376be0"
+DIM_SHA = "74d4dea1087b11c9ccb323a4627326c83c6a397816d708c0a880278f4735c446"
 RAW_CSV = RAW / "ports_daily_raw.csv"
 
 if sha256(DIM) != DIM_SHA:

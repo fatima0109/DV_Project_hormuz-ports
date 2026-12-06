@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>CP2-C review: how to fill the three CSVs</title><style>
+body{font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;max-width:1250px;margin:24px auto;padding:0 16px;color:#1b1f24}
+h1{font-size:22px;margin:0} h2{font-size:18px;border-bottom:2px solid #e4e7eb;padding-bottom:4px;margin-top:30px}
+.meta{color:#57606a;font-size:13px} .note{background:#fff4e5;border:2px solid #e8a33d;padding:10px 14px;border-radius:8px}
+table.t{border-collapse:collapse;font-size:13px;margin:8px 0;width:100%}
+table.t th,table.t td{border:1px solid #d0d7de;padding:4px 6px;text-align:left;vertical-align:top}
+table.t th{background:#f6f8fa;width:120px} .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+img{max-width:100%;border:1px solid #d0d7de} code{background:#f6f8fa;padding:1px 4px} .case{border-top:3px solid #0969da;margin-top:28px;padding-top:6px}
+.q{border-left:4px solid #0969da;background:#f6f8fa;padding:8px 12px;margin:12px 0}
+</style></head><body>
+<h1>CP2-C · How to fill the three review files</h1>
+<p class="meta">Lane C · generated 2026-12-06 16:13 PKT · for Saneha · about 1 to 1.5 hours · nothing has been applied; your answers are used only after you tell Lane C they are filled.</p>
+
+<h2>Before you start</h2>
+<ul>
+<li>Open each file in <b>Excel</b> (double-click works: the files are UTF-8 with a header row).</li>
+<li>Fill <b>only</b> the empty column named below. Do not edit, sort-and-save over, delete or add rows, and do not change the other columns.</li>
+<li>When finished, <b>Save As</b> the same name, type <b>CSV UTF-8 (Comma delimited) (*.csv)</b>, in the same folder. Excel may warn that some features are lost: choose Yes.</li>
+<li>All three files are in <code>data/interim/jmic_ukmto/p2/</code>.</li>
+</ul>
+
+<h2>1) review_dates.csv · decision column · Q-C-12 (38 rows)</h2>
+<p>Each row has the date in the date cell (<code>report_date</code>) and an earlier date the narrative seems to give
+(<code>narrative_date_candidate</code>), with the sentence it came from (<code>narrative_excerpt</code>). The candidate comes from a word search and can be wrong
+(for example a date for another event, or a time group read as a date). For each row type exactly one of:</p>
+<table class="t"><tr><th>Type</th><th>When</th></tr>
+<tr><td><code>report</code></td><td>The incident happened on the report date, or the narrative date is not the incident's date.</td></tr>
+<tr><td><code>narrative</code></td><td>The candidate date is the date of the incident.</td></tr>
+<tr><td><code>other:YYYY-MM-DD</code></td><td>Neither is right; give the date, for example <code>other:2026-08-01</code>.</td></tr></table>
+<p>Leave a row empty only if you cannot decide; empty rows keep the report date and are listed as "waiting for review". Row 1 of the file is 080-p19-r0-t1: report date 2026-07-21, candidate 2026-07-20.</p>
+<p class="meta">Two other rows have a narrative date <i>later</i> than the report date; they are not in this file.</p>
+
+<h2>2) review_zones.csv · zone column · Q-C-16 (17 rows)</h2>
+<p>These rows have a <code>location_raw</code> with no sea or place keyword. Read the narrative and type exactly one of these (copy the spelling):</p>
+<p><code>Strait of Hormuz</code> · <code>Arabian Gulf</code> · <code>Gulf of Oman</code> · <code>Arabian Sea</code> · <code>Red Sea/Gulf of Aden</code> · <code>Other</code></p>
+<p>Use <code>Other</code> for a position outside the five named areas (for example the Somali Basin). Leave empty only if the text does not tell you; the row then stays Unknown.</p>
+
+<h2>3) spotcheck.csv · one column per field · R-C17 (20 rows)</h2>
+<p>Open <b>CP2-C-spotcheck.html</b> next to the CSV (same row_id order). For each row, compare each extracted cell with the PDF and type in the field's column:
+<code>match</code> or <code>mismatch</code> followed by a short note (for example <code>mismatch: second line of the location is missing</code>).
+The six columns are <code>date_ref</code> (date and UKMTO number), <code>vessel</code>, <code>vessel_type</code>, <code>event_type</code>, <code>location</code>, <code>narrative</code>.
+The <code>note</code> column is free text for anything else. Line breaks inside a cell are not mismatches.</p>
+<p>Seed used to pick the rows: <b>20261206</b>; rows are listed in the same file so the pick can be repeated.</p>
+
+<h2>When you are done</h2>
+<div class="q">Tell Lane C:<br><code>Review files filled (dates, zones, spotcheck). Read them, report the results (rows moved, zones assigned, spot-check error rate), log them, apply nothing yet. Stop.</code></div>
+</body></html>

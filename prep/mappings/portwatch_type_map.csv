@@ -1,0 +1,8 @@
+vessel_type_cat,portwatch_type
+Tanker,Tanker
+Gas carrier,Tanker
+Bulk carrier,Dry bulk
+Container,Container
+General cargo,General cargo
+Other,Other
+Unknown,Other

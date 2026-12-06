@@ -1,0 +1,9 @@
+column,as_extracted_with_line_break,repaired,rows
+vessel_raw,IMPERATI<LF>VE,IMPERATIVE,1
+vessel_type_raw,Containe<LF>r,Container,3
+vessel_type_raw,Unspecifie<LF>d,Unspecified,2
+vessel_type_raw,Multipurp<LF>ose,Multipurpose,1
+event_type_raw,Enforceme<LF>nt,Enforcement,2
+event_type_raw,Suspiciou<LF>s,Suspicious,1
+location_raw,Internation<LF>al,International,2
+narrative_raw,t a nker,tanker,1

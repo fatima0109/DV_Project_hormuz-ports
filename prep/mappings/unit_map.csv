@@ -1,0 +1,26 @@
+unit,unit_std,unit_multiplier,unit_assumption
+000 Tonnes,tonnes,1000,
+MT,tonnes,1,
+Million Tons,tonnes,1000000,'tons' read as metric tonnes (Q-D-19 A)
+million tons,tonnes,1000000,'tons' read as metric tonnes (Q-D-19 A)
+M tons,tonnes,1000000,'tons' read as metric tonnes (Q-D-19 A)
+tons,tonnes,1,'tons' read as metric tonnes (Q-D-19 A)
+million tonnes,tonnes,1000000,
+million,tonnes,1000000,KPT dry cargo: only 'million' is written; tonnes assumed from the metric
+M TEUs,TEU,1000000,
+Million TEUs,TEU,1000000,
+million TEUs,TEU,1000000,
+TEUs in Million,TEU,1000000,
+TEUs (Mn),TEU,1000000,
+TEU(s) in Millions,TEU,1000000,
+million (tile labelled 'Million Tons'),TEU,1000000,headline tile of TEUs whose label says tons: read as TEU
+TEUs,TEU,1,
+TEUS (as labelled),TEU,1000,scale inferred: thousand TEU (Q-D-20 A)
+nos.,ship calls,1,
+ships,ship calls,1,
+ship callings,ship calls,1,
+ship calls,ship calls,1,
+vessels,ship calls,1,
+vessel calls,ship calls,1,
+RUPEES IN MILLION,PKR million,1,not converted (Q-D-21 A)
+U.S DOLLARS IN THOUSAND,USD thousand,1,not converted (Q-D-21 A)

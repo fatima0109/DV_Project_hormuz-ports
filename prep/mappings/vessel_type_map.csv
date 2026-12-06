@@ -1,0 +1,35 @@
+vessel_type_key,vessel_type_as_extracted,vessel_type_cat,note,incident_rows
+BULK,Bulk,Bulk carrier,,4
+BULK CARRIER,Bulk Carrier,Bulk carrier,,16
+DRY BULK CARRIER,Dry bulk carrier,Bulk carrier,,1
+CONTAINER,Container,Container,,11
+CONTAINER SHIP,Container ship,Container,,6
+CONTAINER VESSEL,Container vessel,Container,,2
+LNG CARRIER,LNG Carrier,Gas carrier,,6
+LNG TANKER,LNG tanker,Gas carrier,,1
+LPG CARRIER,LPG Carrier,Gas carrier,,1
+LPG TANKER,LPG tanker,Gas carrier,,4
+GENERAL CARGO,General Cargo,General cargo,,2
+GENERAL CARGO SHIP,General cargo ship,General cargo,,1
+CARGO,Cargo,Other,generic 'cargo' goes to Other (Q-C-13 A),2
+CARGO VESSEL,Cargo Vessel,Other,generic 'cargo' goes to Other (Q-C-13 A),5
+DHOW,Dhow,Other,,1
+FISHERY RESEARCH,Fishery Research,Other,,1
+FISHING VESSEL,Fishing vessel,Other,,3
+LANDING CRAFT,Landing craft,Other,,1
+LIVESTOCK CARRIER,Livestock Carrier,Other,,1
+OFFSHORE RIG,Offshore Rig,Other,,1
+OTHER,Other,Other,written as Other,1
+TUG,Tug,Other,,3
+"TUG, MULTIPURPOSE OFFSHORE VESSEL","Tug, Multipurpose Offshore vessel",Other,,1
+CHEMICAL PRODUCTS TANKER,Chemical products tanker,Tanker,,1
+CHEMICAL TANKER,Chemical tanker,Tanker,,1
+CRUDE OIL TANKER,Crude oil Tanker,Tanker,,3
+PRODUCT TANKER,Product tanker,Tanker,,2
+PRODUCTS TANKER,Products tanker,Tanker,,2
+TANKER,Tanker,Tanker,,118
+TANKERS,Tankers,Tanker,,1
+VLCC,VLCC,Tanker,very large crude carrier,1
+MERCHANT VESSEL,Merchant Vessel,Unknown,no type given,1
+UNKNOWN,Unknown,Unknown,,8
+UNSPECIFIED,Unspecified,Unknown,,2

@@ -19,7 +19,13 @@ Writes ONLY to data/interim/M/p3_reference/ (Lane M's folder):
     port_day_master_ref.csv, chokepoint_day_ref.csv, validation_v12_ref.csv, calendar_ref.csv,
     step_counts.csv (one row per build-sheet step), checks.csv (integrity checks, PASS/FAIL),
     wrong_join_demo.csv, undated_ship_call_rows.csv, P3_expected_counts.json
-Nothing is written to data/clean/. Every step ID (C1, P2, V4 ...) is the step number in prep/build_sheet_merge.md."""
+Nothing is written to data/clean/. Every step ID (C1, P2, V4 ...) is the step number in prep/build_sheet_merge.md.
+
+Decisions applied (type R, 7 Dec 2026): Q-M-1 A (master keeps inside_hormuz etc., 50 fields); Q-M-2 B (chokepoint_day gets
+incidents_day); Q-M-3 (last_trading_date in chokepoint_day only, 31 fields); Q-M-4 (match_status no_dates -> outside_ais ->
+no_ais -> both; outside_ais keeps its partial ais_calls; only "both" plotted); Q-M-5 (the two undated PQA press figures 107
+and 122 added as one row each, n_sources = 2, match_status no_dates: 21 rows); Q-M-6 B (Prep reads .hyper; this script
+compares the CSVs); Q-M-7 B (Desktop items in tableau/desktop_items.md)."""
 import hashlib
 import json
 import sys
@@ -45,11 +51,11 @@ REF = {
     "brent_filled": ROOT / "data/interim/B/p2_reference/brent_filled.csv",
     "incidents_clean": ROOT / "data/interim/jmic_ukmto/p2_reference/incidents_typed.csv",
     "validation_periods": ROOT / "data/interim/D/p2_reference/validation_periods.csv",
+    "official_clean": ROOT / "data/interim/D/p2_reference/official_clean.csv",
 }
 if "--clean" in sys.argv:
     REF = {k: ROOT / "data" / "clean" / f"{k}.csv" for k in REF}
 RAW_PORTS = ROOT / "data/raw/portwatch/ports_daily_raw.csv"
-OFFICIAL_REF = ROOT / "data/interim/D/p2_reference/official_clean.csv"
 
 steps, checks = [], []
 
@@ -86,6 +92,7 @@ brent = step("I5", "Input brent_filled", read("brent_filled", ["date", "last_tra
 inc = step("I6", "Input incidents_clean", read("incidents_clean", ["incident_date", "report_date"]), 213)
 choke = step("I7", "Input chokepoints_clean", read("chokepoints_clean", ["date"]), 11552)
 val = step("I8", "Input validation_periods", read("validation_periods", ["period_start", "period_end"]), 19)
+off = step("I9", "Input official_clean", read("official_clean", ["period_start", "period_end"]), 1623)
 events = read("events_typed", ["event_date"])
 n_ports, n_days = dimp.port_id.nunique(), len(dimd)
 
@@ -112,8 +119,8 @@ check("K-C2", "C5", "days per phase = crisis_phase_typed.days", days_per_phase =
       ", ".join(f"{k} {v:,}" for k, v in exp_days.items()))
 check("K-C3", "C5", "Method 1 (operator join) and Method 2 (constant key + filter) give the same phase per day",
       bool(same_m1), "2,888 of 2,888 equal" if same_m1 else "DIFFER")
-c7 = c5.merge(brent[["date", "brent_usd", "brent_imputed"]], on="date", how="left", validate="1:1")
-step("C7", "brent join on date (Left)", c7, n_days, "last_trading_date not carried (see Q-M-3)")
+c7 = c5.merge(brent[["date", "brent_usd", "brent_imputed", "last_trading_date"]], on="date", how="left", validate="1:1")
+step("C7", "brent join on date (Left)", c7, n_days, "last_trading_date kept here; removed for the master in P4 (Q-M-3)")
 check("K-C4", "C7", "no NULL brent_usd in the window (calendar)", c7.brent_usd.notna().all(),
       f"NULL = {c7.brent_usd.isna().sum()}; brent_imputed true = {int(c7.brent_imputed.sum()):,}")
 check("K-C5", "C7", "calendar date unique", c7.date.is_unique, f"{c7.date.nunique():,} distinct of {len(c7):,}")
@@ -167,7 +174,7 @@ p4 = p3.merge(cal, on="date", how="left", validate="m:1", indicator=True)
 step("P4", "join calendar (dim_date + phase + brent + incidents_day) on date (Left)", p4, len(ports))
 check("K-P5", "P4", "every port-day found its date in the calendar", (p4._merge == "both").all(),
       f"unmatched {(p4._merge != 'both').sum()}")
-p4 = p4.drop(columns="_merge")
+p4 = p4.drop(columns=["_merge", "last_trading_date"])  # Q-M-3: chokepoint_day only
 order = (["port_id", "date", "port_name_std", "country", "ISO3", "zone", "inside_hormuz", "control_group", "context_only",
           "dist_hormuz_km", "lat", "lon", "label_note"]
          + [c for c in ports.columns if c.startswith(("portcalls", "import", "export"))]
@@ -215,14 +222,24 @@ check("K-P14", "P5", "calls per port-year: raw = master (560 port-years)",
 step("P6", "Output port_day_master", master, 202160)
 
 # ------------------------------------------------------------------ chokepoint branch (K1..K3)
-cal_k = c7  # calendar WITHOUT incidents_day (the prompt lists dim_date + phase + brent only)
-k1 = choke.merge(cal_k, on="date", how="left", validate="m:1", indicator=True)
-step("K1", "chokepoints join calendar (dim_date + phase + brent) on date (Left)", k1, 11552)
+k1 = choke.merge(cal, on="date", how="left", validate="m:1", indicator=True)  # Q-M-2 B: same calendar as the ports
+step("K1", "chokepoints join calendar (dim_date + phase + brent + last_trading_date + incidents_day) on date (Left)", k1, 11552)
 check("K-K1", "K1", "every chokepoint-day found its date", (k1._merge == "both").all(), f"unmatched {(k1._merge != 'both').sum()}")
 k1 = k1.drop(columns="_merge")
 korder = (list(choke.columns) + ["year", "month", "day", "year_month", "month_start", "weekday_name", "is_weekend",
-                                  "crisis_phase", "brent_usd", "brent_imputed"])
+                                  "crisis_phase", "brent_usd", "brent_imputed", "last_trading_date", "incidents_day"])
 chokeday = step("K2", "chokepoint_day field order", k1[korder].sort_values(["choke_id", "date"]).reset_index(drop=True), 11552)
+check("K-K5", "K2", "chokepoint_day: SUM(incidents_day) over distinct dates = incidents; NULL only before 2026-03-01 (Q-M-2 B)",
+      int(chokeday.drop_duplicates("date").incidents_day.sum()) == len(inc_window)
+      and chokeday.incidents_day.isna().sum() == pre * chokeday.choke_id.nunique()
+      and chokeday.loc[chokeday.date >= JMIC_START, "incidents_day"].notna().all(),
+      f"{int(chokeday.drop_duplicates('date').incidents_day.sum())} vs {len(inc_window)}; NULL rows {chokeday.incidents_day.isna().sum():,} "
+      f"(= 2,616 x 4); plain SUM over all rows {int(chokeday.incidents_day.sum()):,} = 4 x 213")
+check("K-K6", "K2", "last_trading_date only in chokepoint_day, never NULL, <= date, and differs from date exactly on brent_imputed days (Q-M-3)",
+      "last_trading_date" not in master.columns and chokeday.last_trading_date.notna().all()
+      and (chokeday.last_trading_date <= chokeday.date).all()
+      and ((chokeday.last_trading_date != chokeday.date) == chokeday.brent_imputed).all(),
+      f"in master: {'last_trading_date' in master.columns}; imputed rows {int(chokeday.brent_imputed.sum()):,} = 882 x 4")
 check("K-K2", "K2", "(choke_id, date) unique; 4 x 2,888 = 11,552", not chokeday.duplicated(["choke_id", "date"]).any()
       and len(chokeday) == chokeday.choke_id.nunique() * n_days, f"{chokeday.choke_id.nunique()} chokepoints; {len(chokeday):,} rows")
 check("K-K3", "K2", "no NULL brent_usd in chokepoint_day", chokeday.brent_usd.notna().all(), f"NULL {chokeday.brent_usd.isna().sum()}")
@@ -233,48 +250,89 @@ check("K-K4", "K2", "n_total per chokepoint-year unchanged; flags unchanged (low
       f"{len(cy1)} chokepoint-years equal; low_confidence {int(chokeday.low_confidence.sum())}; outlier {int(chokeday.outlier_flag.sum())}")
 step("K3", "Output chokepoint_day", chokeday, 11552)
 
+# ------------------------------------------------------------------ undated ship-call figures (U1..U6), Q-M-5
+# Listing of the raw rows (4), kept for the page.
+undated = off[(off.unit_std == "ship calls") & (off.period_start.isna() | off.period_end.isna())]
+undated_out = undated[["row_key", "port_or_country", "metric", "period_label_as_written", "value_as_written", "value_std",
+                       "source_class", "source_name", "source_url", "period_type"]]
+u1 = step("U1", "official_clean: ship calls with no period dates", undated, 4,
+          "Filter [unit_std] = 'ship calls' AND (ISNULL([period_start]) OR ISNULL([period_end]))")
+# Same de-duplication rule as Lane D's V03-V05: same port, figure and class -> one row; first source_url alphabetically kept
+u2 = u1.assign(dup_key=u1.port_or_country + "~" + u1.metric + "~" + u1.value_as_written.astype(str) + "~" + u1.source_class)
+u2 = u2.sort_values(["dup_key", "source_url"])
+u2["dup_rank"] = u2.groupby("dup_key").cumcount() + 1
+u2["n_sources"] = u2.groupby("dup_key").source_url.transform("count")
+step("U2", "dup_key, dup_rank, n_sources", u2, 4)
+u3 = step("U3", "keep dup_rank 1", u2[u2.dup_rank == 1], 2)
+u4 = pd.DataFrame({
+    "entity": u3.entity, "port_id": u3.port_id, "period_start": u3.period_start, "period_end": u3.period_end,
+    "days": (u3.period_end - u3.period_start).dt.days + 1,  # NULL: no dates
+    "v12_class": u3.source_class, "calls_reported": u3.value_std,
+    "source_rank_v12": np.where(u3.source_class == "official", u3.source_rank.fillna(1), u3.source_rank),
+    "n_sources": u3.n_sources, "metric": u3.metric, "unit_std": u3.unit_std, "source_name": u3.source_name,
+    "page_or_table": u3.page_or_table, "source_url": u3.source_url, "check_flag": u3.check_flag})[list(val.columns)]
+step("U4", "the 15 validation_periods fields", u4, 2)
+check("K-U1", "U4", "undated figures: 2 rows (107 and 122, Port Qasim press), n_sources = 2 each, no dates (Q-M-5)",
+      sorted(u4.calls_reported.tolist()) == [107.0, 122.0] and (u4.n_sources == 2).all() and u4.period_start.isna().all()
+      and (u4.port_id == "port775").all(), "; ".join(f"{int(r.calls_reported)} n_sources {r.n_sources} kept {r.source_url[:40]}…" for r in u4.itertuples()))
+valu = step("U5", "Union validation_periods + undated figures", pd.concat([val, u4], ignore_index=True), len(val) + 2)
+n_val = len(valu)
+
 # ------------------------------------------------------------------ validation branch (V1..V7)
 keycols = ["port_id", "period_start", "period_end", "v12_class", "calls_reported", "source_rank_v12"]
-v1 = val.sort_values(keycols, na_position="last").reset_index(drop=True)
+v1 = valu.sort_values(keycols, na_position="last").reset_index(drop=True)
 v1.insert(0, "val_row", range(1, len(v1) + 1))
-step("V1", "val_row (ROW_NUMBER ordered by the 6 key fields)", v1, len(val))
-check("K-V1", "V1", "the 6 ordering fields are unique per row (so val_row is stable between runs)",
-      not val.duplicated(keycols).any(), f"duplicate tuples {val.duplicated(keycols).sum()}")
+step("V1", "val_row (ROW_NUMBER ordered by the 6 key fields)", v1, n_val)
+check("K-V1", "V1", "the first 5 ordering fields are unique per row (so val_row cannot depend on how NULLs sort)",
+      not valu.duplicated(keycols[:5]).any(), f"duplicate tuples {valu.duplicated(keycols[:5]).sum()}")
 slim = master[["port_id", "date", "portcalls"]]
 v2 = v1[["val_row", "port_id", "period_start", "period_end"]].merge(slim, on="port_id", how="left")
 step("V2", "validation x master on port_id (Left)", v2, int(sum(n_days if p in set(master.port_id) else 1 for p in v1.port_id)),
-     "19 periods x 2,888 days of their port")
+     "21 rows x 2,888 days of their port")
 inp = (v2.date >= v2.period_start) & (v2.date <= v2.period_end)
 v3 = v2.assign(calls_in=np.where(v2.period_start.isna() | v2.period_end.isna(), np.nan, np.where(inp, v2.portcalls, 0)),
                day_in=np.where(v2.period_start.isna() | v2.period_end.isna(), np.nan, inp.astype(int)))
 step("V3", "calls_in / day_in (no filter: undated rows stay)", v3, len(v2))
 v4 = v3.groupby("val_row", as_index=False).agg(ais_calls=("calls_in", lambda s: s.sum(min_count=1)),
                                                ais_days=("day_in", lambda s: s.sum(min_count=1)))
-step("V4", "Aggregate by val_row: SUM calls_in, SUM day_in", v4, len(val))
+step("V4", "Aggregate by val_row: SUM calls_in, SUM day_in", v4, n_val)
 v5 = v1.merge(v4, on="val_row", how="left", validate="1:1")
-step("V5", "join back to validation_periods on val_row (Left)", v5, len(val))
+step("V5", "join back to the union on val_row (Left)", v5, n_val)
 v6 = v5.copy()
 v6["ratio_ais_to_official"] = np.where(v6.calls_reported > 0, v6.ais_calls / v6.calls_reported, np.nan)
 v6["abs_diff"] = (v6.ais_calls - v6.calls_reported).abs()
+# Q-M-4: test order no_dates -> outside_ais -> no_ais -> both (outside_ais keeps its partial ais_calls)
 v6["match_status"] = np.select(
-    [v6.period_start.isna() | v6.period_end.isna(), v6.ais_days.isna() | (v6.ais_days == 0), v6.ais_days < v6.days],
-    ["no period dates", "no AIS rows", "partial AIS coverage"], "full AIS coverage")
-v12 = step("V6", "ratio_ais_to_official, abs_diff, match_status", v6, len(val))
-step("V7", "Output validation_v12", v12, len(val))
-check("K-V2", "V6", "rows stay 19; none dropped (undated rows would show 'no period dates')", len(v12) == len(val),
-      f"{len(v12)} rows; match_status: " + ", ".join(f"{k} {v}" for k, v in v12.match_status.value_counts().items()))
-check("K-V3", "V6", "AIS days counted = period days for every dated row (period fully inside 2019-01-01 .. 2026-11-27)",
-      (v12.dropna(subset=["period_start"]).ais_days == v12.dropna(subset=["period_start"]).days).all(),
-      f"periods {v12.period_start.min().date()} .. {v12.period_end.max().date()}")
-spot = v12.iloc[0]
+    [v6.period_start.isna() | v6.period_end.isna(),
+     (v6.period_start < START) | (v6.period_end > FREEZE),
+     v6.ais_days.isna() | (v6.ais_days == 0)],
+    ["no_dates", "outside_ais", "no_ais"], "both")
+v12 = step("V6", "ratio_ais_to_official, abs_diff, match_status", v6, n_val)
+step("V7", "Output validation_v12", v12, n_val)
+ms = v12.match_status.value_counts().to_dict()
+check("K-V2", "V6", "rows = 19 + 2 = 21, none dropped; match_status both 19, no_dates 2 (Q-M-4, Q-M-5)",
+      len(v12) == 21 and ms == {"both": 19, "no_dates": 2},
+      f"{len(v12)} rows; match_status: " + ", ".join(f"{k} {v}" for k, v in ms.items()))
+both = v12[v12.match_status == "both"]
+check("K-V3", "V6", "'both' rows: official value and AIS sum present; AIS days = period days (period inside 2019-01-01 .. 2026-11-27)",
+      both.calls_reported.notna().all() and both.ais_calls.notna().all() and (both.ais_days == both.days).all(),
+      f"{len(both)} rows; periods {both.period_start.min().date()} .. {both.period_end.max().date()}")
+spot = both.iloc[0]
 manual = int(master[(master.port_id == spot.port_id) & (master.date >= spot.period_start) & (master.date <= spot.period_end)].portcalls.sum())
-check("K-V4", "V6", "spot check: row 1 recomputed by a direct filter on the master", manual == int(spot.ais_calls),
+check("K-V4", "V6", "spot check: first 'both' row recomputed by a direct filter on the master", manual == int(spot.ais_calls),
       f"{spot.port_id} {spot.period_start.date()}..{spot.period_end.date()}: {manual:,} = {int(spot.ais_calls):,}")
-# ship-call rows of official_clean that have no period dates (dropped upstream by Lane D's V02 guard): LISTED
-off = pd.read_csv(OFFICIAL_REF)
-undated = off[(off.unit_std == "ship calls") & (off.period_start.isna() | off.period_end.isna())]
-undated_out = undated[["row_key", "port_or_country", "metric", "period_label_as_written", "value_as_written", "value_std",
-                       "source_class", "source_name", "period_type"]]
+nd = v12[v12.match_status == "no_dates"]
+check("K-V5", "V6", "'no_dates' rows keep their official value and have no AIS sum, ratio or abs_diff",
+      nd.calls_reported.notna().all() and nd.ais_calls.isna().all() and nd.ratio_ais_to_official.isna().all() and nd.abs_diff.isna().all(),
+      f"{len(nd)} rows: " + ", ".join(str(int(x)) for x in nd.calls_reported))
+# The match_status rule on made-up periods (not data): one per value, to show the test order works
+syn = pd.DataFrame({"period_start": [pd.NaT, pd.Timestamp("2018-07-01"), pd.Timestamp("2024-01-01"), pd.Timestamp("2024-01-01")],
+                    "period_end": [pd.NaT, pd.Timestamp("2019-06-30"), pd.Timestamp("2024-03-31"), pd.Timestamp("2024-03-31")],
+                    "ais_days": [np.nan, 181, np.nan, 91]})
+syn_ms = np.select([syn.period_start.isna() | syn.period_end.isna(), (syn.period_start < START) | (syn.period_end > FREEZE),
+                    syn.ais_days.isna() | (syn.ais_days == 0)], ["no_dates", "outside_ais", "no_ais"], "both").tolist()
+check("K-V6", "V6", "rule test on 4 made-up periods (undated / starts 2018 / no AIS rows / normal) gives the 4 values in order",
+      syn_ms == ["no_dates", "outside_ais", "no_ais", "both"], ", ".join(syn_ms))
 
 # ------------------------------------------------------------------ wrong-join demo (W1..W2)
 w1 = master[["port_id", "date", "portcalls"]].merge(inc[["row_id", "incident_date"]], left_on="date", right_on="incident_date", how="left")

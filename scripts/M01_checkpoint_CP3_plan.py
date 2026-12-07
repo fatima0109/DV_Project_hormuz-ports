@@ -116,14 +116,15 @@ b_ch = box(0.1, 1.15, 2.2, 0.6, "chokepoints_clean\n11,552", IN)
 b_vp = box(0.1, 0.25, 2.2, 0.6, "validation_periods\n19", IN)
 
 b_c4 = box(2.9, 5.65, 2.6, 0.75, "C1–C5 phase by date range\none = 1 · 14,440 → filter → 2,888", CAL, fs=7.6)
-b_c7 = box(2.9, 4.55, 2.6, 0.65, "C7 + Brent (Left on date)\ncalendar 2,888 × 11", CAL, fs=7.6)
+b_c7 = box(2.9, 4.55, 2.6, 0.65, "C7 + Brent (Left on date)\ncalendar 2,888 × 12", CAL, fs=7.6)
 b_n1 = box(2.9, 3.6, 2.6, 0.65, "N1 AGGREGATE FIRST\ncount per date → 122", CAL, fs=7.6, bold=True)
-b_n3 = box(6.0, 3.95, 2.5, 0.8, "N2–N3 calendar + incidents_day\nNULL < 1 Mar · 0 after\n2,888 × 12", CAL, fs=7.4)
+b_n3 = box(6.0, 3.95, 2.5, 0.8, "N2–N3 calendar + incidents_day\nNULL < 1 Mar · 0 after\n2,888 × 13", CAL, fs=7.4)
 b_p3 = box(2.9, 2.35, 2.6, 0.75, "P2–P3 Left join on port_id\n202,160 (0 unmatched)", "#f6f8fa", fs=7.6)
 b_m = box(9.2, 2.55, 2.7, 0.9, "port_day_master\n202,160 × 50", OUTC, fs=9.5, bold=True)
-b_k = box(9.2, 1.25, 2.7, 0.8, "chokepoint_day\n11,552 × 29", OUTC, fs=9.5, bold=True)
-b_v2 = box(5.6, 0.1, 2.9, 0.85, "V1–V4 Left on port_id → 54,872\nIIF in period · SUM per val_row → 19", "#f6f8fa", fs=7.2)
-b_v = box(9.2, 0.1, 2.7, 0.8, "validation_v12\n19 × 21", OUTC, fs=9.5, bold=True)
+b_k = box(9.2, 1.25, 2.7, 0.8, "chokepoint_day\n11,552 × 31", OUTC, fs=9.5, bold=True)
+b_u = box(2.9, 0.1, 2.4, 0.85, "U1–U5 official_clean (1,623)\n→ 2 undated figures, n_sources 2\nUnion → 19 + 2 = 21", "#f6f8fa", fs=7.0)
+b_v2 = box(5.75, 0.1, 2.75, 0.85, "V1–V4 Left on port_id → 60,648\nIIF in period · SUM per val_row → 21", "#f6f8fa", fs=7.0)
+b_v = box(9.2, 0.1, 2.7, 0.8, "validation_v12\n21 × 21", OUTC, fs=9.5, bold=True)
 b_sep = box(9.2, 5.75, 2.7, 1.0, "incidents_clean 213 · events_typed 17\nstay separate: related by date\nin Tableau Desktop", "#f3f0ff", fs=7.6)
 b_w = box(6.0, 5.75, 2.5, 0.9, "W1 WRONG demo:\nraw incidents joined\n→ 208,530 rows", "#ffebe9", ec=RED, fs=7.6)
 
@@ -132,9 +133,9 @@ arrow(R(b_inc), L(b_n1)); arrow(R(b_c7), L(b_n3)); arrow(R(b_n1), L(b_n3))
 arrow(R(b_ports), L(b_p3)); arrow(R(b_dp), L(b_p3))
 arrow(R(b_p3), L(b_m), "P4 Left on date", lpos=(7.4, 2.95))
 arrow(R(b_n3), T(b_m, 0.3), "calendar", lpos=(8.95, 4.15))
-arrow(B(b_c7, 0.85), T(b_k, 0.15), "K1 Left on date (calendar without incidents_day)", lpos=(7.1, 1.95), rad=0.25)
+arrow(B(b_n3, 0.6), T(b_k, 0.15), "K1 Left on date\n(+ incidents_day, last_trading_date)", lpos=(7.55, 2.0), rad=0.15)
 arrow(R(b_ch), L(b_k))
-arrow(R(b_vp), L(b_v2)); arrow(R(b_v2), L(b_v), "V5–V6", lpos=(8.85, 0.72))
+arrow(R(b_vp), L(b_u)); arrow(R(b_u), L(b_v2)); arrow(R(b_v2), L(b_v), "V5–V6", lpos=(8.85, 0.72))
 arrow(B(b_m, 0.8), T(b_v2, 0.8), "master slim\n(port_id, date, portcalls)", col=GREY, ls="--", lpos=(10.0, 1.05 + 0.05), rad=-0.2)
 arrow((2.3, 3.95), L(b_w), col=RED, ls="--")
 ax.text(0.1, 7.0, "Inputs (Prep outputs of Phase 2)", fontsize=9, color=GREY)
@@ -211,17 +212,18 @@ fig, ax = plt.subplots(figsize=(6.4, 5.2))
 names = {"port543": "Karachi", "port775": "Port Qasim"}
 mk = {"official": "o", "press": "^"}
 col = {"port543": BLUE, "port775": ORANGE}
-for (p, c), g in v12.groupby(["port_id", "v12_class"]):
+vb = v12[v12.match_status == "both"]
+for (p, c), g in vb.groupby(["port_id", "v12_class"]):
     ax.scatter(g.calls_reported, g.ais_calls, marker=mk[c], s=46, color=col[p], edgecolor="white",
                label=f"{names[p]} · {c}")
-lim = [0, max(v12.calls_reported.max(), v12.ais_calls.max()) * 1.08]
+lim = [0, max(vb.calls_reported.max(), vb.ais_calls.max()) * 1.08]
 ax.plot(lim, lim, color=GREY, ls="--", lw=1)
 ax.text(lim[1] * 0.62, lim[1] * 0.66, "AIS = official", color=GREY, fontsize=8, rotation=38)
 ax.set_xlim(lim)
 ax.set_ylim(lim)
 ax.set_xlabel("official / press calls for the period (calls_reported)")
 ax.set_ylabel("AIS calls summed over the same dates (ais_calls)")
-ax.set_title("validation_v12: 19 periods (all rows, all ranks)", loc="left", fontsize=10)
+ax.set_title(f"validation_v12: the {len(vb)} 'both' rows (all classes and ranks; no_dates rows have no AIS sum)", loc="left", fontsize=9)
 ax.legend(frameon=False, fontsize=8)
 clean_ax(ax)
 f_val = png(fig)
@@ -269,12 +271,14 @@ vt["period_start"] = vt.period_start.dt.strftime("%Y-%m-%d")
 vt["period_end"] = vt.period_end.dt.strftime("%Y-%m-%d")
 vt["ratio_ais_to_official"] = vt.ratio_ais_to_official.round(4)
 
+ms_counts = ", ".join(f"{k} {v}" for k, v in v12.match_status.value_counts().items())
 n_fail = int((checks.result == "FAIL").sum())
 st = lambda ok: '<span class="ok">PASS</span>' if ok else '<span class="bad">FAIL</span>'  # noqa: E731
 key_rows = [
     ("port_day_master rows", f"{len(master):,} × {master.shape[1]}", "202,160 (unchanged)", len(master) == 202160),
     ("chokepoint_day rows", f"{len(chokeday):,} × {chokeday.shape[1]}", "11,552 (unchanged)", len(chokeday) == 11552),
-    ("validation_v12 rows", f"{len(v12)} × {v12.shape[1]}", "19 (none dropped)", len(v12) == 19),
+    ("validation_v12 rows", f"{len(v12)} × {v12.shape[1]}", "19 + 2 undated = 21 (none dropped)", len(v12) == 21),
+    ("validation_v12 match_status", ms_counts, "both 19, no_dates 2", ms_counts == "both 19, no_dates 2"),
     ("Incident days / zero days / NULL days in calendar", f"{exp['incidents']['days_with_incidents']} / {exp['incidents']['zero_days_after_1mar']} / {exp['incidents']['null_days']:,}",
      "122 + 150 = 272 days from 1 Mar; 2,616 before", exp['incidents']['null_days'] == 2616),
     ("SUM(incidents_day) over distinct dates", f"{int(cal.incidents_day.sum())}", "213 incidents", int(cal.incidents_day.sum()) == 213),
@@ -289,52 +293,24 @@ key_html = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td><td>{esc(c)}</td><td>
 ratio_min, ratio_max = v12.ratio_ais_to_official.min(), v12.ratio_ais_to_official.max()
 
 
-def q(qid, text, opts, sugg):
-    o = "".join(f"Option {k}: {esc(v)}<br>" for k, v in opts)
-    return f'<div class="q"><b>{qid}: {esc(text)}</b><br>{o}<i>Agent\'s suggestion (NOT applied): {esc(sugg)}</i><br>Status: <b>WAITING</b></div>'
-
-
-questions = "".join([
-    q("Q-M-1", "Which dim_port fields go into port_day_master? (ports_clean already has port_name_std, country, ISO3, zone, dist_hormuz_km, context_only.)",
-      [("A", "as built: also lat, lon, inside_hormuz, control_group, label_note → 50 fields; 202,160 rows × 5 more cells, no row change. V5–V8 can filter controls (control_group) and map ports (lat/lon) from one table."),
-       ("B", "none: keep 45 fields; Tableau relates dim_port_typed by port_id for those fields."),
-       ("C", "B plus portname_raw.")],
-      "A, because the dashboard then needs no second relationship for the control filter; the values are a copy of dim_port_typed (check X3)."),
-    q("Q-M-2", "Should chokepoint_day also carry incidents_day?",
-      [("A", "no, as instructed (dim_date + phase + Brent): 29 fields."),
-       ("B", "yes: 30 fields, same rule (NULL before 1 Mar); 11,552 rows unchanged. V1/V3 could then use one table.")],
-      "A for now; V1/V3 can relate incidents_clean by date in Desktop. Ask Saneha (S1 owns V1–V4)."),
-    q("Q-M-3", "Keep brent_filled.last_trading_date in the outputs? (Q-B-5 B kept it in brent_filled.)",
-      [("A", "no, as built: only brent_usd and brent_imputed (as instructed)."),
-       ("B", "yes: +1 field in both outputs (tooltip 'price of <date>').")],
-      "A: brent_filled itself keeps the column for anyone who needs it."),
-    q("Q-M-4", "What should match_status mean in validation_v12?",
-      [("A", "as built: coverage only (no period dates / no AIS rows / partial AIS coverage / full AIS coverage). Today: full AIS coverage × 19."),
-       ("B", "add an agreement band, e.g. 'within ±X %' of official. X is a threshold that people choose; with today's ratios ("
-             f"{ratio_min:.2f}–{ratio_max:.2f}) any band of ±25 % or narrower marks all 19 rows 'outside'."),
-       ("C", "the old wording both / AIS only / official only (from the monthly full-outer-join plan; with period totals every row is 'both').")],
-      "A (no threshold invented). If S3 wants a band, Munazza picks X."),
-    q("Q-M-5", f"{len(undated)} ship-call rows in official_clean have no period dates (PQA press: 107 and 122, 'month not named', two articles). They are not in validation_periods (Q-D-28 A: 12 official + 7 press), so validation_v12 never sees them.",
-      [("A", "as built: listed on this page (table in section 6) and in data/interim/M/p3_reference/undated_ship_call_rows.csv; validation_v12 stays 19 rows. The flow keeps any undated row that does reach validation_periods (status 'no period dates')."),
-       ("B", "add them to validation_v12 as 4 more rows (23) with match_status 'no period dates' and no AIS sum; needs a Union of official_clean rows in Prep.")],
-      "A: they have no dates, so no AIS sum can be made; B would change Lane D's approved V12 set (Munazza decides)."),
-    q("Q-M-6", "Merge inputs: Prep-written CSVs or .hyper files?",
-      [("A", "CSV, retyped in each Input step (as in all Phase 2 sheets; Boolean fallback LOWER([x]) = \"true\")."),
-       ("B", ".hyper (types kept; the connect page lists Tableau extracts, but its detail could not be read in full: confirm on screen).")],
-      "B if Prep opens the .hyper files on screen, else A. No row count depends on it."),
-    q("Q-M-7", "Where are the Desktop items of this sheet recorded? (relationships to incidents_clean / events_typed by date; incidents_day must be MAX/AVG per date, never SUM across ports (SUM over the master gives 14,910 = 70 × 213); V12 plots rank-1 official rows only.)",
-      [("A", "the humans add them to tableau/desktop_items.md (not Lane M's file; it is currently untracked)."),
-       ("B", "Lane M may append them to tableau/desktop_items.md (needs write permission for that file).")],
-      "A, unless you grant B."),
-])
+DECISIONS = [
+    ("Q-M-1", "Fatima", "A: port_day_master keeps every ports_clean field plus lat, lon, inside_hormuz, control_group, label_note (50 fields)."),
+    ("Q-M-2", "Saneha", "B: chokepoint_day also gets incidents_day (NULL before 2026-03-01, 0 if none on or after)."),
+    ("Q-M-3", "Saneha", "last_trading_date in chokepoint_day only, not port_day_master (chokepoint_day 31 fields)."),
+    ("Q-M-4", "Munazza", "match_status tested in the order no_dates -> outside_ais -> no_ais -> both; outside_ais keeps its partial ais_calls (not plotted); only 'both' is plotted in V12."),
+    ("Q-M-5", "Munazza", "the two undated PQA press figures (107, 122) added as one row each, n_sources = 2, match_status no_dates (21 rows); not plotted."),
+    ("Q-M-6", "Fatima", "B: the merge reads the .hyper outputs (types kept); verification compares the CSVs."),
+    ("Q-M-7", "Fatima", "B: the merge's Desktop items are added to tableau/desktop_items.md."),
+]
+decisions = "".join(f"<tr><td>{a}</td><td>{esc(c)}</td><td>{esc(b)}</td><td>R · 7 Dec 2026</td></tr>" for a, b, c in DECISIONS)
 
 problems = [
     "<b>AIS undercounts official calls:</b> for Karachi and Port Qasim the AIS sum is "
     f"{ratio_min:.0%}–{ratio_max:.0%} of the official/press total, and the share falls over time (Karachi FY2023-24 0.74 → Jan–Mar 2026 0.47). "
     "No decision for the merge; it is the V12 finding S3 will explain (definitions of a 'call', small craft, AIS coverage). The reference values are on stand-in data.",
     "<b>Inequality join clauses are not in Prep's help</b> (combine page names no operator). Every date-range step therefore uses a constant-key join + calculation filter (phases, 14,440 rows) "
-    "or an equality join + IIF (validation, 54,872 rows). Lane B's Method 1 question (Q-B-6) is not needed here.",
-    "<b>incidents_day is a per-date value repeated on 70 rows.</b> Any SUM over the master multiplies it by 70 (14,910). Check X5 shows the right way (per date first). This is a Desktop rule (Q-M-7).",
+    "or an equality join + IIF (validation, 60,648 rows). Lane B's Method 1 question (Q-B-6) is not needed here.",
+    "<b>incidents_day is a per-date value repeated on 70 rows.</b> Any SUM over the master multiplies it by 70 (14,910). The same holds in chokepoint_day (×4 = 852). Checks X5 and X9 show the right way (per date first); the Desktop rule is in tableau/desktop_items.md (Q-M-7 B).",
     "<b>Older docs differ from this plan</b> (spine cross join, row_was_missing, monthly full outer join): superseded as listed at the top of the build sheet; docs/phases files are edited by the humans.",
     "<b>Stand-ins:</b> every count here comes from the Phase 2 Python references. When the Prep outputs exist, run <code>scripts/P3_reference_merge.py --clean</code>; any difference stops the merge.",
 ]
@@ -377,9 +353,9 @@ code{{background:#f6f8fa;padding:1px 4px}}
 <ul>
 <li>Wrote <code>prep/build_sheet_merge.md</code>: {len(steps)} reference steps (inputs, calendar, incidents, ports, chokepoints, validation, wrong-join demo) plus 8 check branches (X1–X8, S1–S2), each with clicks, calculation, expected rows and screenshot name; feasibility tag per step.</li>
 <li>Wrote <code>scripts/P3_reference_merge.py</code>, which runs the same steps on the Phase 2 reference outputs and writes to <code>data/interim/M/p3_reference/</code> only.</li>
-<li>Outputs: port_day_master 202,160 × 50, chokepoint_day 11,552 × 29, validation_v12 19 × 21. Rows unchanged through every join.</li>
+<li>Applied the answers to Q-M-1 to Q-M-7 (section 9). Outputs: port_day_master 202,160 × 50, chokepoint_day 11,552 × 31 (adds incidents_day and last_trading_date), validation_v12 21 × 21 (19 periods + the 2 undated PQA figures). Rows unchanged through every join.</li>
 <li>Ran {len(checks)} integrity checks: <b>{len(checks) - n_fail} PASS, {n_fail} FAIL</b>. Wrong-join demo: 208,530 rows (+6,370) and +42,027 phantom calls.</li>
-<li>No step needs anything outside Prep; 7 open questions (Q-M-1 to Q-M-7).</li>
+<li>No step needs anything outside Prep. No open questions. Desktop items added to tableau/desktop_items.md.</li>
 </ul>
 
 <h2>2. Numbers at a glance</h2>
@@ -405,27 +381,27 @@ Incidents are aggregated to one row per date <b>before</b> the join (N1); the re
 {img(f_year, "Calls per year: raw vs master", "The two lines lie on top of each other in every year (560 port-years, 0 differences, 1,528,563 calls on both sides).", "If a join duplicated or lost rows, the blue line would leave the grey one.")}
 {img(f_brent, "Brent in the calendar", "Every one of the 2,888 days has a price: 2,006 trading days and 882 carried-forward days (brent_imputed).", "Weekly Brent for V3 must use brent_imputed = false (D-08); that is a Desktop filter.")}
 {img(f_inc, "Weekly incidents and Hormuz transits (2026)", "incidents_day is NULL before 1 Mar (not covered) and 0 on the 150 covered days without an incident; the weekly sums add to 213.", "Hormuz transits come from chokepoint_day, so both series sit on the same calendar after the merge.")}
-{img(f_val, "validation_v12: AIS vs official calls", f"All 19 periods are below the 45° line: AIS calls are {ratio_min:.0%}–{ratio_max:.0%} of the reported totals.", "V12 will plot the rank-1 official rows only (Q-D-28 A); press and rank-2 rows are kept in the table.")}
-<h3>validation_v12 (all 19 rows)</h3><div class="wide">{table(vt)}</div>
-<h3>Ship-call rows with no period dates (listed, not in validation_periods): Q-M-5</h3><div class="wide">{table(undated)}</div>
+{img(f_val, "validation_v12: AIS vs official calls", f"All 19 'both' periods are below the 45° line: AIS calls are {ratio_min:.0%}–{ratio_max:.0%} of the reported totals.", "V12 plots match_status = 'both' (Q-M-4) and rank-1 official rows (Q-D-28 A); press, rank-2 and the 2 no_dates rows stay in the table.")}
+<h3>validation_v12 (all 21 rows)</h3><div class="wide">{table(vt)}</div>
+<h3>The 4 source rows of the 2 undated figures in official_clean (Q-M-5: one row per figure kept, n_sources = 2, first URL alphabetically)</h3><div class="wide">{table(undated)}</div>
 
 <h2>7. Data samples</h2>
 <h3>port_day_master: 10 joined rows around the war start (Karachi, Bandar Shahid Rajaee, 26 Feb – 3 Mar 2026)</h3>
 <div class="wide">{table(sample10.assign(date=sample10.date.dt.strftime('%Y-%m-%d')))}</div>
 <h3>port_day_master (selected fields)</h3><div class="wide">{ht(master, mcols)}</div>
 <h3>port_day_master column profile (50 fields)</h3><div class="wide">{table(profile(master))}</div>
-<h3>chokepoint_day</h3><div class="wide">{ht(chokeday, ["choke_id", "date", "choke_name", "n_total", "n_tanker", "capacity", "low_confidence", "outlier_flag", "crisis_phase", "brent_usd", "brent_imputed"])}</div>
-<h3>chokepoint_day column profile (29 fields)</h3><div class="wide">{table(profile(chokeday))}</div>
+<h3>chokepoint_day</h3><div class="wide">{ht(chokeday, ["choke_id", "date", "choke_name", "n_total", "n_tanker", "capacity", "low_confidence", "outlier_flag", "crisis_phase", "brent_usd", "brent_imputed", "last_trading_date", "incidents_day"])}</div>
+<h3>chokepoint_day column profile (31 fields)</h3><div class="wide">{table(profile(chokeday))}</div>
 
 <h2>8. Problems / surprises</h2>
 <ul>{''.join(f'<li>{p}</li>' for p in problems)}</ul>
 
-<h2>9. Open questions (decisions needed)</h2>
-{questions}
+<h2>9. Decisions applied (no open questions)</h2>
+<table class="t"><tr><th>ID</th><th>Decision</th><th>Approver</th><th>Type</th></tr>{decisions}</table>
 
 <h2>10. What I will do after approval</h2>
 <ol>
-<li>Copy the answers into docs/05_decisions_log.md and update the build sheet (and the reference script, if a column choice changes).</li>
+<li>Answers Q-M-1 to Q-M-7 are applied (this page). Next: approval of this plan.</li>
 <li>When the Phase 2 Prep outputs exist in data/clean, rerun <code>scripts/P3_reference_merge.py --clean</code> on them and compare with the stand-in counts.</li>
 <li>After the humans build the merge flow in Prep, compare its three outputs with the reference values (no tolerance on counts; 1e-9 on ratios and Brent), and report in the next checkpoint.</li>
 </ol>

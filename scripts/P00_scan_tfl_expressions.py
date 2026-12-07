@@ -1,7 +1,7 @@
 """P00 · List the expression syntax in a .tfl and mark what neither template contains.
 
 Usage: P00_scan_tfl_expressions.py <flow.tfl> [<flow2.tfl> ...]
-Reference: prep/template.tfl and prep/template_lod.tfl (read-only).
+Reference: prep/template.tfl, template_lod.tfl and template_union.tfl (read-only).
 Checks per expression: stored brace form (escape rule), functions, LOD keywords,
 operators, literal kinds. Prints a table; writes nothing.
 """
@@ -12,9 +12,12 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TEMPLATES = [ROOT / 'prep' / 'template.tfl', ROOT / 'prep' / 'template_lod.tfl']
+TEMPLATES = [ROOT / 'prep' / 'template.tfl', ROOT / 'prep' / 'template_lod.tfl',
+             ROOT / 'prep' / 'template_union.tfl']
 # Flows confirmed to open and run in Prep (user report, logged in reports/agent_log_P.md).
-CONFIRMED = [ROOT / 'prep' / 'flow_dim_date.tfl', ROOT / 'prep' / 'flow_dim_port.tfl']
+# flow_events (7 Dec 2026) confirmed: inner joins on a key, renames, ISNULL, < and >, #date# literals.
+CONFIRMED = [ROOT / 'prep' / 'flow_dim_date.tfl', ROOT / 'prep' / 'flow_dim_port.tfl',
+             ROOT / 'prep' / 'flow_events.tfl']
 
 STR_RE = re.compile(r'"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\'')
 FIELD_RE = re.compile(r'\[[^\]]*\]')
@@ -41,6 +44,32 @@ def expressions(path):
                 yield n['name'], 'join', c['leftExpression'] + ' ' + c['comparator'] + ' ' + c['rightExpression']
 
 
+def constructs(path):
+    """Step types, join types / comparators and aggregate functions used in a flow."""
+    flow = json.loads(zipfile.ZipFile(path).read('flow'))
+    found = set()
+
+    def visit(n):
+        if n.get('baseType') not in ('input', 'output'):
+            found.add('node:' + n['nodeType'])
+        if n.get('joinType'):
+            found.add('join type:' + n['joinType'])
+        for c in n.get('conditions', []):
+            found.add('join comparator:' + c['comparator'])
+        for a in n.get('aggregateFields', []):
+            found.add('aggregate:' + a['function'])
+        for child in n.get('loomContainer', {}).get('nodes', {}).values():
+            visit(child)
+        for a in n.get('beforeActionAnnotations', []) + n.get('afterActionAnnotations', []):
+            visit(a['annotationNode'])
+        if n.get('actionNode'):
+            visit(n['actionNode'])
+
+    for n in flow['nodes'].values():
+        visit(n)
+    return found
+
+
 def unescape(e):
     return e[1:-1] if e.startswith('{{') and e.endswith('}}') else e
 
@@ -57,7 +86,8 @@ def tokens(stored):
     if FIELD_RE.search(e):
         toks.add('field:[name]')
     for w in re.findall(r'[A-Za-z_][A-Za-z_0-9]*(?=\s*\()', rest):
-        toks.add('function:' + w.upper())
+        if w.upper() not in ('IF', 'THEN', 'ELSE', 'ELSEIF', 'END', 'AND', 'OR', 'NOT'):
+            toks.add('function:' + w.upper())
     for w in re.findall(r'\b(FIXED|ORDERBY|PARTITION|ASC|DESC|AND|OR|NOT|IF|THEN|ELSE|ELSEIF|END|TRUE|FALSE|NULL)\b', rest, re.I):
         toks.add('keyword:' + w.upper())
     for op in re.findall(r'<=|>=|<>|!=|==|[=<>+\-*/%]', rest):
@@ -94,9 +124,19 @@ def main():
     confirmed -= known
     print('Also run in confirmed flows:', ', '.join(sorted(confirmed)))
     known |= confirmed
+    known_constructs = set()
+    for t in TEMPLATES + CONFIRMED:
+        if t.exists():
+            known_constructs |= constructs(t)
     bad = 0
     for path in sys.argv[1:]:
         print(f'\n== {path}')
+        flow = json.loads(zipfile.ZipFile(path).read('flow'))
+        kinds = [n['baseType'] for n in flow['nodes'].values()]
+        steps = len(kinds) - kinds.count('input') - kinds.count('output')
+        print(f'nodes: {len(kinds)} (inputs {kinds.count("input")}, outputs {kinds.count("output")}, '
+              f'steps {steps}); expressions: {sum(1 for _ in expressions(path))}')
+        print('unconfirmed constructs:', ', '.join(sorted(constructs(path) - known_constructs)) or 'none')
         for step, col, e in expressions(path):
             new = sorted(tokens(e) - known)
             ok = stored_form_ok(e)

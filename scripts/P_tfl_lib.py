@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = ROOT / 'prep' / 'template.tfl'
+TEMPLATE_UNION = ROOT / 'prep' / 'template_union.tfl'
 COLOUR = {'hexCss': '#3D7FA6', 'rgba': ['61', '127', '166', '1']}
 
 
@@ -64,7 +65,7 @@ def change_type(ids, key, col, ftype):
 
 
 def rename_column(ids, key, old, new):
-    """.v1.RenameColumn {columnName, rename} (installed Prep class; not in a template yet)."""
+    """.v1.RenameColumn {columnName, rename}. Confirmed in a run (flow_events, 7 Dec 2026)."""
     return _transform(ids, key, '.v1.RenameColumn', 'Rename ' + old, columnName=old, rename=new)
 
 
@@ -112,9 +113,18 @@ def aggregate_step(ids, key, name, description, group_by, aggregates=()):
     }
 
 
+JOIN_TYPES = ('inner', 'left', 'right', 'leftOnly', 'rightOnly', 'full', 'notInner')
+COMPARATORS = ('==', '!=', '>=', '>', '<=', '<')
+
+
 def join_step(ids, key, name, description, conditions, join_type='inner'):
-    """conditions: [(left field, right field)] with '=='. Inputs link to it with
-    nextNamespace 'Left' / 'Right' (template.tfl)."""
+    """conditions: [(left field, right field)] for '==', or [(left field, comparator, right field)].
+    Inputs link to it with nextNamespace 'Left' / 'Right' (template.tfl).
+    Confirmed in a run: inner join with '==' (flow_events, 7 Dec 2026). Join type and comparator
+    codes are those of the installed Prep."""
+    conds = [(c[0], '==', c[1]) if len(c) == 2 else c for c in conditions]
+    if join_type not in JOIN_TYPES or any(c[1] not in COMPARATORS for c in conds):
+        raise SystemExit('unknown join type or comparator')
     return {
         'nodeType': '.v2018_2_3.SuperJoin', 'name': name, 'id': ids(key),
         'baseType': 'superNode', 'nextNodes': [], 'serialize': False, 'description': description,
@@ -123,10 +133,27 @@ def join_step(ids, key, name, description, conditions, join_type='inner'):
             'nodeType': '.v1.SimpleJoin', 'name': name, 'id': ids(key + '/action'),
             'baseType': 'transform', 'nextNodes': [], 'serialize': False, 'description': None,
             'conditions': [{'leftExpression': f'[{l}]', 'rightExpression': f'[{r}]',
-                            'comparator': '=='} for l, r in conditions],
+                            'comparator': op} for l, op, r in conds],
             'joinType': join_type,
         },
     }
+
+
+def union_step(ids, key, name, description, n_inputs):
+    """Union in the form of template_union.tfl. Returns (node, [namespace per input]); each
+    input links to the node with nextNamespace = its namespace. Fields are matched by name."""
+    spaces = ['Union-Namespace-' + ids(f'{key}/ns{i}') for i in range(n_inputs)]
+    node = {
+        'nodeType': '.v2018_2_3.SuperUnion', 'name': name, 'id': ids(key),
+        'baseType': 'superNode', 'nextNodes': [], 'serialize': False, 'description': description,
+        'beforeActionAnnotations': [], 'afterActionAnnotations': [],
+        'actionNode': {
+            'nodeType': '.v1.SimpleUnion', 'name': name, 'id': ids(key + '/action'),
+            'baseType': 'transform', 'nextNodes': [], 'serialize': False, 'description': None,
+            'namespaceFieldMappings': [{'namespaceName': s, 'fieldMappings': {}} for s in spaces],
+        },
+    }
+    return node, spaces
 
 
 def to(*targets, ns=None):
@@ -225,10 +252,17 @@ class Skeleton:
         fo['minOrdinal'] = min(ords.values())
         fo['maxOrdinal'] = max(ords.values())
 
+    def carry_ordinal(self, from_node_id, from_field, new_node_id, new_field):
+        """Give a renamed field the position of the field it replaces."""
+        ords = self.display['fieldOrder']['fieldOrdinals']
+        ords[f'{new_node_id}-{new_field}'] = ords[f'{from_node_id}-{from_field}']
+
     def add_features(self, feature_ids):
         have = {f['id'] for f in self.meta['documentFeaturesUsedInDocument']}
-        with zipfile.ZipFile(TEMPLATE) as tz:
-            tfeat = json.loads(tz.read('maestroMetadata'))['documentFeaturesUsedInDocument']
+        tfeat = []
+        for template in (TEMPLATE, TEMPLATE_UNION):
+            with zipfile.ZipFile(template) as tz:
+                tfeat += json.loads(tz.read('maestroMetadata'))['documentFeaturesUsedInDocument']
         for fid in feature_ids:
             if fid in have:
                 continue

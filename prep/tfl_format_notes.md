@@ -139,7 +139,11 @@ actionNode: {nodeType: ".v1.SimpleJoin", name, id, baseType: "transform", nextNo
              joinType: "inner"}
 ```
 
-The two inputs link to the join with `nextNamespace: "Left"` / `"Right"`. Other `joinType` values (left, right, full, …) are not in the template: to confirm before use.
+The two inputs link to the join with `nextNamespace: "Left"` / `"Right"`.
+
+[installed Prep] `joinType` codes: `inner`, `left`, `right`, `leftOnly`, `rightOnly`, `full`, `notInner`. Clause `comparator` codes: `==`, `!=`, `>=`, `>`, `<=`, `<` (and `st_intersects` for spatial fields). So a join clause can use `<=` and `>=`.
+
+[installed Prep] Aggregate `function` codes include `GroupBy`, `COUNT`, `COUNTD`, `SUM`, `AVG`, `MIN`, `MAX`, `MEDIAN`.
 
 ### 3.4 Aggregate: `.v2018_2_3.SuperAggregate`, baseType `superNode` [template]
 
@@ -257,7 +261,15 @@ Notes for `flow_events.tfl`:
   - `events_final` has `textQualifier "A"`, as in `template.tfl` and the dim_date skeleton; the dim_port skeleton has `"`. To confirm on screen: 17 fields, 17 rows.
   - Prep already reads `start_date`, `end_date` and `event_date` as Date, so P2 and V2 confirm the type.
 - Syntax in neither template nor a confirmed flow: `ISNULL`, `#yyyy-mm-dd#` date literals, `<`, `>`.
-- Checker update: `P00_scan_tfl_expressions.py` now also treats syntax from confirmed flows (`flow_dim_date`, `flow_dim_port`) as known, and detects `#…#` date literals.
+- Checker: `P00_scan_tfl_expressions.py` treats syntax and constructs from the confirmed flows (`flow_dim_date`, `flow_dim_port`, `flow_events`) as known, and detects `#…#` date literals.
+
+**Confirmed in a run (7 Dec 2026).** `flow_events.tfl` was opened and run in Prep; every expected count matched, the outputs were written and Lane E verified them. Now confirmed:
+- the two joins (cross join and events x phases): `SuperJoin`/`SimpleJoin`, inner, `==`, `Left`/`Right` links;
+- renames (`.v1.RenameColumn`);
+- `ISNULL`, the `<` and `>` operators, `#date#` literals.
+- `events_final` with `textQualifier "A"` showed **17 fields** on screen.
+
+**Column order after a rename.** In `crisis_phase_typed.csv` the renamed fields `days` and `start_date` came out as the first columns. A field with no `fieldOrdinals` entry is placed first.
 
 Version 3 of `flow_dim_date.tfl` (skeleton method, §7):
 - Input `ports_daily_raw` → `R-A1 date` → `dim_date distinct days` → `R-A10 window guard` → `dim_date check no gaps` → `dim_date attributes` → `Output fields` → `Output` (CSV) + `Output 2` (Hyper).
@@ -280,3 +292,58 @@ Notes for versions 1-2 (Input/Output written by hand; superseded):
   - keywords `AND`, `OR`;
   - operators `=`, `<=`, `>=`;
   - single-quoted date-part literals (`'day'`, `'month'`, `'weekday'`).
+
+## 8. `flow_chokepoints.tfl` and `flow_brent.tfl` (not yet run)
+
+| Flow | Script | Build sheet |
+|---|---|---|
+| `prep/flow_chokepoints.tfl` | `scripts/P04_write_flow_chokepoints.py` | `prep/build_sheet_chokepoints.md` |
+| `prep/flow_brent.tfl` | `scripts/P05_write_flow_brent.py` | `prep/build_sheet_brent.md` |
+
+`flow_chokepoints.tfl`
+- 14 steps: main line 2, 3, 4, 8 to 15; check branches 5, 6, 7 off step 4.
+- Column order: the renamed fields take the `fieldOrdinals` of `portid` / `portname`, keyed `<RenameColumn node id>-<new name>`; `low_confidence`, `outlier_flag` follow `capacity`. The rename key form is to confirm on screen.
+- To confirm: `IF/THEN/ELSE/END`, `MEDIAN` inside FIXED, `ABS`, `IFNULL`, `FALSE`, `*`, `/`, decimal literal.
+
+`flow_brent.tfl`
+- Daily output by **Method 1**: the installed Prep accepts `<=` and `>=` join clauses. The clauses are stored with the `dim_date` (left) field first: `[date] >= [brent_date]`, `[date_lb] <= [brent_date]`, the same condition as the sheet's `brent_date <= date`, `brent_date >= date_lb`. Method 2 is not built.
+- Step B7's removal of the extra `brent_date` is the first operation of step B8.
+- B10 is a Clean step `R-B3 check (calc)` followed by the Aggregate `R-B3 check`.
+- Column order: `brent_usd`, `brent_imputed` are placed after `date`; the position of aggregated fields (`last_trading_date`, the monthly fields) is left to Prep.
+- To confirm: left join, `<=`/`>=` join clauses, aggregate `MAX` on a date and `AVG`, `FLOAT`, `NOT`, `DATEADD`, decimal literal.
+
+## 9. Union and left join (`template_union.tfl`)
+
+Saved by Prep (flow `minorVersion: 3`): two inputs unioned, then one left join.
+
+### Union: `.v2018_2_3.SuperUnion`, baseType `superNode` [template_union]
+
+```
+beforeActionAnnotations: [], afterActionAnnotations: [],
+actionNode: {nodeType: ".v1.SimpleUnion", name, id, baseType: "transform", nextNodes: [], serialize: false, description: null,
+             namespaceFieldMappings: [{namespaceName: "Union-Namespace-<uuid>", fieldMappings: {}},
+                                      {namespaceName: "Union-Namespace-<uuid>", fieldMappings: {}}]}
+```
+
+- One `namespaceFieldMappings` entry per input. Each input links to the union with `nextNamespace` = its `Union-Namespace-<uuid>`. The union links onward with `Default` (or `Left`/`Right` into a join).
+- `fieldMappings: {}`: fields are matched by name. A field present in one input only is kept, null for the other.
+- The union adds a field **`Table Names`** (`fieldOrdinals` key `<SimpleUnion id>-Table Names`).
+- Union output fields have ordinal keys `<input id>-<field>-<SimpleUnion id>-<field>`.
+- Feature entry: `node.v2018_2_3.SuperUnion`.
+
+### Left join [template_union]
+
+The same `SuperJoin`/`SimpleJoin` form as §3.3 with `joinType: "left"`, clause `[port_or_country] == [port_or_country]`. The union links with `Left`, the lookup input with `Right`.
+
+## 10. `flow_official.tfl` (not yet run)
+
+Script `scripts/P06_write_flow_official.py`, skeleton `prep/skeleton_official.tfl`, build sheet `prep/build_sheet_official.md`.
+
+- 27 steps: union, 6 joins, 20 Clean steps. 8 Inputs, 4 Outputs.
+- Remove Fields and type changes that the sheet places on a join step are a Clean step directly after the join, named `<step name> (fields)` (S06, S07, S08, S11, S12, V01). K01, K02 and S09 start from the S08 `(fields)` step.
+- `Table Names` is removed as the first operation of S04.
+- V02's null-value filter is written as the calculation filter `NOT ISNULL([period_start])`.
+- Output column order is left to Prep (the sheet compares by name).
+- To confirm on screen: the duplicate join keys are named `<field>-1` (`port_or_country-1`, `unit-1`, `period_label_as_written-1`, `row_key-1`, `metric-1`).
+- To confirm: `IF/THEN/ELSEIF/ELSE/END`, `FLOAT` (including empty text), `REPLACE` with the en dash, `STARTSWITH`, `CONTAINS`, `IFNULL`, `*`, `!=`, `NOT`.
+- The checker takes `template_union.tfl` as a reference, so union and left join are not listed as unconfirmed constructs.

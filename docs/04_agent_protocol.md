@@ -66,7 +66,9 @@ Lane reviewers: Lane A ports → Fatima (S2), Lane A chokepoints → Saneha (S1)
 ## 4. Tools agents should use
 - Python 3 with `pandas`, `requests`, `pdfplumber` (PDF tables), `pypdfium2` or `pdf2image` (page images), `matplotlib` (charts), `jinja2` or plain f-strings (HTML).
 - Charts are saved as PNG and embedded in the HTML as base64, so the HTML is a single file that opens anywhere.
-- Agents **cannot** operate Tableau Prep or Tableau Desktop. For those steps, agents write **step-by-step specs** humans follow, then **verify** the human's exported output against the Python reference.
+- Agents **cannot** operate Tableau Desktop. Tableau Prep may be operated only as item 1 below allows. For build steps in either application, agents write **step-by-step specs** humans follow, then **verify** the exported output against the Python reference.
+
+1. Sessions that operate software on the user's computer (for example Tableau Prep) may do so only for the apps and folders named in that session's prompt. They must not access the rest of the computer, and must not modify, move, rename or delete anything not named in the prompt. If something unlisted needs changing, they stop and ask first. They may run existing flows and report counts; they do not edit flows.
 
 ## 5. Things that are always a STOP
 - Any number of rows dropped > 0.

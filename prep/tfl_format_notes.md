@@ -311,6 +311,7 @@ Notes for versions 1-2 (Input/Output written by hand; superseded):
 - B10 is a Clean step `R-B3 check (calc)` followed by the Aggregate `R-B3 check`.
 - Column order: `brent_usd`, `brent_imputed` are placed after `date`; the position of aggregated fields (`last_trading_date`, the monthly fields) is left to Prep.
 - To confirm: left join, `<=`/`>=` join clauses, aggregate `MAX` on a date and `AVG`, `FLOAT`, `NOT`, `DATEADD`, decimal literal.
+- **Run 1 (7 Dec 2026): refused.** Alert on `R-B3 bounded join`: the fields in a join clause must have the same data type; left `datetime`, right `date`. Cause: `date_lb = DATEADD('day', -7, [date])` is a date-time, `brent_date = DATE([observation_date])` is a Date. Fixed: `date_lb = DATE(DATEADD('day', -7, [date]))`. This differs from the build sheet's B4 formula (sheet not edited). No other date-time field in the flow: `brent_date`, `month_start` (MAKEDATE; X2 DATE) are Date, `last_trading_date` is MAX of a Date.
 
 ## 9. Union and left join (`template_union.tfl`)
 
@@ -347,3 +348,12 @@ Script `scripts/P06_write_flow_official.py`, skeleton `prep/skeleton_official.tf
 - To confirm on screen: the duplicate join keys are named `<field>-1` (`port_or_country-1`, `unit-1`, `period_label_as_written-1`, `row_key-1`, `metric-1`).
 - To confirm: `IF/THEN/ELSEIF/ELSE/END`, `FLOAT` (including empty text), `REPLACE` with the en dash, `STARTSWITH`, `CONTAINS`, `IFNULL`, `*`, `!=`, `NOT`.
 - The checker takes `template_union.tfl` as a reference, so union and left join are not listed as unconfirmed constructs.
+
+## 11. Date-time and Date are different types
+
+- `DATEADD` and `DATETRUNC` return a **date-time** even when their input is a Date (`flow_dim_date` `month_start`; `flow_brent` `date_lb`).
+- Prep refuses a join clause whose two fields differ in type ("The fields in the join clause must have the same data type").
+- Rule for generated flows: a calculated date that is joined, compared or output as a date is wrapped in `DATE(...)`, e.g. `DATE(DATEADD('day', -7, [date]))`, `DATE(DATETRUNC('month', [date]))`.
+- Date results already: `DATE(...)`, `MAKEDATE(...)`, `#yyyy-mm-dd#` literals, `MIN`/`MAX` of a Date, a field typed Date. `DATEDIFF` returns a whole number.
+- Checker (`P00_scan_tfl_expressions.py`): flags, and exits 1 on, any calculated field made with `DATEADD`, `DATETRUNC`, `DATEPARSE`, `DATETIME`, `MAKEDATETIME` or `NOW` without `DATE(...)` around it that is used in a join clause or a comparison, and any such call compared directly. Tested: it reports the old `flow_brent` B5; the current `flow_brent`, `flow_official`, `flow_chokepoints`, `flow_dim_date` and `flow_events` give none.
+- `flow_official`: `DATE("2026-11-27")` (S09 `freeze_status`, compared with `period_start` and `period_end`) and `DATE("2024-01-01")` (S09 `pre_2024`, compared with `period_end`) are Date, and `period_start`/`period_end` are Date in the skeleton and in S08 `(fields)`. Comparisons, not join clauses. To confirm on screen.

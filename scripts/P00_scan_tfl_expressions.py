@@ -110,6 +110,47 @@ def stored_form_ok(stored):
     return True
 
 
+# Functions whose result is a date-time, not a Date (flow_brent B5: "the fields in the join clause
+# must have the same data type ... datetime ... date"; flow_dim_date month_start).
+DATETIME_FUNCS = ('DATEADD', 'DATETRUNC', 'DATEPARSE', 'DATETIME', 'MAKEDATETIME', 'NOW')
+DT_CALL_RE = re.compile(r'\b(' + '|'.join(DATETIME_FUNCS) + r')\s*\(', re.I)
+COMPARE_RE = re.compile(r'<=|>=|<>|!=|==|[=<>]')
+
+
+def _wrapped_in_date(e, start):
+    """True if the call at e[start:] sits directly inside DATE( ... )."""
+    return re.search(r'\bDATE\s*\(\s*$', e[:start], re.I) is not None
+
+
+def datetime_findings(path):
+    """Date-time results (DATEADD, DATETRUNC, ...) not wrapped in DATE(...) that reach a join
+    clause or a comparison. Returns [(step, text)]."""
+    rows = list(expressions(path))
+    dt_cols = {}
+    for step, col, e in rows:
+        if col == 'join':
+            continue
+        u = unescape(e)
+        for m in DT_CALL_RE.finditer(u):
+            if not _wrapped_in_date(u, m.start()):
+                dt_cols[col] = (step, m.group(1).upper())
+    found = []
+    for step, col, e in rows:
+        u = unescape(e)
+        fields = set(re.findall(r'\[([^\]]+)\]', u))
+        hit = sorted(fields & set(dt_cols))
+        if col == 'join' and hit:
+            found.append((step, f'join clause uses date-time field(s) {hit} '
+                                f'(made with {", ".join(dt_cols[h][1] for h in hit)} without DATE)'))
+        elif col != 'join' and COMPARE_RE.search(STR_RE.sub('', u)):
+            if hit:
+                found.append((step, f'{col}: compares date-time field(s) {hit}'))
+            for m in DT_CALL_RE.finditer(u):
+                if not _wrapped_in_date(u, m.start()):
+                    found.append((step, f'{col}: compares {m.group(1).upper()}(...) without DATE'))
+    return found
+
+
 def main():
     known = set()
     for t in TEMPLATES:
@@ -144,6 +185,11 @@ def main():
             print(f'{step:30} | {col:22} | brace form {"ok " if ok else "BAD"} | stored: {e}')
             if new:
                 print(f'{"":30} |   not in templates or confirmed flows: {", ".join(new)}')
+        dt = datetime_findings(path)
+        print('date-time vs date:', 'none' if not dt else '')
+        for step, text in dt:
+            print(f'  DATETIME {step}: {text}')
+        bad += len(dt)
     sys.exit(1 if bad else 0)
 
 

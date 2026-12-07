@@ -49,8 +49,10 @@ def main():
                        T.remove_columns(ids, 'B3/remove', 'Remove raw fields',
                                         ['observation_date', 'DCOILBRENTEU'])])
     b4 = T.clean_step(ids, 'B4', 'R-B3 helper lower bound',
-                      'R-B3: lower bound K = 7 days. First row 2019-01-01 / 2018-12-25. 2,888 rows.',
-                      [T.add_column(ids, 'B4/lb', 'date_lb', "DATEADD('day', -7, [date])")])
+                      'R-B3: lower bound K = 7 days, as Date. First row 2019-01-01 / 2018-12-25. '
+                      '2,888 rows.',
+                      # DATEADD returns a date-time; the join clause needs Date on both sides.
+                      [T.add_column(ids, 'B4/lb', 'date_lb', "DATE(DATEADD('day', -7, [date]))")])
     b5 = T.join_step(ids, 'B5', 'R-B3 bounded join',
                      'R-B3: left join, brent_date <= date and brent_date >= date_lb. Expect 16,030 rows.',
                      [('date', '>=', 'brent_date'), ('date_lb', '<=', 'brent_date')], 'left')

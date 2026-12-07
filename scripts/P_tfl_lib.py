@@ -112,6 +112,28 @@ def aggregate_step(ids, key, name, description, group_by, aggregates=()):
     }
 
 
+def join_step(ids, key, name, description, conditions, join_type='inner'):
+    """conditions: [(left field, right field)] with '=='. Inputs link to it with
+    nextNamespace 'Left' / 'Right' (template.tfl)."""
+    return {
+        'nodeType': '.v2018_2_3.SuperJoin', 'name': name, 'id': ids(key),
+        'baseType': 'superNode', 'nextNodes': [], 'serialize': False, 'description': description,
+        'beforeActionAnnotations': [], 'afterActionAnnotations': [],
+        'actionNode': {
+            'nodeType': '.v1.SimpleJoin', 'name': name, 'id': ids(key + '/action'),
+            'baseType': 'transform', 'nextNodes': [], 'serialize': False, 'description': None,
+            'conditions': [{'leftExpression': f'[{l}]', 'rightExpression': f'[{r}]',
+                            'comparator': '=='} for l, r in conditions],
+            'joinType': join_type,
+        },
+    }
+
+
+def to(*targets, ns=None):
+    """nextNodes entries; ns='Left'/'Right' when the targets are joins."""
+    return [link(t['id'], ns or 'Default') for t in targets]
+
+
 # ---------- skeleton handling ----------
 class Skeleton:
     def __init__(self, path):

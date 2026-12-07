@@ -13,6 +13,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = [ROOT / 'prep' / 'template.tfl', ROOT / 'prep' / 'template_lod.tfl']
+# Flows confirmed to open and run in Prep (user report, logged in reports/agent_log_P.md).
+CONFIRMED = [ROOT / 'prep' / 'flow_dim_date.tfl', ROOT / 'prep' / 'flow_dim_port.tfl']
 
 STR_RE = re.compile(r'"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\'')
 FIELD_RE = re.compile(r'\[[^\]]*\]')
@@ -49,6 +51,9 @@ def tokens(stored):
     for s in STR_RE.findall(e):
         toks.add('literal:double-quoted' if s[0] == '"' else 'literal:single-quoted')
     rest = FIELD_RE.sub(' [f] ', STR_RE.sub(' S ', e))
+    if re.search(r'#[^#\[\]]+#', rest):
+        toks.add('literal:#date#')
+        rest = re.sub(r'#[^#\[\]]+#', ' D ', rest)
     if FIELD_RE.search(e):
         toks.add('field:[name]')
     for w in re.findall(r'[A-Za-z_][A-Za-z_0-9]*(?=\s*\()', rest):
@@ -81,6 +86,14 @@ def main():
         for _, _, e in expressions(t):
             known |= tokens(e)
     print('Template syntax:', ', '.join(sorted(known)))
+    confirmed = set()
+    for t in CONFIRMED:
+        if t.exists():
+            for _, _, e in expressions(t):
+                confirmed |= tokens(e)
+    confirmed -= known
+    print('Also run in confirmed flows:', ', '.join(sorted(confirmed)))
+    known |= confirmed
     bad = 0
     for path in sys.argv[1:]:
         print(f'\n== {path}')
@@ -90,7 +103,7 @@ def main():
             bad += not ok
             print(f'{step:30} | {col:22} | brace form {"ok " if ok else "BAD"} | stored: {e}')
             if new:
-                print(f'{"":30} |   not in templates: {", ".join(new)}')
+                print(f'{"":30} |   not in templates or confirmed flows: {", ".join(new)}')
     sys.exit(1 if bad else 0)
 
 

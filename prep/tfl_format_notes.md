@@ -240,6 +240,24 @@ Notes for `flow_dim_port.tfl`:
 - The skeleton's Input already reads `lat`, `lon`, `dist_hormuz_km` as `real` and the three flags as `boolean`. Step 2 confirms the decimal types with one type change per field. The Boolean fallback (`[field] = "True"`) is not needed; the generator stops if a flag is not Boolean in the skeleton.
 - A branch from one step to several is a `nextNodes` list with several entries, as the template's Input feeding both a Clean step and a join (§2). Library: `Skeleton.add` + `Skeleton.wire`.
 - Syntax in neither template: `IIF`. `=` already ran in `flow_dim_date`.
+- Confirmed in Prep: opens and runs with the expected counts.
+
+| `prep/flow_events.tfl` | `scripts/P03_write_flow_events.py` (skeleton `prep/skeleton_events.tfl`) | `prep/build_sheet_events.md` |
+
+Notes for `flow_events.tfl`:
+- Three skeleton inputs, two output pairs:
+  - `crisis_phase` → P2 → P3 → P4 → `Output` / `Output 2`;
+  - `events_final` → V2 → `Output 3` / `Output 4`;
+  - `dim_date` feeds only the K check branch.
+- Joins (K3, W2) use the `SuperJoin`/`SimpleJoin` form of §3.3: inner, `[one] == [one]`. The left input links with `nextNamespace "Left"` and the right with `"Right"`. K1 (phases with key) feeds both joins: Left of K3, Right of W2.
+- P3 and P4 replace a field the build-sheet way: `AddColumn` new field, `RemoveColumns` old field, then `.v1.RenameColumn {columnName, rename}`. RenameColumn is first used here; it was read from the installed Prep (class `v1/RenameColumn`).
+- Aggregate output names: K5 sets `newColumnName: "n_phases"`; the other aggregates keep Prep's default name.
+- Skeleton notes, not changed by the generator:
+  - `crisis_phase` and `events_final` are on the default sample (`debugModeRowLimit 393216`), not Use all data. They have 5 and 17 rows, so the result is the same.
+  - `events_final` has `textQualifier "A"`, as in `template.tfl` and the dim_date skeleton; the dim_port skeleton has `"`. To confirm on screen: 17 fields, 17 rows.
+  - Prep already reads `start_date`, `end_date` and `event_date` as Date, so P2 and V2 confirm the type.
+- Syntax in neither template nor a confirmed flow: `ISNULL`, `#yyyy-mm-dd#` date literals, `<`, `>`.
+- Checker update: `P00_scan_tfl_expressions.py` now also treats syntax from confirmed flows (`flow_dim_date`, `flow_dim_port`) as known, and detects `#…#` date literals.
 
 Version 3 of `flow_dim_date.tfl` (skeleton method, §7):
 - Input `ports_daily_raw` → `R-A1 date` → `dim_date distinct days` → `R-A10 window guard` → `dim_date check no gaps` → `dim_date attributes` → `Output fields` → `Output` (CSV) + `Output 2` (Hyper).

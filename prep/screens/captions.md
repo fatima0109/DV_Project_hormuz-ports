@@ -6,7 +6,7 @@ Format: step · what · why (rule ID) · expected rows.
 
 Prep shows large row counts rounded ("202K rows", "3K rows"). The exact counts come from the verify page `reports/checkpoints/CP2-A-verify-dim_date.html`.
 
-- `dim_date_01_input.png`: step 1 · load `ports_daily_raw.csv` (31 fields listed: 30 file columns plus Prep's Source Row Number, which is excluded) · why: it holds every calendar day (Q-A-13; D-09) · expected 202,160 rows
+- `dim_date_01_input.png`: step 1 · load `ports_daily_raw.csv` (31 fields listed: 30 file columns plus Prep's Source Row Number, which is excluded) · why: it holds every calendar day (Q-A-13; D-09) · expected 202,160 rows · build sheet step 1 reworded 7 Dec 2026 to match the flow: all 30 file columns pass into step 2 and only `date` survives the aggregate in step 3 (output unchanged)
 - `dim_date_02_R-A1_date.png`: step 2 · `date` set to the Date type · why: R-A1 · expected 202,160 rows, 0 null dates
 - `dim_date_03_distinct_days.png`: step 3 · aggregate, grouped by `date` only · why: one row per day (Q-A-13) · expected 2,888 rows
 - `dim_date_04_R-A10_window.png`: step 4 · keep 2019-01-01 to 2026-11-27 · why: R-A10 / D-09, a guard that removes 0 rows · expected 2,888 rows

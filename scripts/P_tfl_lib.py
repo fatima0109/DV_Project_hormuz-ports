@@ -140,6 +140,27 @@ class Skeleton:
             raise SystemExit(f'skeleton: expected 1 output writing {file_name}, found {len(hits)}')
         return hits[0]
 
+    def add(self, nodes, positions):
+        """Add new top-level steps (unlinked) and their canvas positions."""
+        for s in nodes:
+            if s['id'] in self.flow['nodes']:
+                raise SystemExit('id clash ' + s['id'])
+            self.flow['nodes'][s['id']] = s
+        self._place(positions)
+
+    def wire(self, src, targets):
+        """src.nextNodes = targets (in order). src may be a skeleton input or a new step;
+        skeleton outputs are only ever targets."""
+        if src['id'] in self.original_nodes and src['baseType'] != 'input':
+            raise SystemExit('only skeleton inputs may be rewired: ' + src['name'])
+        src['nextNodes'] = [link(t['id']) for t in targets]
+
+    def _place(self, positions):
+        disp = self.display['flowDisplaySettings']['flowNodeDisplaySettings']
+        for nid, (x, y) in positions.items():
+            entry = disp.setdefault(nid, {'color': COLOUR, 'size': {'width': 1, 'height': 1}})
+            entry['position'] = {'x': x, 'y': y}
+
     def splice(self, chain_from, steps, chain_to, positions):
         """Rewire: chain_from (skeleton input) -> steps[0] -> ... -> steps[-1] -> chain_to (outputs).
 

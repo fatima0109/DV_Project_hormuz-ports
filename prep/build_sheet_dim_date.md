@@ -17,7 +17,7 @@ Phase 2, Part 2, step 2.3. `dim_date` has no rule of its own in the decisions lo
 
 | Step # | Step name in Prep (rule ID first) | Step type | Exact clicks in Prep | Calculated field (Tableau syntax) | Expected rows after | Screenshot file name |
 |---|---|---|---|---|---|---|
-| 1 | `Input ports_daily_raw (dates)` | Input | Connect > Text file > `data\raw\portwatch\ports_daily_raw.csv`. Data Sample tab: use all data. In the Input step uncheck every field except `date` (the eye/checkbox column). | none | 202,160 | `dim_date_01_input.png` |
+| 1 | `Input ports_daily_raw (dates)` | Input | Connect > Text file > `data\raw\portwatch\ports_daily_raw.csv`. Data Sample tab: use all data. Leave every file field selected: all 30 file columns pass into step 2 (the Input step lists 31 fields, the extra one being Prep's Source Row Number, which stays excluded). Only `date` survives the aggregate in step 3, so the output is the same as if the other fields had been unticked here. | none | 202,160 | `dim_date_01_input.png` |
 | 2 | `R-A1 date` | Clean | Click the data-type icon above `date`, choose **Date**. 0 nulls. | Fallback only: `DATE([date])` | 202,160 | `dim_date_02_R-A1_date.png` |
 | 3 | `dim_date distinct days` | Aggregate | Add > Aggregate. Drag `date` to Grouped Fields; leave Aggregated Fields empty. | none | **2,888** | `dim_date_03_distinct_days.png` |
 | 4 | `R-A10 window guard` | Clean | Filter > Calculation. A guard: 0 rows removed. | `[date] >= MAKEDATE(2019,1,1) AND [date] <= MAKEDATE(2026,11,27)` | 2,888 | `dim_date_04_R-A10_window.png` |

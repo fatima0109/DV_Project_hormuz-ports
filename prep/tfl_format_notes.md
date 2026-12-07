@@ -228,6 +228,18 @@ It is saved as `prep/skeleton_<branch>.tfl`. Skeletons are read-only.
 | Flow | Script | Build sheet |
 |---|---|---|
 | `prep/flow_dim_date.tfl` | `scripts/P01_write_flow_dim_date.py` (skeleton `prep/skeleton_dim_date.tfl`) | `prep/build_sheet_dim_date.md` |
+| `prep/flow_dim_port.tfl` | `scripts/P02_write_flow_dim_port.py` (skeleton `prep/skeleton_dim_port.tfl`) | `prep/build_sheet_dim_port.md` |
+
+Notes for `flow_dim_port.tfl`:
+- Graph:
+  - Input `dim_port` → `R-E2 types`, which feeds `Output` (CSV), `Output 2` (Hyper) and three check branches.
+  - `R-E1 check Gwadar note` is a filter plus `gwadar_ok`.
+  - `R-E2 check completeness (key)` → aggregate `R-E2 check completeness` (COUNT of 10 fields).
+  - `R-E2 check flags (calc)` → aggregate `R-E2 check flags` (SUM of 3).
+- Step 4 and step 5 of the build sheet are each a Clean step followed by an Aggregate. The Clean step takes the step name plus ` (key)` / ` (calc)`.
+- The skeleton's Input already reads `lat`, `lon`, `dist_hormuz_km` as `real` and the three flags as `boolean`. Step 2 confirms the decimal types with one type change per field. The Boolean fallback (`[field] = "True"`) is not needed; the generator stops if a flag is not Boolean in the skeleton.
+- A branch from one step to several is a `nextNodes` list with several entries, as the template's Input feeding both a Clean step and a join (§2). Library: `Skeleton.add` + `Skeleton.wire`.
+- Syntax in neither template: `IIF`. `=` already ran in `flow_dim_date`.
 
 Version 3 of `flow_dim_date.tfl` (skeleton method, §7):
 - Input `ports_daily_raw` → `R-A1 date` → `dim_date distinct days` → `R-A10 window guard` → `dim_date check no gaps` → `dim_date attributes` → `Output fields` → `Output` (CSV) + `Output 2` (Hyper).

@@ -185,13 +185,62 @@ documentFeaturesUsedInDocument: [<feature>, ...]
 
 Features in the template: `document.v2018_3_1.Flow` (always), `node.v2018_2_3.SuperJoin` (flow has a join), `node.v2018_2_3.SuperAggregate` (flow has an aggregate). Each holds `firstSoftwareVersionSupportedIn`, `minimumCompatibleSoftwareVersion` and localised messages; generated files copy the entries they need from the template.
 
+## 7. Method: steps inserted into a skeleton saved by Prep (current method)
+
+**Why.** Input and Output nodes written by hand failed in Prep 2026.3 (version 2 of `flow_dim_date.tfl`):
+- Every step showed 0 fields.
+- The Hyper output reported `WriteToHyper.getTdsOutput() is null`.
+
+Prep writes things into these nodes that the templates did not show:
+- A Hyper output always carries `tdsOutput` (a `.tds` path next to the `.hyper`).
+- Input field types are as Prep itself detects them; for example `date` is already `date` in `ports_daily_raw.csv`.
+
+**Skeleton.** For each branch, a person makes a flow in Prep that contains only:
+- the branch's real Input node(s), connected and loaded, Data Sample = Use all data (`debugModeRowLimit 1048576`), with any Input-step settings the build sheet asks for (field types, text settings);
+- its Output nodes (one CSV and one Hyper per output table), with the build sheet's paths.
+
+It is saved as `prep/skeleton_<branch>.tfl`. Skeletons are read-only.
+
+**What the generator does** (`scripts/P_tfl_lib.py`, class `Skeleton`):
+1. Reads the skeleton ZIP (all entries, in Prep's order).
+2. Finds each Input by its connection's file name and each Output by its output file name. It stops if one is missing or found twice.
+3. Builds the build-sheet steps as new nodes:
+   - Clean steps in the container form of §3.2;
+   - Aggregate in the form of §3.4;
+   - formulas encoded as in §3.2a;
+   - fixed `uuid5` ids, so re-runs give the same file.
+4. Rewires the graph: the Input's `nextNodes` points to the first step; steps chain in order; the last step's `nextNodes` lists the Output nodes.
+5. Adds a canvas position for each new step in `displaySettings`, and moves the Outputs to the right. Field ordinals stay as Prep wrote them.
+6. Adds any `maestroMetadata` feature entry the new steps need (copied from `template.tfl`), for example `node.v2018_2_3.SuperAggregate`.
+7. Checks that every skeleton node is unchanged except the Inputs' `nextNodes`:
+   - same id, name, fields, settings, output paths and `tdsOutput`;
+   - same `connections`, `dataConnections`, `initialNodes`, `documentId` and flow `minorVersion`.
+8. Writes `prep/flow_<branch>.tfl` with the same ZIP entries in the same order. `flowGraphImage.png` and `flowGraphThumbnail.svg` are copied unchanged; Prep redraws them on save.
+
+**Consequences.**
+- Input and Output node names are Prep's (`ports_daily_raw`, `Output`, `Output 2`) unless the person renames them in the skeleton. Build-sheet names are best typed there.
+- Anything the build sheet asks for *inside the Input step* must be set in the skeleton: field types (e.g. `update_no` as String, because reading it as a number loses the leading zero), unchecked fields, text qualifier, character set. The generator never changes the Input node.
+
+**Checker.** Run `scripts/P00_scan_tfl_expressions.py prep/flow_<branch>.tfl` after every generation.
+
 ## 6. Generated flows
 
 | Flow | Script | Build sheet |
 |---|---|---|
-| `prep/flow_dim_date.tfl` | `scripts/P01_write_flow_dim_date.py` | `prep/build_sheet_dim_date.md` |
+| `prep/flow_dim_date.tfl` | `scripts/P01_write_flow_dim_date.py` (skeleton `prep/skeleton_dim_date.tfl`) | `prep/build_sheet_dim_date.md` |
 
-Notes for `flow_dim_date.tfl`:
+Version 3 of `flow_dim_date.tfl` (skeleton method, §7):
+- Input `ports_daily_raw` → `R-A1 date` → `dim_date distinct days` → `R-A10 window guard` → `dim_date check no gaps` → `dim_date attributes` → `Output fields` → `Output` (CSV) + `Output 2` (Hyper).
+- The skeleton's Input already types `date` as `date`, so step 2's type change to Date confirms the type and does not convert it. `ChangeColumnType` is the one inserted node type that appears in neither template (§3.2).
+- The Input step keeps all 30 fields, as the skeleton has them. Build-sheet step 1 unchecks all but `date`. Step 3 (group by `date` only) drops the other 29 fields, so the output is the same either way.
+
+Version 3 opened and ran in Prep with no alerts and the expected counts. Version 4 fixes two things:
+- `month_start` = `DATE(DATETRUNC('month', [date]))`. `DATETRUNC` alone gave a date-time (`8/1/2022 12:00:00 AM`); the reference has a plain date.
+- Field order. Version 3 wrote `date` last. Version 4 adds `fieldOrdinals` for the calculated fields right after the input field `date` (ordinal 100): 108 … 156 for the 7 output fields, then the 4 check fields. The key is `<AddColumn node id>-<field>`, as in `template.tfl`. To confirm on screen.
+
+**CSV date format.** Prep's CSV writer writes dates as `M/D/YYYY` (e.g. `8/10/2022`). The reference has `YYYY-MM-DD`, so a CSV comparison has to parse dates.
+
+Notes for versions 1-2 (Input/Output written by hand; superseded):
 - Step 1: `date` is declared as `string` so step 2 (`R-A1 date`) performs the change to Date, as the build sheet describes. The other 29 fields are declared with the types found in the file and removed by one `RemoveColumns` action in the Input step (the unchecked fields).
 - Step 8 has two output nodes: `Output dim_date` (CSV) and `Output dim_date hyper` (Hyper), both fed by step 7.
 - Step descriptions carry the rule ID and the expected counts from the build sheet.

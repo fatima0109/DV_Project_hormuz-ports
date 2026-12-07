@@ -1,0 +1,210 @@
+"""Shared helpers for writing Tableau Prep flows (.tfl) by inserting steps into a skeleton.
+
+Method (prep/tfl_format_notes.md §7): a skeleton .tfl saved by Prep holds the real Input and
+Output nodes. Those nodes, their connections, ids and output settings are kept byte-for-byte as
+values; only the build-sheet steps are inserted between them and the links are rewired.
+Skeleton and template files are opened read-only.
+"""
+import copy
+import json
+import uuid
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TEMPLATE = ROOT / 'prep' / 'template.tfl'
+COLOUR = {'hexCss': '#3D7FA6', 'rgba': ['61', '127', '166', '1']}
+
+
+class Ids:
+    """Fixed ids (uuid5) so re-runs write the same file."""
+
+    def __init__(self, flow_name):
+        self.ns = uuid.uuid5(uuid.NAMESPACE_URL, 'hormuz-ports/prep/' + flow_name)
+
+    def __call__(self, key):
+        return str(uuid.uuid5(self.ns, key))
+
+
+def escape_expr(expr):
+    """Prep stores a formula that starts with '{' and ends with '}' inside one extra pair of
+    braces (template_lod.tfl; Prep's escapeOldParameterSyntax). Any other formula unchanged."""
+    if expr.startswith('{') and expr.endswith('}'):
+        return '{' + expr + '}'
+    return expr
+
+
+def link(node_id, next_ns='Default'):
+    return {'namespace': 'Default', 'nextNodeId': node_id, 'nextNamespace': next_ns}
+
+
+# ---------- transform nodes inside a Clean step ----------
+def _transform(ids, key, node_type, name, **props):
+    n = {'nodeType': node_type}
+    n.update(props)
+    n.update({'name': name, 'id': ids(key), 'baseType': 'transform', 'nextNodes': [],
+              'serialize': False, 'description': None})
+    return n
+
+
+def add_column(ids, key, col, expr):
+    return _transform(ids, key, '.v1.AddColumn', 'Add ' + col, columnName=col,
+                      expression=escape_expr(expr))
+
+
+def filter_op(ids, key, name, expr):
+    n = _transform(ids, key, '.v1.FilterOperation', name)
+    n['filterExpression'] = escape_expr(expr)
+    return n
+
+
+def change_type(ids, key, col, ftype):
+    return _transform(ids, key, '.v1.ChangeColumnType', 'Change Type ' + col,
+                      fields={col: {'type': ftype, 'calc': None}})
+
+
+def remove_columns(ids, key, name, cols):
+    n = _transform(ids, key, '.v1.RemoveColumns', name)
+    n['columnNames'] = list(cols)
+    return n
+
+
+# ---------- top-level steps ----------
+def clean_step(ids, key, name, description, inner):
+    """Clean step in the container form of template.tfl."""
+    for a, b in zip(inner, inner[1:]):
+        a['nextNodes'] = [link(b['id'])]
+    return {
+        'nodeType': '.v1.Container', 'name': name, 'id': ids(key), 'baseType': 'container',
+        'nextNodes': [], 'serialize': False, 'description': description,
+        'loomContainer': {
+            'parameters': {'parameters': {}},
+            'initialNodes': [inner[0]['id']],
+            'nodes': {n['id']: n for n in inner},
+            'connections': {}, 'dataConnections': {}, 'connectionIds': [],
+            'dataConnectionIds': [], 'nodeProperties': {}, 'extensibility': None,
+        },
+        'namespacesToInput': {'Default': {'nodeId': inner[0]['id'], 'namespace': 'Default'}},
+        'namespacesToOutput': {'Default': {'nodeId': inner[-1]['id'], 'namespace': 'Default'}},
+        'providedParameters': None,
+    }
+
+
+def aggregate_step(ids, key, name, description, group_by, aggregates=()):
+    """aggregates: [(column, FUNCTION, new name or None)]."""
+    return {
+        'nodeType': '.v2018_2_3.SuperAggregate', 'name': name, 'id': ids(key),
+        'baseType': 'superNode', 'nextNodes': [], 'serialize': False, 'description': description,
+        'beforeActionAnnotations': [], 'afterActionAnnotations': [],
+        'actionNode': {
+            'nodeType': '.v1.Aggregate', 'name': name, 'id': ids(key + '/action'),
+            'baseType': 'transform', 'nextNodes': [], 'serialize': False, 'description': None,
+            'groupByFields': [{'columnName': c, 'function': 'GroupBy', 'newColumnName': None,
+                               'specialFieldType': None} for c in group_by],
+            'aggregateFields': [{'columnName': c, 'function': f, 'newColumnName': nn,
+                                 'specialFieldType': None} for c, f, nn in aggregates],
+        },
+    }
+
+
+# ---------- skeleton handling ----------
+class Skeleton:
+    def __init__(self, path):
+        self.path = Path(path)
+        with zipfile.ZipFile(self.path) as z:
+            self.names = z.namelist()
+            self.raw = {n: z.read(n) for n in self.names}
+        self.flow = json.loads(self.raw['flow'])
+        self.display = json.loads(self.raw['displaySettings'])
+        self.meta = json.loads(self.raw['maestroMetadata'])
+        self.original_nodes = copy.deepcopy(self.flow['nodes'])
+
+    def nodes_of(self, base_type):
+        return [n for n in self.flow['nodes'].values() if n['baseType'] == base_type]
+
+    def input_by_file(self, file_name):
+        hits = []
+        for n in self.nodes_of('input'):
+            conn = self.flow['connections'][n['connectionId']]
+            if Path(conn['connectionAttributes']['filename'].replace('\\', '/')).name == file_name:
+                hits.append(n)
+        if len(hits) != 1:
+            raise SystemExit(f'skeleton: expected 1 input for {file_name}, found {len(hits)}')
+        return hits[0]
+
+    def output_by_file(self, file_name):
+        hits = [n for n in self.nodes_of('output')
+                if Path((n.get('csvOutputFile') or n.get('hyperOutputFile') or '')
+                        .replace('\\', '/')).name == file_name]
+        if len(hits) != 1:
+            raise SystemExit(f'skeleton: expected 1 output writing {file_name}, found {len(hits)}')
+        return hits[0]
+
+    def splice(self, chain_from, steps, chain_to, positions):
+        """Rewire: chain_from (skeleton input) -> steps[0] -> ... -> steps[-1] -> chain_to (outputs).
+
+        Only the input's nextNodes and the new steps are written; output nodes are untouched.
+        positions: {node id: (x, y)} for new steps and for moved skeleton nodes.
+        """
+        chain_from['nextNodes'] = [link(steps[0]['id'])]
+        for a, b in zip(steps, steps[1:]):
+            a['nextNodes'] = [link(b['id'])]
+        steps[-1]['nextNodes'] = [link(o['id']) for o in chain_to]
+        for s in steps:
+            if s['id'] in self.flow['nodes']:
+                raise SystemExit('id clash ' + s['id'])
+            self.flow['nodes'][s['id']] = s
+        disp = self.display['flowDisplaySettings']['flowNodeDisplaySettings']
+        for nid, (x, y) in positions.items():
+            entry = disp.setdefault(nid, {'color': COLOUR, 'size': {'width': 1, 'height': 1}})
+            entry['position'] = {'x': x, 'y': y}
+
+    def order_fields(self, anchor_node_id, anchor_field, add_column_nodes, step=10):
+        """Place new calculated fields right after an existing field in the profile/output order.
+
+        displaySettings.fieldOrder.fieldOrdinals keys are '<id of the node that creates the
+        field>-<field>' (template.tfl: an AddColumn field is keyed by the AddColumn node id).
+        """
+        fo = self.display['fieldOrder']
+        ords = fo['fieldOrdinals']
+        base = ords[f'{anchor_node_id}-{anchor_field}']
+        later = sorted(v for v in ords.values() if v > base)
+        room = (later[0] - base) if later else None
+        if room is not None and room <= step * len(add_column_nodes):
+            step = max(1, room // (len(add_column_nodes) + 1))
+        for i, n in enumerate(add_column_nodes, start=1):
+            ords[f"{n['id']}-{n['columnName']}"] = base + i * step
+        fo['minOrdinal'] = min(ords.values())
+        fo['maxOrdinal'] = max(ords.values())
+
+    def add_features(self, feature_ids):
+        have = {f['id'] for f in self.meta['documentFeaturesUsedInDocument']}
+        with zipfile.ZipFile(TEMPLATE) as tz:
+            tfeat = json.loads(tz.read('maestroMetadata'))['documentFeaturesUsedInDocument']
+        for fid in feature_ids:
+            if fid in have:
+                continue
+            match = [f for f in tfeat if f['id'] == fid]
+            if not match:
+                raise SystemExit('feature not in template: ' + fid)
+            self.meta['documentFeaturesUsedInDocument'].append(match[0])
+
+    def check_untouched(self):
+        """Every skeleton node is unchanged except the inputs' nextNodes."""
+        for nid, orig in self.original_nodes.items():
+            now = copy.deepcopy(self.flow['nodes'][nid])
+            if orig['baseType'] == 'input':
+                now['nextNodes'] = orig['nextNodes']
+            if now != orig:
+                raise SystemExit('skeleton node changed: ' + orig['name'])
+
+    def write(self, out_path):
+        self.check_untouched()
+        out = dict(self.raw)
+        out['flow'] = json.dumps(self.flow, ensure_ascii=False, indent=2).encode('utf-8')
+        out['displaySettings'] = json.dumps(self.display, ensure_ascii=False, indent=2).encode('utf-8')
+        out['maestroMetadata'] = json.dumps(self.meta, ensure_ascii=False, indent=2).encode('utf-8')
+        with zipfile.ZipFile(out_path, 'w', zipfile.ZIP_DEFLATED) as z:
+            for n in self.names:  # same entries, same order as Prep wrote them
+                z.writestr(n, out[n])
+        return Path(out_path).stat().st_size

@@ -1,0 +1,98 @@
+"""P00 · List the expression syntax in a .tfl and mark what neither template contains.
+
+Usage: P00_scan_tfl_expressions.py <flow.tfl> [<flow2.tfl> ...]
+Reference: prep/template.tfl and prep/template_lod.tfl (read-only).
+Checks per expression: stored brace form (escape rule), functions, LOD keywords,
+operators, literal kinds. Prints a table; writes nothing.
+"""
+import json
+import re
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TEMPLATES = [ROOT / 'prep' / 'template.tfl', ROOT / 'prep' / 'template_lod.tfl']
+
+STR_RE = re.compile(r'"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\'')
+FIELD_RE = re.compile(r'\[[^\]]*\]')
+
+
+def expressions(path):
+    """Yield (step, column/name, stored expression) for every expression in the flow."""
+    flow = json.loads(zipfile.ZipFile(path).read('flow'))
+
+    def inner_nodes(n):
+        yield from n.get('loomContainer', {}).get('nodes', {}).values()
+        for a in n.get('beforeActionAnnotations', []) + n.get('afterActionAnnotations', []):
+            yield a['annotationNode']
+        if n.get('actionNode'):
+            yield n['actionNode']
+        yield from n.get('actions', [])
+
+    for n in flow['nodes'].values():
+        for i in [n, *inner_nodes(n)]:
+            for key in ('expression', 'filterExpression'):
+                if i.get(key):
+                    yield n['name'], i.get('columnName') or i.get('name'), i[key]
+            for c in i.get('conditions', []):
+                yield n['name'], 'join', c['leftExpression'] + ' ' + c['comparator'] + ' ' + c['rightExpression']
+
+
+def unescape(e):
+    return e[1:-1] if e.startswith('{{') and e.endswith('}}') else e
+
+
+def tokens(stored):
+    e = unescape(stored)
+    toks = set()
+    for s in STR_RE.findall(e):
+        toks.add('literal:double-quoted' if s[0] == '"' else 'literal:single-quoted')
+    rest = FIELD_RE.sub(' [f] ', STR_RE.sub(' S ', e))
+    if FIELD_RE.search(e):
+        toks.add('field:[name]')
+    for w in re.findall(r'[A-Za-z_][A-Za-z_0-9]*(?=\s*\()', rest):
+        toks.add('function:' + w.upper())
+    for w in re.findall(r'\b(FIXED|ORDERBY|PARTITION|ASC|DESC|AND|OR|NOT|IF|THEN|ELSE|ELSEIF|END|TRUE|FALSE|NULL)\b', rest, re.I):
+        toks.add('keyword:' + w.upper())
+    for op in re.findall(r'<=|>=|<>|!=|==|[=<>+\-*/%]', rest):
+        toks.add('operator:' + op)
+    if re.search(r'(?<![\w.])-?\d+(?![\w.])', rest):
+        toks.add('literal:integer')
+    if re.search(r'\d+\.\d+', rest):
+        toks.add('literal:decimal')
+    if '{' in e:
+        toks.add('lod:{...}')
+        if re.search(r'\{[^{}]*\{', e):
+            toks.add('lod:nested')
+    return toks
+
+
+def stored_form_ok(stored):
+    """Prep refuses an expression that starts with '{' and ends with '}' unless doubled."""
+    if stored.startswith('{') and stored.endswith('}'):
+        return stored.startswith('{{') and stored.endswith('}}')
+    return True
+
+
+def main():
+    known = set()
+    for t in TEMPLATES:
+        for _, _, e in expressions(t):
+            known |= tokens(e)
+    print('Template syntax:', ', '.join(sorted(known)))
+    bad = 0
+    for path in sys.argv[1:]:
+        print(f'\n== {path}')
+        for step, col, e in expressions(path):
+            new = sorted(tokens(e) - known)
+            ok = stored_form_ok(e)
+            bad += not ok
+            print(f'{step:30} | {col:22} | brace form {"ok " if ok else "BAD"} | stored: {e}')
+            if new:
+                print(f'{"":30} |   not in templates: {", ".join(new)}')
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,203 @@
+# Tableau Prep flow file (.tfl) format notes
+
+Sources: `prep/template.tfl` and `prep/template_lod.tfl`, both saved by the installed **Tableau Prep Builder 2026.3** (`C:\Program Files\Tableau\Tableau Prep Builder 2026.3`). Each template was copied to a scratch folder and unzipped there; the template files themselves are never edited.
+
+Items marked **[template]** are read directly from `template.tfl`, **[template_lod]** from `template_lod.tfl`. Items marked **[installed Prep]** are not in the template; their node type and property names were read from the installed Prep's own document library (`resources\app\loom-rest-api-1.0-SNAPSHOT.jar` → `maestro-document-library-20263…jar`, package `com.tableau.loom.doc.fileformat`) and its UI bundle (`BOOT-INF/classes/assets/app.js`). They are confirmed only when the flow opens in Prep.
+
+## 1. Container
+
+A `.tfl` is a ZIP (deflate) with these entries:
+
+| Entry | Content | Needed |
+|---|---|---|
+| `flow` | JSON: the nodes, connections and graph | yes |
+| `displaySettings` | JSON: node positions/colours on the canvas, field order in profiles | yes |
+| `maestroMetadata` | JSON: features used, minimum Prep version | yes |
+| `flowGraphImage.png`, `flowGraphThumbnail.svg` | picture of the flow for the start page | written by Prep on save; left out of generated files |
+
+## 2. `flow` (top level) [template]
+
+```
+parameters: {parameters: {}}
+initialNodes: [<id of each Input node>]
+nodes: {<node id>: <node>, ...}
+connections: {<connection id>: <connection>}
+connectionIds: [<connection id>]
+dataConnections: {}, dataConnectionIds: [], nodeProperties: {}, extensibility: {}, selection: []
+majorVersion: 1, minorVersion: 3
+documentId: <uuid>, obfuscatorId: <uuid>, performanceSettings: {}
+```
+
+Every node has: `nodeType`, `name` (the step name shown in Prep), `id` (uuid), `baseType`, `nextNodes`, `serialize: false`, `description` (text or null; shown as the step description).
+
+Links: `nextNodes: [{namespace: "Default", nextNodeId: <id>, nextNamespace: "Default"}]`. One node can feed several (a branch). For a join input, `nextNamespace` is `"Left"` or `"Right"`.
+
+### Connection (text file) [template]
+
+```
+connectionType: ".v1.SqlConnection", id, name: "<file name>", isPackaged: false,
+connectionAttributes: {filename: "<absolute path>", class: "textscan", directory: "<absolute folder>"}
+```
+
+## 3. Node types
+
+### 3.1 Input: `.v1.LoadCsv`, baseType `input` [template]
+
+`template_lod.tfl` saves the same input as `.v2022_4_1.LoadCsv` (flow `minorVersion: 8`):
+- The node's `connectionId` points to an entry in `dataConnections`: `{connectionType: ".QueryDataConnection", id, name: "<id>-cloned-<connection id>", isPackaged: false, baseConnectionId: <connection id>, modifiedConnectionAttributes: {}}`. That entry is also listed in `dataConnectionIds`.
+- The connection itself has no `directory` attribute.
+- `actions` holds `{nodeType: ".v1.RemoveColumns", name: null, id: "RemoveSourceRowNumberNodeTransform", columnNames: ["Source Row Number"], …}`. This is Prep's own hidden "Source Row Number" field.
+
+Generated flows use the `.v1` form from `template.tfl` (flow `minorVersion: 3`). The first `flow_dim_date.tfl` got past reading the document and failed only at the expression stage (§3.2a), so Prep accepted the `.v1` form.
+
+- `connectionId` → the connection above; `connectionAttributes: {}`.
+- `fields`: one entry per CSV column: `{name, type, collation, caption: null, ordinal: null, isGenerated: false, prettifiedName: null}`. Types seen: `string` (collation `"LEN_RUS"`), `real`, `boolean` (collation null). `integer` and `date` are Prep's other names for those types.
+- `actions: []`, `filters: []`, `originalDataTypes: {}`, `restrictedFields: {}`, `userRenamedFields: {}`, `selectedFields: null`, `samplingType: null`, `randomSampling: null`, `groupByFields: null`, `updateTimestamp: null`.
+- Text settings: `separator: ","`, `locale: "en_US"`, `charSet: "UTF-8"`, `containsHeaders: true`, `textQualifier: "A"`.
+- **Data Sample** [installed Prep, UI bundle]: `debugModeRowLimit` holds the choice. `1048576` = **Use all data** ("AllData"), `393216` or null = default sample ("AutomaticSample"), any other number = fixed number of rows. The template already has `1048576`.
+- `samplingType` (only for a fixed number of rows) [installed Prep]: `RandomSampling`, `TopNSampling`, `StratifiedSampling`.
+- `actions` [installed Prep]: changes made inside the Input step are stored here as transform nodes (the Input node class has `actions`/`addAction`). Unchecking fields is written as one `.v1.RemoveColumns` action.
+
+### 3.2 Clean step: `.v1.Container`, baseType `container` [template]
+
+A Clean step is a container holding a chain of transform nodes:
+
+```
+loomContainer: {
+  parameters: {parameters: {}},
+  initialNodes: [<first inner id>],
+  nodes: {<inner id>: <transform node>, ...},     # chained by nextNodes; last has []
+  connections: {}, dataConnections: {}, connectionIds: [], dataConnectionIds: [],
+  nodeProperties: {}, extensibility: null
+}
+namespacesToInput:  {Default: {nodeId: <first inner id>, namespace: "Default"}}
+namespacesToOutput: {Default: {nodeId: <last inner id>,  namespace: "Default"}}
+providedParameters: null
+```
+
+Inner transform nodes (baseType `transform`, `nextNodes`, `serialize: false`, `description: null`):
+
+| Operation | nodeType | Own properties | Source |
+|---|---|---|---|
+| Calculated field | `.v1.AddColumn` | `columnName`, `expression` (Tableau syntax, `[field]`; inner quotes escaped in JSON) | [template] |
+| Filter > Calculation | `.v1.FilterOperation` | `filterExpression` (rows where it is true are kept) | [template] |
+| Change data type | `.v1.ChangeColumnType` | `fields: {<field>: {type: "<type>", calc: null}}` (map; `type` required, `calc` nullable) | [installed Prep] |
+| Remove fields | `.v1.RemoveColumns` | `columnNames: [<field>, ...]` | [installed Prep] |
+| Keep only fields | `.v2019_2_2.KeepOnlyColumns` | not used; class exists | [installed Prep] |
+
+#### Clean step, second saved form: `.v2018_2_3.SuperTransform` [template_lod]
+
+`template_lod.tfl` (a Clean step with calculated fields only) stores the step as a super node rather than a container:
+
+```
+nodeType: ".v2018_2_3.SuperTransform", baseType: "superNode", name: "Clean 1",
+beforeActionAnnotations: [{namespace: "Default", annotationNode: <AddColumn node>}, ...],   # in order
+afterActionAnnotations: [], actionNode: null
+```
+
+Both forms were saved by the same Prep 2026.3. Generated flows use the container form (§3.2), the form `template.tfl` uses for a Clean step with a calculated field and a filter.
+
+### 3.2a Expression encoding (calculated fields, filters) [template_lod + installed Prep]
+
+**Rule.** If the formula as typed in Prep **starts with `{` and ends with `}`**, the file stores it inside **one extra pair of braces**. Any other formula is stored exactly as typed. Only the outermost pair is added; braces inside are not touched.
+
+Prep's own code (UI bundle `assets/app.js`):
+- `escapeOldParameterSyntax(e)`: if `e` starts with `{` and ends with `}`, return `"{" + e + "}"`.
+- `unescapeOldParameterSyntax(e)` (used on load by `getAddedColumnExpression`):
+  - If `e` starts with `{` and ends with `}` but is **not** wrapped as `{{…}}`, Prep reads it as an old-style parameter name and throws "… is a parameter name and must be resolved…". That is the crash on opening the first `flow_dim_date.tfl`.
+  - If `e` is wrapped as `{{…}}`, Prep removes the first and last character.
+
+Examples saved by Prep in `template_lod.tfl` (typed formula → stored `expression`):
+
+| Typed in Prep | Stored in the file |
+|---|---|
+| `{FIXED : MIN([port_id])}` | `{{FIXED : MIN([port_id])}}` |
+| `{FIXED [zone] : COUNT([port_id])}` | `{{FIXED [zone] : COUNT([port_id])}}` |
+| `{ORDERBY [port_id] ASC : ROW_NUMBER()}` | `{{ORDERBY [port_id] ASC : ROW_NUMBER()}}` |
+| `{PARTITION [zone] : {ORDERBY [port_id] ASC : RUNNING_SUM([dist_hormuz_km])}}` | `{{PARTITION [zone] : {ORDERBY [port_id] ASC : RUNNING_SUM([dist_hormuz_km])}}}` (inner `{ORDERBY … }` unchanged) |
+| `{ORDERBY [port_id] ASC : LOOKUP([dist_hormuz_km], -1)}` | `{{ORDERBY [port_id] ASC : LOOKUP([dist_hormuz_km], -1)}}` |
+| `[port_id] + "_x"` (template.tfl) | `[port_id] + \"_x\"` (unchanged; `\"` is only JSON string escaping) |
+
+Other points from the template:
+- An ORDERBY has an explicit direction (`ASC`). Partition and order fields are written `[field]`.
+- `LOOKUP` takes a negative integer literal (`-1`).
+- No formula failed in Prep 2026.3 (no field was deleted).
+
+**Filters.** The same function is the one Prep uses for expressions in general. Neither template has a filter formula that starts with `{`, so generated flows apply the same rule to `filterExpression`. The rule changes nothing for a filter that does not start with `{`.
+
+**Checker.** `scripts/P00_scan_tfl_expressions.py <flow.tfl>` does three things:
+- lists every expression in a flow;
+- checks the stored brace form against this rule (exit code 1 if any is wrong);
+- marks each function, keyword, operator and literal kind that appears in neither template.
+
+### 3.3 Join: `.v2018_2_3.SuperJoin`, baseType `superNode` [template]
+
+```
+beforeActionAnnotations: [], afterActionAnnotations: [],
+actionNode: {nodeType: ".v1.SimpleJoin", name, id, baseType: "transform", nextNodes: [], serialize: false, description: null,
+             conditions: [{leftExpression: "[port_id]", rightExpression: "[port_id]", comparator: "=="}],
+             joinType: "inner"}
+```
+
+The two inputs link to the join with `nextNamespace: "Left"` / `"Right"`. Other `joinType` values (left, right, full, …) are not in the template: to confirm before use.
+
+### 3.4 Aggregate: `.v2018_2_3.SuperAggregate`, baseType `superNode` [template]
+
+```
+beforeActionAnnotations: [], afterActionAnnotations: [],
+actionNode: {nodeType: ".v1.Aggregate", name, id, baseType: "transform", nextNodes: [], serialize: false, description: null,
+             groupByFields:   [{columnName: "zone",    function: "GroupBy", newColumnName: null, specialFieldType: null}],
+             aggregateFields: [{columnName: "port_id", function: "COUNT",   newColumnName: null, specialFieldType: null}]}
+```
+
+Fields not listed in either list are dropped. `aggregateFields: []` gives the distinct values of the group-by fields.
+
+### 3.5 Output
+
+| Output | nodeType (baseType `output`) | Properties | Source |
+|---|---|---|---|
+| CSV | `.v1.WriteToCsv` | `csvOutputFile: "<absolute path>"`, `separator: null` (comma) | [template] |
+| Hyper | `.v1.WriteToHyper` | `hyperOutputFile: "<absolute path>"`; optional `tdsOutput` (not used) | [installed Prep] |
+
+## 4. `displaySettings` [template]
+
+```
+majorVersion: 1, minorVersion: 0,
+fieldOrder: {fieldOrdinals: {"<nodeId>-<field>": <int>, ...}, minOrdinal, maxOrdinal},
+flowDisplaySettings: {
+  flowGroupNodeDisplay: {},
+  flowSelection: {type: "nothing", selectedNodePath: null, selectedType: null},
+  flowNodeDisplaySettings: {<top-level node id>: {color: {hexCss: "#3D7FA6", rgba: ["61","127","166","1"]},
+                                                  position: {x, y}, size: {width: 1, height: 1}}}
+},
+hiddenColumns: []
+```
+
+Positions are grid cells (x = column, y = row). `fieldOrdinals` only orders fields in the profile pane; generated files leave it empty and Prep fills it on save.
+
+## 5. `maestroMetadata` [template]
+
+```
+majorVersion: 1, minorVersion: 0, flowEntryName: "flow", displaySettingsEntryName: "displaySettings",
+isPackagedMaestroDocument: false,
+documentFeaturesUsedInDocument: [<feature>, ...]
+```
+
+Features in the template: `document.v2018_3_1.Flow` (always), `node.v2018_2_3.SuperJoin` (flow has a join), `node.v2018_2_3.SuperAggregate` (flow has an aggregate). Each holds `firstSoftwareVersionSupportedIn`, `minimumCompatibleSoftwareVersion` and localised messages; generated files copy the entries they need from the template.
+
+## 6. Generated flows
+
+| Flow | Script | Build sheet |
+|---|---|---|
+| `prep/flow_dim_date.tfl` | `scripts/P01_write_flow_dim_date.py` | `prep/build_sheet_dim_date.md` |
+
+Notes for `flow_dim_date.tfl`:
+- Step 1: `date` is declared as `string` so step 2 (`R-A1 date`) performs the change to Date, as the build sheet describes. The other 29 fields are declared with the types found in the file and removed by one `RemoveColumns` action in the Input step (the unchecked fields).
+- Step 8 has two output nodes: `Output dim_date` (CSV) and `Output dim_date hyper` (Hyper), both fed by step 7.
+- Step descriptions carry the rule ID and the expected counts from the build sheet.
+- Version 1 crashed Prep on open: `{FIXED : …}` was stored without the extra braces (§3.2a). Version 2 stores the three FIXED fields as `{{FIXED : MIN([date])}}`, `{{FIXED : MAX([date])}}` and `{{FIXED : COUNT([date])}}`.
+- Syntax in this flow that is in neither template. It is not affected by the brace rule; a formula Prep rejects deletes that field and does not crash the flow. Confirm on open:
+  - functions `MAKEDATE`, `MAX`, `DATEDIFF`, `YEAR`, `MONTH`, `DAY`, `STR`, `RIGHT`, `DATETRUNC`, `DATENAME`;
+  - keywords `AND`, `OR`;
+  - operators `=`, `<=`, `>=`;
+  - single-quoted date-part literals (`'day'`, `'month'`, `'weekday'`).

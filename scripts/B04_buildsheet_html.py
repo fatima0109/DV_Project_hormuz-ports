@@ -49,28 +49,33 @@ def tab(df):
 # parse step rows from the markdown: (step, name, type, rows)
 steps = []
 for line in sheet.splitlines():
-    m = re.match(r"\| ((?:B|M|X)\d+[ab]?) \| `([^`]+)` \| ([^|]+) \|", line)
+    m = re.match(r"\| ((?:B|M|N|X)\d+[ab]?) \| `([^`]+)` \| ([^|]+) \|", line)
     if m:
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         steps.append((cells[0], cells[1].strip("`"), cells[2], cells[-2].replace("<br>", " "), cells[-1].strip("`")))
-assert len(steps) == 23, len(steps)
+assert len(steps) == 32, len(steps)
 
-# figure 1: expected rows per daily step (log scale because of the 26.4 M step)
-daily_steps = [s for s in steps if s[0].startswith("B")]
-vals = {"B0a": S["B0 input DCOILBRENTEU"], "B0b": S["B0d input dim_date"], "B1": S["B1 R-B1 to number"],
-        "B2": S["B2 R-B1b drop null prices"], "B3": S["B3 R-B2 date"], "B4": S["B4 helper lower bound"],
-        "B5a": S["B5a cross join (arithmetic)"], "B5b": S["B5b calculation filter"], "B6": S["B6 last trading day"],
-        "B7": S["B7 get price"], "B8": S["B8 flag"], "B9": S["B9 R-B4 window"], "B10": 1, "B11": S["B9 R-B4 window"]}
-fig, ax = plt.subplots(figsize=(10, 3.8))
-keys = list(vals)
-ax.bar(keys, [vals[k] for k in keys], color=[ORANGE if k == "B5a" else BLUE for k in keys])
-ax.set_yscale("log"); ax.set_ylabel("expected rows (log scale)")
-for i, k in enumerate(keys):
-    ax.text(i, vals[k] * 1.15, f"{vals[k]:,}", ha="center", fontsize=7.5, rotation=0)
-ax.set_title("Daily branch: expected rows after each Prep step", loc="left", fontsize=11)
-fig1 = figure("Expected rows per daily step", fig,
-              "What it shows: the cross-join step B5a (orange) is 26.4 million rows, then the filter B5b cuts it to 16,030 pairs and the aggregate to 2,888 days. "
-              "Why it matters: this is the only heavy step; Q-B-6 asks whether to avoid it.")
+# figure 1 and 1b: expected rows per step, Method 1 and Method 2
+def bars(keys, vals, title, color):
+    fig, ax = plt.subplots(figsize=(10, 3.6))
+    ax.bar(keys, [vals[k] for k in keys], color=color)
+    ax.set_yscale("log"); ax.set_ylabel("expected rows (log scale)")
+    for i, k in enumerate(keys):
+        ax.text(i, vals[k] * 1.15, f"{vals[k]:,}", ha="center", fontsize=7.5)
+    ax.set_title(title, loc="left", fontsize=11)
+    return fig
+v1 = {"B0a": S["B0 input DCOILBRENTEU"], "B0b": S["B0d input dim_date"], "B1": S["B1 R-B1 to number"],
+      "B2": S["B2 R-B1b drop null prices"], "B3": S["B3 R-B2 date"], "B4": S["B4 helper lower bound"],
+      "B5": S["B5 bounded join (<=, >=)"], "B6": S["B6 last trading day"], "B7": S["B7 get price"],
+      "B8": S["B8 flag"], "B9": S["B9 R-B4 window"], "B10": 1, "B11": S["B9 R-B4 window"]}
+fig1 = figure("Method 1: expected rows per step", bars(list(v1), v1, "Method 1 (join with <= and >=): expected rows after each Prep step", BLUE),
+              "What it shows: the join gives 16,030 day-price pairs, the aggregate cuts them to 2,888 days. Why it matters: every count here is a screenshot check in Prep.")
+v2 = {"N1": S["N1 full join on date = brent_date"], "N2": S["N2 spine date d"], "N3": S["N3 has_price"], "N4": S["N4 grp running sum"],
+      "N5": S["N5 price_fill FIXED MAX"], "N6": S["N6 last_trading_date FIXED MIN"], "N7": S["N7 flag and age"],
+      "N8": S["N8 R-B4 window"], "N9": S["N9 four columns"], "N10": 1}
+fig1b = figure("Method 2: expected rows per step", bars(list(v2), v2, "Method 2 (full join, running group number, FIXED): expected rows after each Prep step", ORANGE),
+               "What it shows: the full join keeps 10,024 rows (2,888 days plus 7,136 Brent-only rows), never more; the window step N8 cuts back to 2,888. "
+               "Why it matters: no step is larger than about 10 thousand rows, unlike the 26-million-row cross join it replaces.")
 
 # figure 2: filled series
 fig, ax = plt.subplots(figsize=(10, 3.8))
@@ -99,7 +104,7 @@ step_rows = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td><td>{esc(c)}</td><td
 feas = [("R-B1", "Prep", "FLOAT documented; blank-to-NULL behaviour not stated in the help (check the NULL count 1,173)"),
         ("R-B1b", "Prep", "calculation filter or Null Values filter"),
         ("R-B2", "Prep", "DATE documented"),
-        ("R-B3", "Prep, confirm on screen", "inequality join clauses and MAX on a date are not described in the help; fallbacks use documented pieces only"),
+        ("R-B3", "Prep, confirm on screen", "Method 1 needs inequality join clauses (not described in the help). Method 2 uses only documented features (Full join, IFNULL, RUNNING_SUM with ORDERBY, FIXED with MAX/MIN) plus three points to confirm on screen"),
         ("Q-B-5 B", "Prep", "last_trading_date is kept in step B8"),
         ("R-B4", "Prep", "guard filter (0 rows); the effect comes from step order"),
         ("R-B5", "Desktop", "annotation only; no data step"),
@@ -117,7 +122,12 @@ checks = [
     ("brent_imputed is true exactly when date ≠ last_trading_date", ck["imputed_iff_date_ne_last"], f"{C['imputed_days']} true, {C['trading_days']} false"),
     ("A trading day carries its own price", ck["trading_day_price_is_own_price"], "2,006 days"),
     ("Second method (pandas merge_asof, 7-day tolerance) gives the same price and date on every day", ck["merge_asof_same_price_every_day"], "2,888 of 2,888"),
-    ("Join sizes follow the recipe arithmetic", C["cross_join_rows"] == 2888 * C["after_drop_null"] and C["bounded_join_rows"] == 16030, f"cross {C['cross_join_rows']:,}; bounded {C['bounded_join_rows']:,} (same 16,030 as the CP2-B dry run)"),
+    ("Method 1 join size equals the CP2-B dry run", C["bounded_join_rows"] == 16030, f"{C['bounded_join_rows']:,} pairs"),
+    ("Method 2 gives exactly the same 2,888 rows as Method 1 (all four columns, no tolerance)", ck["method2_equals_method1_exact"], "pandas assert_frame_equal, check_exact"),
+    ("Method 2: each group holds one price, so MIN of the date = MAX", ck["method2_one_price_per_group_so_MIN_equals_MAX"], "9,142 groups, one price each"),
+    ("Method 2: no carry longer than K = 7 days", ck["method2_no_day_older_than_K"], f"longest carry {C['method2_max_age_days']} days"),
+    ("A plain LEFT join in Method 2 would lose the pre-2019 price", C["method2_literal_left_join_null_days"] == 1, "1 NULL day (2019-01-01), so Method 2 uses a Full join"),
+    ("Calendar equals Lane A's reference dim_date", ck["dim_date_equals_lane_A_reference"], "2,888 dates identical"),
     ("Cross-check against MCOILBRENTEU matches CP2-B profile", C["monthly_within_0.00501_of_MCOILBRENTEU"] == 93, f"93 of 95 within 0.00501; differing: " + ", ".join(d['month'] for d in C['monthly_differing'])),
     ("Nothing written to data/clean", not any((ROOT / "data" / "clean").glob("brent*")), "no brent* file in data/clean"),
 ]
@@ -126,8 +136,10 @@ assert all(b for _, b, _ in checks)
 
 kn = [("Daily rows out", f"{len(daily):,}", "2,888", ok(True)), ("Daily columns", "4", "4", ok(True)),
       ("Imputed / trading days", f"{C['imputed_days']} / {C['trading_days']}", "882 / 2,006", ok(True)),
-      ("Cross join (step B5a)", f"{C['cross_join_rows']:,}", "2,888 × 9,142", ok(True)),
-      ("Bounded pairs (step B5b)", f"{C['bounded_join_rows']:,}", "16,030", ok(True)),
+      ("Method 1 join pairs (step B5)", f"{C['bounded_join_rows']:,}", "16,030", ok(True)),
+      ("Method 2 full join rows (step N1)", f"{C['method2_full_join_rows']:,}", "10,024", ok(C['method2_full_join_rows'] == 10024)),
+      ("Method 2 = Method 1, all 2,888 rows × 4 columns", "exactly equal", "equal", ok(ck["method2_equals_method1_exact"])),
+      ("Longest carried price (Method 2)", f"{C['method2_max_age_days']} days", "≤ 7 (K)", ok(C['method2_max_age_days'] <= 7)),
       ("Monthly rows", "95", "95", ok(True)), ("Prep steps in the sheet", str(len(steps)), "—", "")]
 kn_rows = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>" for a, b, c, d in kn)
 
@@ -158,11 +170,11 @@ code{{background:#f6f8fa;padding:1px 4px}}
 
 <h2>1. What I did</h2>
 <ul>
-<li>Wrote <code>prep/build_sheet_brent.md</code>: {len(steps)} Prep steps (daily 14 including both inputs, monthly 4, MCOILBRENTEU cross-check 5), one row per step with clicks, Tableau calculations, expected rows and screenshot names, for approved Q-B-3 A, Q-B-4 A, Q-B-5 B only.</li>
-<li>Checked Tableau's Prep help for every function used. The help does <b>not</b> describe inequality join clauses or MAX on a date in Aggregate, so the sheet gives a documented fallback for both (constant-key join + calculation filter; MIN of a number).</li>
-<li>Wrote <code>scripts/P2_reference_B.py</code>: the same steps in Python; outputs in <code>data/interim/B/p2_reference/</code>: daily 2,888 rows × 4 columns, monthly 95 rows × 3, and the expected row count of every step.</li>
-<li>Tagged feasibility per rule: everything is Prep except R-B5 (Desktop annotation); R-B3 needs two on-screen confirmations.</li>
-<li>Applied nothing to data/clean; no rule or decision changed.</li></ul>
+<li>Applied the answers of 6 Dec (type R, Saneha): <b>Q-B-6 A</b> (try join clauses with &lt;= and &gt;= first) and <b>Q-B-7 A</b> (keep n_trading_days). Method 1 is now one join step (B5); the 26-million-row cross join is gone.</li>
+<li>Added <b>Method 2</b> to <code>prep/build_sheet_brent.md</code> (steps N1 to N10): full join, running group number, FIXED MAX/MIN, with a K = 7 check. Functions were checked against Tableau's Prep help.</li>
+<li>Extended <code>scripts/P2_reference_B.py</code>: Method 2 gives <b>exactly the same 2,888 rows</b> as Method 1 (no tolerance).</li>
+<li>Dim_date input is now <code>data\clean\dim_date.csv</code> (Lane A); the reference calendar equals Lane A's reference file.</li>
+<li>Applied nothing to data/clean; no rule changed.</li></ul>
 
 <h2>2. Numbers at a glance</h2>
 <table class="t"><tr><th>Item</th><th>Value</th><th>Expected</th><th>Status</th></tr>{kn_rows}</table>
@@ -170,7 +182,7 @@ code{{background:#f6f8fa;padding:1px 4px}}
 <h2>3. Integrity checks</h2>
 <table class="t"><tr><th>#</th><th>Check</th><th>Result</th><th>Details</th></tr>{check_rows}</table>
 
-<h2>4. Pictures</h2>{fig1}{fig2}
+<h2>4. Pictures</h2>{fig1}{fig1b}{fig2}
 
 <h2>5. Steps and expected rows (from the build sheet)</h2>
 <table class="t"><tr><th>Step</th><th>Name in Prep</th><th>Type</th><th>Calculated field</th><th>Rows after</th></tr>{step_rows}</table>
@@ -183,24 +195,18 @@ code{{background:#f6f8fa;padding:1px 4px}}
 
 <h2>7. Problems / surprises</h2>
 <ul>
-<li>The Prep help is silent on inequality joins, MAX on dates, and blank-to-number conversion; each has a check or fallback in the sheet. The bounded-join recipe in the phase doc (step 5) assumes inequality clauses.</li>
-<li>First run of the reference used a tolerance of exactly 0.005 and counted 92 of 95 months against MCOILBRENTEU. February 2023 differs by exactly 0.005 (FRED prints 2 decimals, so this is rounding). I switched to 0.00501, the tolerance of the CP2-B profile, which gives 93 of 95. The sheet uses 0.00501.</li>
-<li>Lane A's <code>build_sheet_dim_date.md</code> does not exist yet, so the dim_date file name is open. The reference builds its own 2,888-day calendar.</li>
-<li>R-B4's window filter (step B9) removes 0 rows because dim_date already is the window; the rule's real effect is step order. Said so in the sheet.</li></ul>
+<li><b>Method 2 as written (a Left join of dim_date to the prices) cannot give 2019-01-01 its price:</b> the 2018-12-28 price is not in dim_date, so that day ends with a NULL (reference: 1 NULL day). I used a <b>Full</b> join (Prep supports it) that keeps the earlier prices in the spine, then cut to the window after the fill-in (R-B4). Same idea, one word changed; please confirm.</li>
+<li>Method 2 does not bound the carry to 7 days inside the join; K = 7 is a check in step N10 (<code>too_old</code> must be 0). On this data the longest carry is 4 days, so both methods are identical.</li>
+<li>The help says MIN of a date inside FIXED works (its own example) but does not mention MAX of a date, so <code>last_trading_date</code> uses MIN. Each group has exactly one date, so MIN = MAX (checked).</li>
+<li>Not stated in the help, to confirm on screen: a calculated number as FIXED grouping field; NULL rows ignored by MIN/MAX inside FIXED; RUNNING_SUM without PARTITION over the whole table; inequality join clauses (Method 1). Input Data Sample must be "use all data".</li>
+<li>The CP2-B tolerance note stands: the MCOILBRENTEU cross-check uses 0.00501 (February 2023 differs by exactly 0.005).</li>
+<li><code>data\clean\dim_date.csv</code> did not exist when this was written (only <code>dim_port.csv</code>); the file appears when Lane A's flow is run.</li></ul>
 
 <h2>8. Open questions (decisions needed)</h2>
-<div class="q"><b>Q-B-6: How is the bounded join built in Prep?</b><br>
-Option A: constant-key join + calculation filter → 26,402,096 rows in one step, then 16,030; no new file.<br>
-Option B: two inequality join clauses if the join box offers them (the approved recipe wording) → 16,030 directly.<br>
-Option C: a new 8-row offsets file (<code>prep/mappings/brent_offsets.csv</code>) and an equality join → 23,104 rows, then 16,030.<br>
-<i>Agent's suggestion (NOT applied): try B on screen, fall back to A, C only if A is too slow, because B is the approved wording and A uses only documented features.</i> Who: Fatima (builds the flow). All options give the same output. Status: <b>WAITING</b></div>
-<div class="q"><b>Q-B-7: Does brent_monthly keep n_trading_days?</b><br>
-Option A: month_start, brent_usd_avg, n_trading_days → 95 rows, 3 columns.<br>
-Option B: month_start, brent_usd_avg only → 95 rows, 2 columns.<br>
-<i>Agent's suggestion (NOT applied): A, because November 2026 (20 days) can then be footnoted from the data.</i> No approved rule asks for the field. Who: group. Status: <b>WAITING</b></div>
+<p>None. Q-B-6 A and Q-B-7 A were answered on 6 Dec 2026 (Saneha, type R). One confirmation is requested in section 7 (Full join instead of Left join in Method 2).</p>
 
 <h2>9. What I will do after approval</h2>
-<ol><li>Fix any wording in the sheet the reviewer asks for (no data work).</li>
+<ol><li>Fix any wording in the sheet the reviewer asks for (no data work). If Method 1 turns out to work on screen, tell me and I will mark Method 2 as unused.</li>
 <li>After Fatima has built the flow and exported to data/clean, run the comparison against these reference files and write CP2-B-verify.html.</li></ol>
 
 <h2>10. Files written</h2>
@@ -209,4 +215,4 @@ Option B: month_start, brent_usd_avg only → 95 rows, 2 columns.<br>
 OUT.write_text(page, encoding="utf-8")
 print("wrote", OUT, len(page))
 log(SCRIPT, "prep/build_sheet_brent.md; data/interim/B/p2_reference/", "reports/checkpoints/CP2-B-buildsheet.html", f"{len(steps)} steps",
-    "Checkpoint page built; 11/11 checks pass. Open: Q-B-6, Q-B-7. Nothing written to data/clean.")
+    "Checkpoint page rebuilt (Method 1 + Method 2); all checks pass. Q-B-6 A, Q-B-7 A applied. Nothing written to data/clean.")

@@ -267,6 +267,14 @@ def main():
         inc[c] = inc[c].map(flat)
     counts["R-C14_split_word_hits"] = {f"{c}:{f}": n for (c, f), n in split_rows.items()}
     counts["R-C14_rows_with_any_listed_split_word"] = sum(split_rows.values())
+    # Q-C-25: words of 21 or more letters left after the repairs, so they can be spotted on screen
+    longw = []
+    for c in TEXT:
+        for r in inc.itertuples():
+            for w in re.findall(r"[A-Za-z]{21,}", getattr(r, c)):
+                longw.append({"row_id": r.row_id, "field": c, "word": w, "letters": len(w)})
+    pd.DataFrame(longw, columns=["row_id", "field", "word", "letters"]).to_csv(OUT / "long_words.csv", index=False)
+    counts["Q-C-25_words_over_20_letters"] = len(longw)
     check("R-C14 no line break left in a text cell", not any(("\n" in v) for c in TEXT for v in inc[c]))
 
     # ---- R-C12: restore the event type lost in extraction (lookup table event_type_fix.csv, joined on row_id)
@@ -373,6 +381,7 @@ def main():
     inc["zone_source"] = "keyword"
     inc.loc[inc.incident_zone == "Unknown", "zone_source"] = "Unknown (waiting for review)"
     inc.loc[use_rev, "zone_source"] = "review"
+    inc.loc[use_rev & (inc.zone_review == "Unknown"), "zone_source"] = "review (left Unknown)"
     inc.loc[use_rev, "incident_zone"] = inc.zone_review[use_rev]
     counts["Q-C-16_unknown_rows"] = int((inc.zone_source == "Unknown (waiting for review)").sum()) + int(use_rev.sum())
     counts["Q-C-16_still_unknown"] = int((inc.incident_zone == "Unknown").sum())
@@ -442,7 +451,7 @@ def main():
     final = inc[cols].rename(columns={"event_type_src": "event_type_raw", "location_raw": "location_text",
                                       "narrative_raw": "narrative_text", "map_lat": "lat", "map_lon": "lon"})
     final = final.sort_values("row_id").reset_index(drop=True)
-    final.to_csv(OUT / "incidents_clean.csv", index=False)
+    final.to_csv(OUT / "incidents_typed.csv", index=False)  # reference copy: _typed (Q-C-22); the Prep data table is incidents_clean
     counts["output_incidents"] = len(final)
     counts["final_rows_by_category"] = {"event_type_cat": final.event_type_cat.value_counts().to_dict(),
                                         "vessel_type_cat": final.vessel_type_cat.value_counts().to_dict(),
@@ -456,7 +465,7 @@ def main():
     ind.loc[m110, "value_used"] = "166"
     ind["value_note"] = ""
     ind.loc[m110, "value_note"] = "JMIC corrected 167 to 166; original kept in value"
-    ind.to_csv(OUT / "indicators_clean.csv", index=False)
+    ind.to_csv(OUT / "indicators_typed.csv", index=False)  # reference copy: _typed (Q-C-22); the Prep data table is indicators_clean
     counts["output_indicators"] = len(ind)
     counts["R-C16_blank_new_values_left_blank"] = int(((ind.indicator == "4A new since last report") & (ind.value == "")).sum())
 

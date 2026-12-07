@@ -21,7 +21,10 @@ steps = {}
 # --- inputs -------------------------------------------------------------------------------
 raw = pd.read_csv(RAW / "DCOILBRENTEU.csv", dtype=str, keep_default_na=False)
 steps["B0 input DCOILBRENTEU"] = len(raw)
-dim = pd.DataFrame({"date": pd.date_range(start, freeze, freq="D")})  # stand-in for Lane A dim_date
+dim = pd.DataFrame({"date": pd.date_range(start, freeze, freq="D")})
+# stand-in for Lane A's dim_date (data/clean/dim_date.csv): checked against Lane A's own reference file
+_a = ROOT / "data" / "interim" / "A" / "p2_reference" / "dim_date_ref.csv"
+dim_matches_lane_a = bool(_a.exists() and (pd.read_csv(_a, usecols=["date"], parse_dates=["date"]).date.values == dim.date.values).all())
 steps["B0d input dim_date"] = len(dim)
 
 # --- B1 R-B1: blank = missing; '.' must not appear ------------------------------------------
@@ -40,21 +43,18 @@ brent = brent[["brent_date", "brent_usd"]]
 assert brent.brent_date.is_unique
 steps["B3 R-B2 date"] = len(brent)
 
-# --- B4 helper: date_lb, key ------------------------------------------------------------------
+# --- B4 helper: date_lb ------------------------------------------------------------------------
 dim["date_lb"] = dim.date - pd.Timedelta(days=K)
 steps["B4 helper lower bound"] = len(dim)
 
-# --- B5 bounded join. Prep route = cross join on a constant key + calculation filter.
-# Row count of the cross join is arithmetic; the filtered result is built through 8 equi-joins
-# (offset 0..K days), which is exactly the set brent_date in [date - K, date].
-cross_rows = len(dim) * len(brent)
+# --- B5 Method 1: left join dim_date to Brent with clauses brent_date <= date AND brent_date >= date_lb.
+# Built here through 8 equality joins (offset 0..K days) = exactly the pairs with date_lb <= brent_date <= date.
 parts = []
 for k in range(K + 1):
     p = dim.assign(brent_date=dim.date - pd.Timedelta(days=k)).merge(brent, on="brent_date", how="inner")
     parts.append(p)
 joined = pd.concat(parts, ignore_index=True)
-steps["B5a cross join (arithmetic)"] = cross_rows
-steps["B5b calculation filter"] = len(joined)
+steps["B5 bounded join (<=, >=)"] = len(joined)
 
 # --- B6 aggregate: MAX(brent_date) per date ----------------------------------------------------
 agg = joined.groupby("date", as_index=False).agg(last_trading_date=("brent_date", "max"))
@@ -93,8 +93,57 @@ ref = pd.merge_asof(dim[["date"]], brent.rename(columns={"brent_date": "ltd", "b
                     left_on="date", right_on="ltd", direction="backward", tolerance=pd.Timedelta(days=K))
 checks["merge_asof_same_price_every_day"] = bool(
     np.array_equal(ref.p.values, daily.brent_usd.values) and (ref["ltd"].values == daily.last_trading_date.values).all())
+checks["dim_date_equals_lane_A_reference"] = dim_matches_lane_a
 checks = {k: bool(v) for k, v in checks.items()}
 steps["B10 check"] = 1
+
+# --- Method 2 (lighter fallback, Q-B-6 answer): full join + running group number + FIXED ----------------
+# N1 Full join dim_date with Brent on date = brent_date. A LEFT join would lose the pre-2019 prices, so
+#    2019-01-01 could not get the 2018-12-28 price (shown below as the literal-left-join variant).
+full = dim[["date"]].merge(brent, left_on="date", right_on="brent_date", how="outer")
+steps["N1 full join on date = brent_date"] = len(full)
+# N2 spine date d
+full["d"] = full.date.where(full.date.notna(), full.brent_date)
+steps["N2 spine date d"] = len(full)
+# N3 has_price, N4 grp = RUNNING_SUM(has_price) ordered by d
+full = full.sort_values("d", kind="stable").reset_index(drop=True)
+assert full.d.is_unique
+full["has_price"] = full.brent_usd.notna().astype(int)
+steps["N3 has_price"] = len(full)
+full["grp"] = full.has_price.cumsum()
+steps["N4 grp running sum"] = len(full)
+# N5 price_fill = {FIXED grp : MAX(brent_usd)}; N6 last_trading_date = {FIXED grp : MIN(brent_date)}
+full["price_fill"] = full.groupby("grp").brent_usd.transform("max")
+steps["N5 price_fill FIXED MAX"] = len(full)
+one_price_per_grp = bool((full.groupby("grp").brent_date.nunique() <= 1).all())  # so MIN = MAX
+full["ltd_min"] = full.groupby("grp").brent_date.transform("min")
+full["ltd_max"] = full.groupby("grp").brent_date.transform("max")
+min_equals_max = bool((full.ltd_min.fillna(pd.Timestamp(0)) == full.ltd_max.fillna(pd.Timestamp(0))).all())
+steps["N6 last_trading_date FIXED MIN"] = len(full)
+# N7 flag + age; N8 window; N9 four columns
+full["brent_imputed"] = full.d != full.ltd_min
+full["age_days"] = (full.d - full.ltd_min).dt.days
+steps["N7 flag and age"] = len(full)
+win = full[(full.d >= start) & (full.d <= freeze)]
+steps["N8 R-B4 window"] = len(win)
+daily2 = (win[["d", "price_fill", "brent_imputed", "ltd_min"]]
+          .rename(columns={"d": "date", "price_fill": "brent_usd", "ltd_min": "last_trading_date"})
+          .reset_index(drop=True))
+steps["N9 four columns"] = len(daily2)
+m2_age_max = int(win.age_days.max())
+m2_age_over_k = int((win.age_days > K).sum())
+m2_equals_m1 = False
+try:
+    pd.testing.assert_frame_equal(daily2, daily, check_exact=True, check_dtype=True)
+    m2_equals_m1 = True
+except AssertionError as e:
+    print("METHOD 2 DIFFERS:", e)
+# literal variant: LEFT join dim_date to Brent (no pre-2019 prices in the spine)
+left = dim[["date"]].merge(brent, left_on="date", right_on="brent_date", how="left").sort_values("date")
+left["grp"] = left.brent_usd.notna().astype(int).cumsum()
+left["p"] = left.groupby("grp").brent_usd.transform("max")
+left_null_days = int(left.p.isna().sum())
+steps["N10 check"] = 1
 
 # --- monthly (R-B6, Q-B-4 A): trading days only ----------------------------------------------------
 m1 = daily[~daily.brent_imputed].copy()
@@ -125,12 +174,19 @@ m_out = monthly.copy()
 m_out["month_start"] = m_out.month_start.dt.strftime("%Y-%m-%d")
 m_out.to_csv(OUT / "brent_monthly.csv", index=False)
 
+checks.update({
+    "method2_equals_method1_exact": m2_equals_m1,
+    "method2_one_price_per_group_so_MIN_equals_MAX": one_price_per_grp and min_equals_max,
+    "method2_no_day_older_than_K": m2_age_over_k == 0,
+})
 counts = {
     "daily_rows": len(daily), "daily_columns": list(d_out.columns),
     "monthly_rows": len(monthly), "monthly_columns": list(m_out.columns),
     "raw_rows": steps["B0 input DCOILBRENTEU"], "raw_null_prices": n_null, "raw_dot_markers": n_dot,
     "after_drop_null": steps["B2 R-B1b drop null prices"],
-    "cross_join_rows": cross_rows, "bounded_join_rows": len(joined),
+    "bounded_join_rows": len(joined),
+    "method2_full_join_rows": steps["N1 full join on date = brent_date"], "method2_max_age_days": m2_age_max,
+    "method2_literal_left_join_null_days": left_null_days,
     "trading_days": int((~daily.brent_imputed).sum()), "imputed_days": int(daily.brent_imputed.sum()),
     "price_sum": round(float(daily.brent_usd.sum()), 6),
     "monthly_within_0.00501_of_MCOILBRENTEU": within, "monthly_differing": [

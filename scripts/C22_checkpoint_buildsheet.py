@@ -73,8 +73,8 @@ checks = pd.read_csv(REF / "checks.csv", dtype=str, keep_default_na=False)
 rec = pd.read_csv(REF / "reconciliation_counts.csv", dtype=str)
 md = MD.read_text(encoding="utf-8")
 # the feasibility table and the open questions are shown first; the whole sheet follows
-feas = md[md.index("## Feasibility tag per rule"):md.index("## Open questions for us")]
-openq = md[md.index("## Open questions for us"):]
+feas = md[md.index("## Feasibility tag per rule"):md.index("## Answers to the questions raised")]
+openq = md[md.index("## Answers to the questions raised"):]
 steps = md[md.index("## Inputs, lookup tables and outputs"):md.index("## Feasibility tag per rule")]
 intro = md[:md.index("## Inputs, lookup tables and outputs")]
 n_steps = len(re.findall(r"^\| (?:S|R|I)\d+b? \|", md, re.M))
@@ -89,10 +89,11 @@ key_rows = [
     ("After R-C7 (K3: later report of AZINI folded)", counts["after_R-C7"], 213),
     ("R-C8 rows flagged jmic_uncounted", counts["R-C8_flagged"], 5),
     ("R-C10 written positions / zone level / none", f"{counts['R-C10_precision']['position']} / {counts['R-C10_precision']['zone']} / {counts['R-C10_precision']['none']}", "7 / 184 / 22"),
+    ("Words over 20 letters after R-C14 (Q-C-25)", counts["Q-C-25_words_over_20_letters"], 0),
     ("Rows waiting for date review (Q-C-12 C)", counts["R-C3_rows_waiting_for_date_review"], 38),
     ("Unknown-zone rows waiting for review (Q-C-16 B)", counts["Q-C-16_still_unknown"], 17),
-    ("Output incidents_clean", counts["output_incidents"], 213),
-    ("Output indicators_clean", counts["output_indicators"], 111),
+    ("Output incidents_clean (reference copy incidents_typed)", counts["output_incidents"], 213),
+    ("Output indicators_clean (reference copy indicators_typed)", counts["output_indicators"], 111),
 ]
 key_html = "".join(
     f"<tr><td>{html.escape(a)}</td><td>{b}</td><td>{c}</td><td>{'<span class=ok>OK</span>' if str(b) == str(c) else '<span class=bad>DIFF</span>'}</td></tr>"
@@ -140,7 +141,7 @@ page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>CP2
 <h2>3. Integrity checks (reference script)</h2>
 <table class="t"><tr><th>#</th><th>Check</th><th>Result</th><th>Details</th></tr>{chk_html}</table>
 
-<h2>4. Feasibility, open questions</h2>
+<h2>4. Feasibility and answers to the earlier questions</h2>
 {md_to_html(feas)}
 {md_to_html(openq)}
 
@@ -150,8 +151,8 @@ page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>CP2
 
 <h2>6. Lookup tables (first 8 rows each)</h2>{map_html}
 
-<h2>7. Part A review files (ready for Saneha)</h2>
-<p>Saneha fills the empty column in Excel, saves as CSV, and tells Lane C. How: <code>reports/checkpoints/CP2-C-review.html</code>. Spot check pages: <code>reports/checkpoints/CP2-C-spotcheck.html</code>.
+<h2>7. Review files for Saneha (4 files, none filled yet)</h2>
+<p>Saneha fills the empty column in Excel, saves as CSV, and tells Lane C. How: <code>reports/checkpoints/CP2-C-review.html</code>. The 4th file is <code>review_positions.csv</code> (Q-C-24, 7 rows). Spot check pages: <code>reports/checkpoints/CP2-C-spotcheck.html</code>.
 First 5 rows of <code>review_dates.csv</code>:</p>{tbl(rd.head(5))}
 
 <h2>8. Full build sheet</h2>

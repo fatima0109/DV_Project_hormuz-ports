@@ -39,6 +39,14 @@ spec.loader.exec_module(ref)
 flat = ref.flat
 
 pv = pd.read_csv(P2 / "preview_rows.csv", dtype=str, keep_default_na=False)
+# Safety: never overwrite review files that a person has already started to fill
+for _name, _cols in (("review_dates.csv", ["decision"]), ("review_zones.csv", ["zone"]),
+                     ("spotcheck.csv", ["date_ref", "vessel", "vessel_type", "event_type", "location", "narrative", "note"])):
+    _f = P2 / _name
+    if _f.exists():
+        _d = pd.read_csv(_f, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+        if (_d[_cols] != "").any().any():
+            raise SystemExit(f"{_name} already has answers in it; not overwriting. Stop.")
 man = pd.read_csv(INT / "c2_manifest.csv", dtype=str, keep_default_na=False)
 man["update_no"] = man.update_no.str.zfill(3)
 assert len(pv) == 215 and pv.row_id.is_unique

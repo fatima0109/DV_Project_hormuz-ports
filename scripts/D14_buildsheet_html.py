@@ -255,8 +255,8 @@ code{{background:#f6f8fa;padding:1px 4px;word-break:break-word}}
 <li>A pipe character in the row key broke the Markdown tables; the key separator is now "~" (checked: no raw field contains one).</li></ul>
 
 <h2>8. Open questions (decisions needed)</h2>
-<div class="q">{inline(q29.lstrip("- "))}<br><i>Status: <b>WAITING</b></i></div>
-<div class="q">{inline(q30.lstrip("- "))}<br><i>Status: <b>WAITING</b></i></div>
+<div class="q">{inline(q29.lstrip("- "))}<br><i>Status: <b>DECIDED A (Munazza, 6 Dec 2026)</b></i></div>
+<div class="q">{inline(q30.lstrip("- "))}<br><i>Status: <b>DECIDED A (Munazza, 6 Dec 2026)</b></i></div>
 
 <h2>9. What I will do after approval</h2>
 <ol><li>Apply any wording changes the reviewer asks for in the sheet (no data work).</li>
@@ -268,4 +268,4 @@ code{{background:#f6f8fa;padding:1px 4px;word-break:break-word}}
 OUT.write_text(page, encoding="utf-8")
 print("wrote", OUT, len(page))
 log(SCRIPT, "prep/build_sheet_official.md; prep/mappings/; data/interim/D/p2_reference/", "reports/checkpoints/CP2-D-buildsheet.html", nsteps,
-    f"Checkpoint page built; {len(checks)}/{len(checks)} checks pass. Open: Q-D-29, Q-D-30. Raw sha256 {raw_sha[:12]} unchanged. Nothing written to data/clean.")
+    f"Checkpoint page built; {len(checks)}/{len(checks)} checks pass. Q-D-29 and Q-D-30 decided A. Raw sha256 {raw_sha[:12]} unchanged. Nothing written to data/clean.")

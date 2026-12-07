@@ -63,6 +63,11 @@ def change_type(ids, key, col, ftype):
                       fields={col: {'type': ftype, 'calc': None}})
 
 
+def rename_column(ids, key, old, new):
+    """.v1.RenameColumn {columnName, rename} (installed Prep class; not in a template yet)."""
+    return _transform(ids, key, '.v1.RenameColumn', 'Rename ' + old, columnName=old, rename=new)
+
+
 def remove_columns(ids, key, name, cols):
     n = _transform(ids, key, '.v1.RemoveColumns', name)
     n['columnNames'] = list(cols)

@@ -7,7 +7,8 @@ Fields come from `port_day_master.hyper` (one row per port per day, 50 fields) u
 Done in `tableau/hormuz_ports_FINAL.twbx`: connection to `port_day_master.hyper`; the four parameters; calculated fields Day Key, In Window, Is Comparison, Is Baseline, Calls Selected, Port Cmp Avg, Port Base Avg, Pct Change, Control Median Pct, Excess Change, Metric Shown, Brent Trading Day. Pct Change default aggregation is set to Minimum (one value per port) and shown as a percentage with 2 decimals.
 Checked against `expected_values_cp5.csv` (default baseline, Mar-freeze, All): Karachi 28.16%, Muhammad Bin Qasim 12.14%, Jebel Ali -82.76%, Mina Al Ahmadi -92.59%, El Sokhna 91.07%, all equal. Still to check: baselines 2025 and 2019, and the control median lines.
 Tableau shows fields under their renamed captions (for example [Date], [Port Id], [Context Only]); the formulas below use those captions.
-Not yet built: Index 100, the other data sources (relationships), sheets V1 to V12, dashboards D0 to D3.
+Sheets built so far (12 Dec, 14:12): V5 Port ranking, V7 Port map, V8 Distance vs change, V9 Karachi 7-day (filter Karachi, moving average 6 previous + current).
+Not yet built: Index 100, the other data sources (relationships), sheets V1-V4, V6, V10-V12, dashboards D0 to D3. The parameter controls are shown on sheets but not yet checked for the 2025 and 2019 baselines.
 
 ## 0. Connect (once)
 1. Open Tableau Desktop > Connect > **More...** > **Tableau Extract (.hyper)** > `port_day_master.hyper`.

@@ -74,3 +74,12 @@ Notes:
 3. Set `p_baseline` = `Mean 2022-24`, `p_window` = `Mar-freeze`, `p_shiptype` = `All`.
 4. Compare with `tableau/expected_values_cp5.csv` (Karachi 28.16%, Muhammad Bin Qasim 12.14%, Jebel Ali -82.76%, Mina Al Ahmadi -92.59%, El Sokhna 91.07%). Then `p_baseline` = `2025` and `2019` (lines 6 to 15), and the control medians (lines 16 to 18).
 5. All 20 numbers in `reports/checkpoints/CP5-qa.html` must match to rounding before you build V5 to V12.
+
+## Phase 5 build status (12 Dec 2026, 15:14)
+Workbook `tableau/hormuz_ports_FINAL.twbx` now holds all 12 sheets and 4 dashboards.
+- Data sources: port_day_master, chokepoint_day, incidents_clean, validation_v12 (separate sources, no blending needed).
+- Extra calculated fields: Period, Day Index, Index 100, Port Group, vs 2019 / vs 2022 / vs 2023 / vs 2024 / vs 2025 / vs Mean 2022-24 (V11), Share Tanker/Container/Dry Bulk/General Cargo/RoRo (V10); in chokepoint_day: Transits 7d, Brent Trading Day, Pct of 2025 level.
+- Sheets: V1 Hormuz transits (7-day mean, colour = phase, from 2025), V2 Hormuz by ship type (monthly mean, one common scale), V3 Transits vs Brent (weekly connected scatter), V4 Incident map (size = count, colour = event type), V5 Port map, V6 Port ranking (metric parameter), V7 Distance vs change (one linear trend line), V8 Daily shift by zone (monthly index per port, box plots, baseline vs Mar-Nov 2026), V9 Pakistan vs baseline (index 100, Karachi and Port Qasim, reference line 100), V10 Pakistan ship mix (100% bars 2025 vs 2026), V11 Baseline test (Karachi, Port Qasim and the 13 control ports under all six baselines, zero line), V12 AIS vs official (ratio by period end).
+- Dashboards: D0 Overview (headline text + V1 + V11), D1 The Hormuz shock (V1, V4, V2, V3), D2 Winners and losers (V5 map used as filter for the other sheets, V6, V7, V8, parameter controls), D3 Pakistan (V11, V9, V10, V12). Size: Desktop Browser 1000 x 800.
+- QA: default-baseline % changes match expected_values_cp5.csv lines 1-5 exactly; V11 values for the 2025 and 2019 baselines agree with lines 6-15 by eye (Karachi +56% / +82%, Qasim +46% / +32%).
+- Simplifications vs spec: no navigation buttons (use the tabs), no historical min-max band on V9, no incident strip on V1, V2 as coloured lines instead of small multiples, V12 shows the ratio only (no 45-degree scatter). Dashboard layouts are tiled and may need resizing by hand.

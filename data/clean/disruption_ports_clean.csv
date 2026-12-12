@@ -1,0 +1,517 @@
+﻿from_date,to_date,ongoing,duration_days,type_group,duration_outlier,alertlevel,eventid,eventname,eventtype,id_kind,in_study_70,is_pakistan_port,port_country,port_iso3,port_name,port_slot,portid
+09/03/2019,15/03/2019,False,5.75,Tropical cyclone,False,RED,1000552,IDAI-19,TC,port,False,False,Mozambique,MOZ,Beira,1,port137
+09/03/2019,29/03/2019,False,20,Flood,False,RED,1000227,Flood in Mozambique,FL,port,False,False,Mozambique,MOZ,Beira,1,port137
+09/03/2019,29/03/2019,False,20,Flood,False,RED,1000227,Flood in Mozambique,FL,port,False,False,Mozambique,MOZ,Nacala,2,port784
+09/03/2019,29/03/2019,False,20,Flood,False,RED,1000227,Flood in Mozambique,FL,port,False,False,Mozambique,MOZ,Pemba,3,port896
+23/04/2019,25/04/2019,False,2.75,Tropical cyclone,False,RED,1000559,KENNETH-19,TC,port,False,False,Mozambique,MOZ,Pemba,1,port896
+23/04/2019,25/04/2019,False,2.75,Tropical cyclone,False,RED,1000559,KENNETH-19,TC,port,False,False,Comoros,COM,Moroni,2,port769
+27/04/2019,03/05/2019,False,6.5,Tropical cyclone,False,RED,1000561,FANI-19,TC,port,False,False,India,IND,Dhamra Port,1,port290
+27/04/2019,03/05/2019,False,6.5,Tropical cyclone,False,RED,1000561,FANI-19,TC,port,False,False,India,IND,Paradip,2,port883
+06/05/2019,06/05/2019,False,0,Earthquake,False,RED,1178759,"Earthquake in Eastern New Guinea Reg., P.N.G.",EQ,port,False,False,Papua New Guinea,PNG,Lae,1,port624
+26/05/2019,26/05/2019,False,0,Earthquake,False,RED,1180592,Earthquake in Peru,EQ,,False,False,,,,1,
+17/06/2019,17/06/2019,False,0,Earthquake,False,RED,1182839,Earthquake in China,EQ,,False,False,,,,1,
+21/02/2019,02/07/2019,False,131.386805556,Other natural,True,RED,1013088,Central India-2019,DR,port,True,False,India,IND,Mumbai-Jawaharlal Nehru (Nhava Sheva),1,port776
+21/03/2019,01/08/2019,False,133.449305556,Other natural,True,RED,1013327,Zimbabwe-2019,DR,,False,False,,,,1,
+04/08/2019,11/08/2019,False,7.5,Tropical cyclone,False,RED,1000582,LEKIMA-19,TC,port,False,False,China,CHN,Suzhou (Changshu),1,port227
+04/08/2019,11/08/2019,False,7.5,Tropical cyclone,False,RED,1000582,LEKIMA-19,TC,port,False,False,China,CHN,Changzhou,2,port228
+04/08/2019,11/08/2019,False,7.5,Tropical cyclone,False,RED,1000582,LEKIMA-19,TC,port,False,False,China,CHN,Fuzhou,3,port370
+04/08/2019,11/08/2019,False,7.5,Tropical cyclone,False,RED,1000582,LEKIMA-19,TC,port,False,False,China,CHN,Gaogang,4,port375
+04/08/2019,11/08/2019,False,7.5,Tropical cyclone,False,RED,1000582,LEKIMA-19,TC,port,False,False,China,CHN,Haimen,5,port438
+04/08/2019,11/08/2019,False,7.5,Tropical cyclone,False,RED,1000582,LEKIMA-19,TC,port,False,False,China,CHN,Jiangyin,6,port517
+04/08/2019,11/08/2019,False,7.5,Tropical cyclone,False,RED,1000582,LEKIMA-19,TC,port,False,False,China,CHN,Nantong,7,port792
+04/08/2019,11/08/2019,False,7.5,Tropical cyclone,False,RED,1000582,LEKIMA-19,TC,port,False,False,China,CHN,Ningbo,8,port824
+04/08/2019,11/08/2019,False,7.5,Tropical cyclone,False,RED,1000582,LEKIMA-19,TC,port,False,False,China,CHN,Qiwei,9,port1073
+04/08/2019,11/08/2019,False,7.5,Tropical cyclone,False,RED,1000582,LEKIMA-19,TC,port,False,False,China,CHN,Shanghai,10,port1188
+04/08/2019,11/08/2019,False,7.5,Tropical cyclone,False,RED,1000582,LEKIMA-19,TC,port,False,False,China,CHN,Suzhou (Taicang),11,port1253
+04/08/2019,11/08/2019,False,7.5,Tropical cyclone,False,RED,1000582,LEKIMA-19,TC,port,False,False,China,CHN,Wenzhou,12,port1390
+04/08/2019,11/08/2019,False,7.5,Tropical cyclone,False,RED,1000582,LEKIMA-19,TC,port,False,False,China,CHN,Xiagong,13,port1403
+04/08/2019,11/08/2019,False,7.5,Tropical cyclone,False,RED,1000582,LEKIMA-19,TC,port,False,False,China,CHN,Suzhou (Zhangjiagang),14,port1425
+04/08/2019,11/08/2019,False,7.5,Tropical cyclone,False,RED,1000582,LEKIMA-19,TC,port,False,False,China,CHN,Zhapu,15,port1427
+04/08/2019,11/08/2019,False,7.5,Tropical cyclone,False,RED,1000582,LEKIMA-19,TC,port,False,False,China,CHN,Zhoushan,16,port1429
+04/08/2019,11/08/2019,False,7.5,Tropical cyclone,False,RED,1000582,LEKIMA-19,TC,port,False,False,Taiwan Province of China,TWN,Keelung,17,port238
+04/08/2019,11/08/2019,False,7.5,Tropical cyclone,False,RED,1000582,LEKIMA-19,TC,port,False,False,Taiwan Province of China,TWN,Taipei,18,port1261
+31/07/2019,20/08/2019,False,20,Flood,False,RED,1100113,Flood in China,FL,,False,False,,,,1,
+21/12/2018,26/08/2019,False,248.567361111,Other natural,True,RED,1012873,India and Sri Lanka-2019,DR,port,False,False,India,IND,Tuticorin,1,port1331
+21/12/2018,26/08/2019,False,248.567361111,Other natural,True,RED,1012873,India and Sri Lanka-2019,DR,port,False,False,Sri Lanka,LKA,Trincomalee,2,port1319
+28/08/2019,28/08/2019,False,0,Flood,False,RED,1100185,"Flood in British Virgin Islands, The Bahamas",FL,port,False,False,The Bahamas,BHS,Clifton Pier,1,port251
+28/08/2019,28/08/2019,False,0,Flood,False,RED,1100185,"Flood in British Virgin Islands, The Bahamas",FL,port,False,False,The Bahamas,BHS,Freeport,2,port357
+28/08/2019,28/08/2019,False,0,Flood,False,RED,1100185,"Flood in British Virgin Islands, The Bahamas",FL,port,False,False,The Bahamas,BHS,Georgetown,3,port388
+28/08/2019,28/08/2019,False,0,Flood,False,RED,1100185,"Flood in British Virgin Islands, The Bahamas",FL,port,False,False,The Bahamas,BHS,Matthew Town,4,port721
+28/08/2019,28/08/2019,False,0,Flood,False,RED,1100185,"Flood in British Virgin Islands, The Bahamas",FL,port,False,False,The Bahamas,BHS,Nassau,5,port798
+28/08/2019,28/08/2019,False,0,Flood,False,RED,1100185,"Flood in British Virgin Islands, The Bahamas",FL,port,False,False,The Bahamas,BHS,Nicholls Town,6,port821
+02/09/2019,07/09/2019,False,5.25,Tropical cyclone,False,RED,1000593,LINGLING-19,TC,port,False,False,China,CHN,Dandong,1,port277
+02/09/2019,07/09/2019,False,5.25,Tropical cyclone,False,RED,1000593,LINGLING-19,TC,port,False,False,China,CHN,Longyan Port,2,port662
+02/09/2019,07/09/2019,False,5.25,Tropical cyclone,False,RED,1000593,LINGLING-19,TC,port,False,False,Korea,KOR,Daesan,3,port270
+02/09/2019,07/09/2019,False,5.25,Tropical cyclone,False,RED,1000593,LINGLING-19,TC,port,False,False,Korea,KOR,Incheon,4,port494
+02/09/2019,07/09/2019,False,5.25,Tropical cyclone,False,RED,1000593,LINGLING-19,TC,port,False,False,Korea,KOR,Gunsan,5,port608
+02/09/2019,07/09/2019,False,5.25,Tropical cyclone,False,RED,1000593,LINGLING-19,TC,port,False,False,Korea,KOR,Pyeongtaek,6,port1067
+29/10/2019,10/11/2019,False,11.75,Tropical cyclone,False,RED,1000624,MATMO-19/BULBUL-19,TC,port,False,False,India,IND,Dhamra Port,1,port290
+29/10/2019,10/11/2019,False,11.75,Tropical cyclone,False,RED,1000624,MATMO-19/BULBUL-19,TC,port,False,False,India,IND,Haldia,2,port442
+29/10/2019,10/11/2019,False,11.75,Tropical cyclone,False,RED,1000624,MATMO-19/BULBUL-19,TC,port,False,False,India,IND,Paradip,3,port883
+29/10/2019,10/11/2019,False,11.75,Tropical cyclone,False,RED,1000624,MATMO-19/BULBUL-19,TC,port,False,False,Vietnam,VNM,Quy Nhon,4,port1078
+29/10/2019,10/11/2019,False,11.75,Tropical cyclone,False,RED,1000624,MATMO-19/BULBUL-19,TC,port,False,False,Bangladesh,BGD,Mongla,5,port759
+29/10/2019,10/11/2019,False,11.75,Tropical cyclone,False,RED,1000624,MATMO-19/BULBUL-19,TC,port,False,False,Bangladesh,BGD,Payra,6,port890
+09/11/2019,12/11/2019,False,3,Flood,False,RED,1100273,Flood in Bangladesh,FL,port,False,False,India,IND,Kolkata (Syama Prasad Mookerje Port),1,port207
+09/11/2019,12/11/2019,False,3,Flood,False,RED,1100273,Flood in Bangladesh,FL,port,False,False,India,IND,Dhamra Port,2,port290
+09/11/2019,12/11/2019,False,3,Flood,False,RED,1100273,Flood in Bangladesh,FL,port,False,False,India,IND,Haldia,3,port442
+09/11/2019,12/11/2019,False,3,Flood,False,RED,1100273,Flood in Bangladesh,FL,port,False,False,India,IND,Paradip,4,port883
+09/11/2019,12/11/2019,False,3,Flood,False,RED,1100273,Flood in Bangladesh,FL,port,False,False,Bangladesh,BGD,Chittagong,5,port241
+09/11/2019,12/11/2019,False,3,Flood,False,RED,1100273,Flood in Bangladesh,FL,port,False,False,Bangladesh,BGD,Dhaka,6,port289
+09/11/2019,12/11/2019,False,3,Flood,False,RED,1100273,Flood in Bangladesh,FL,port,False,False,Bangladesh,BGD,Mongla,7,port759
+09/11/2019,12/11/2019,False,3,Flood,False,RED,1100273,Flood in Bangladesh,FL,port,False,False,Bangladesh,BGD,Payra,8,port890
+25/11/2019,05/12/2019,False,10,Tropical cyclone,False,RED,1000636,KAMMURI-19,TC,port,False,False,Philippines,PHL,Batangas City,1,port125
+25/11/2019,05/12/2019,False,10,Tropical cyclone,False,RED,1000636,KAMMURI-19,TC,port,False,False,Philippines,PHL,Manila,2,port694
+25/11/2019,05/12/2019,False,10,Tropical cyclone,False,RED,1000636,KAMMURI-19,TC,port,False,False,Philippines,PHL,Ormoc,3,port858
+25/11/2019,05/12/2019,False,10,Tropical cyclone,False,RED,1000636,KAMMURI-19,TC,port,False,False,Philippines,PHL,Subic Bay,4,port1232
+21/10/2018,24/03/2020,False,520.692361111,Other natural,True,RED,1012728,Zambezi Basin-2018,DR,,False,False,,,,1,
+02/04/2020,09/04/2020,False,6.5,Tropical cyclone,False,RED,1000663,HAROLD-20,TC,port,False,False,Fiji,FJI,Lautoka,1,port636
+02/04/2020,09/04/2020,False,6.5,Tropical cyclone,False,RED,1000663,HAROLD-20,TC,port,False,False,Fiji,FJI,Levuka,2,port643
+02/04/2020,09/04/2020,False,6.5,Tropical cyclone,False,RED,1000663,HAROLD-20,TC,port,False,False,Fiji,FJI,Suva,3,port1240
+02/04/2020,09/04/2020,False,6.5,Tropical cyclone,False,RED,1000663,HAROLD-20,TC,port,False,False,Vanuatu,VUT,Luganville,4,port669
+02/04/2020,09/04/2020,False,6.5,Tropical cyclone,False,RED,1000663,HAROLD-20,TC,port,False,False,Tonga,TON,Nuku'alofa,5,port836
+11/05/2020,16/05/2020,False,4.5,Tropical cyclone,False,RED,1000666,VONGFONG-20,TC,,False,False,,,,1,
+16/05/2020,20/05/2020,False,4.25,Tropical cyclone,False,RED,1000667,AMPHAN-20,TC,port,False,False,India,IND,Kolkata (Syama Prasad Mookerje Port),1,port207
+16/05/2020,20/05/2020,False,4.25,Tropical cyclone,False,RED,1000667,AMPHAN-20,TC,port,False,False,India,IND,Dhamra Port,2,port290
+16/05/2020,20/05/2020,False,4.25,Tropical cyclone,False,RED,1000667,AMPHAN-20,TC,port,False,False,India,IND,Haldia,3,port442
+16/05/2020,20/05/2020,False,4.25,Tropical cyclone,False,RED,1000667,AMPHAN-20,TC,port,False,False,India,IND,Paradip,4,port883
+02/06/2020,03/06/2020,False,0.75,Tropical cyclone,False,RED,1000673,NISARGA-20,TC,port,True,False,India,IND,Jaigad Port,1,port511
+02/06/2020,03/06/2020,False,0.75,Tropical cyclone,False,RED,1000673,NISARGA-20,TC,port,True,False,India,IND,Mumbai-Jawaharlal Nehru (Nhava Sheva),2,port776
+21/08/2020,27/08/2020,False,5.75,Tropical cyclone,False,RED,1000702,BAVI-20,TC,port,False,False,China,CHN,Dandong,1,port277
+21/08/2020,27/08/2020,False,5.75,Tropical cyclone,False,RED,1000702,BAVI-20,TC,port,False,False,China,CHN,Longyan Port,2,port662
+28/08/2020,02/09/2020,False,5.75,Tropical cyclone,False,RED,1000705,MAYSAK-20,TC,port,False,False,Japan,JPN,Karatsu,1,port545
+28/08/2020,02/09/2020,False,5.75,Tropical cyclone,False,RED,1000705,MAYSAK-20,TC,port,False,False,Japan,JPN,Nagasaki,2,port785
+28/08/2020,02/09/2020,False,5.75,Tropical cyclone,False,RED,1000705,MAYSAK-20,TC,port,False,False,Korea,KOR,Gwangyang (Kwangyang),3,port432
+28/08/2020,02/09/2020,False,5.75,Tropical cyclone,False,RED,1000705,MAYSAK-20,TC,port,False,False,Korea,KOR,Masan,4,port715
+28/08/2020,02/09/2020,False,5.75,Tropical cyclone,False,RED,1000705,MAYSAK-20,TC,port,False,False,Korea,KOR,Pohang,5,port915
+28/08/2020,02/09/2020,False,5.75,Tropical cyclone,False,RED,1000705,MAYSAK-20,TC,port,False,False,Korea,KOR,Busan,6,port1065
+28/08/2020,02/09/2020,False,5.75,Tropical cyclone,False,RED,1000705,MAYSAK-20,TC,port,False,False,Korea,KOR,Donghae,7,port1309
+28/08/2020,02/09/2020,False,5.75,Tropical cyclone,False,RED,1000705,MAYSAK-20,TC,port,False,False,Korea,KOR,Ulsan,8,port1338
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Japan,JPN,Hakata,1,port439
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Japan,JPN,Hamada,2,port445
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Japan,JPN,Hofu,3,port471
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Japan,JPN,Hososhima,4,port480
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Japan,JPN,Kagoshima,5,port528
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Japan,JPN,Kanda,6,port538
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Japan,JPN,Karatsu,7,port545
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Japan,JPN,Kiire,8,port566
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Japan,JPN,Kudamatsu,9,port605
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Japan,JPN,Nagasaki,10,port785
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Japan,JPN,Oita,11,port846
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Japan,JPN,Onoda,12,port852
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Japan,JPN,Saganoseki,13,port1119
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Japan,JPN,Shibushi,14,port1190
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Japan,JPN,Tokuyama,15,port1304
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Japan,JPN,Tsukumi,16,port1324
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Japan,JPN,Ube,17,port1335
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Japan,JPN,Kitakyushu (Wakamatsu),18,port1378
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Japan,JPN,Yatsushiro,19,port1411
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Korea,KOR,Daesan,20,port270
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Korea,KOR,Gwangyang (Kwangyang),21,port432
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Korea,KOR,Incheon,22,port494
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Korea,KOR,Gunsan,23,port608
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Korea,KOR,Masan,24,port715
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Korea,KOR,Pohang,25,port915
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Korea,KOR,Busan,26,port1065
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Korea,KOR,Pyeongtaek,27,port1067
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Korea,KOR,Donghae,28,port1309
+31/08/2020,07/09/2020,False,7,Tropical cyclone,False,RED,1000706,HAISHEN-20,TC,port,False,False,Korea,KOR,Ulsan,29,port1338
+04/10/2020,10/10/2020,False,5.75,Tropical cyclone,False,RED,1000726,DELTA-20,TC,port,False,False,United States,USA,Lake Charles,1,port629
+04/10/2020,10/10/2020,False,5.75,Tropical cyclone,False,RED,1000726,DELTA-20,TC,port,False,False,United States,USA,Port Arthur,2,port933
+04/10/2020,10/10/2020,False,5.75,Tropical cyclone,False,RED,1000726,DELTA-20,TC,port,False,False,Mexico,MEX,San Miguel De Cozumel,3,port1144
+24/10/2020,28/10/2020,False,4.25,Tropical cyclone,False,RED,1000734,MOLAVE-20,TC,port,False,False,Philippines,PHL,Batangas City,1,port125
+24/10/2020,28/10/2020,False,4.25,Tropical cyclone,False,RED,1000734,MOLAVE-20,TC,port,False,False,Philippines,PHL,Manila,2,port694
+24/10/2020,28/10/2020,False,4.25,Tropical cyclone,False,RED,1000734,MOLAVE-20,TC,port,False,False,Vietnam,VNM,Dung Quat,3,port213
+24/10/2020,28/10/2020,False,4.25,Tropical cyclone,False,RED,1000734,MOLAVE-20,TC,port,False,False,Vietnam,VNM,Da Nang,4,port269
+24/10/2020,28/10/2020,False,4.25,Tropical cyclone,False,RED,1000734,MOLAVE-20,TC,port,False,False,Vietnam,VNM,Quy Nhon,5,port1078
+28/10/2020,06/11/2020,False,9,Tropical cyclone,False,RED,1000736,GONI-20,TC,port,False,False,Philippines,PHL,Batangas City,1,port125
+28/10/2020,06/11/2020,False,9,Tropical cyclone,False,RED,1000736,GONI-20,TC,port,False,False,Philippines,PHL,Manila,2,port694
+28/10/2020,06/11/2020,False,9,Tropical cyclone,False,RED,1000736,GONI-20,TC,port,False,False,Philippines,PHL,Subic Bay,3,port1232
+31/10/2020,13/11/2020,False,12.5,Tropical cyclone,False,RED,1000738,ETA-20,TC,port,False,False,Nicaragua,NIC,Puerto Cabezas,1,port1030
+09/11/2020,15/11/2020,False,6,Tropical cyclone,False,RED,1000741,VAMCO-20,TC,port,False,False,Philippines,PHL,Batangas City,1,port125
+09/11/2020,15/11/2020,False,6,Tropical cyclone,False,RED,1000741,VAMCO-20,TC,port,False,False,Philippines,PHL,Manila,2,port694
+09/11/2020,15/11/2020,False,6,Tropical cyclone,False,RED,1000741,VAMCO-20,TC,port,False,False,Philippines,PHL,Subic Bay,3,port1232
+09/11/2020,15/11/2020,False,6,Tropical cyclone,False,RED,1000741,VAMCO-20,TC,port,False,False,Vietnam,VNM,Dung Quat,4,port213
+09/11/2020,15/11/2020,False,6,Tropical cyclone,False,RED,1000741,VAMCO-20,TC,port,False,False,Vietnam,VNM,Da Nang,5,port269
+13/11/2020,18/11/2020,False,5,Tropical cyclone,False,RED,1000743,IOTA-20,TC,port,False,False,Nicaragua,NIC,Puerto Cabezas,1,port1030
+23/11/2020,26/11/2020,False,2.5,Tropical cyclone,False,RED,1000747,NIVAR-20,TC,,False,False,,,,1,
+12/12/2020,20/12/2020,False,7.5,Tropical cyclone,False,RED,1000752,YASA-20,TC,port,False,False,Fiji,FJI,Lautoka,1,port636
+12/12/2020,20/12/2020,False,7.5,Tropical cyclone,False,RED,1000752,YASA-20,TC,port,False,False,Fiji,FJI,Levuka,2,port643
+12/12/2020,20/12/2020,False,7.5,Tropical cyclone,False,RED,1000752,YASA-20,TC,port,False,False,Fiji,FJI,Malau,3,port687
+12/12/2020,20/12/2020,False,7.5,Tropical cyclone,False,RED,1000752,YASA-20,TC,port,False,False,Fiji,FJI,Suva,4,port1240
+01/03/2021,07/03/2021,False,6,Tropical cyclone,False,RED,1000772,NIRAN-21,TC,port,False,False,New Caledonia,NCL,Baie De Kouaoua,1,port94
+01/03/2021,07/03/2021,False,6,Tropical cyclone,False,RED,1000772,NIRAN-21,TC,port,False,False,New Caledonia,NCL,Baie Ugué,2,port97
+01/03/2021,07/03/2021,False,6,Tropical cyclone,False,RED,1000772,NIRAN-21,TC,port,False,False,New Caledonia,NCL,Gomen,3,port403
+01/03/2021,07/03/2021,False,6,Tropical cyclone,False,RED,1000772,NIRAN-21,TC,port,False,False,New Caledonia,NCL,Népoui,4,port806
+01/03/2021,07/03/2021,False,6,Tropical cyclone,False,RED,1000772,NIRAN-21,TC,port,False,False,New Caledonia,NCL,Noumea,5,port832
+01/03/2021,07/03/2021,False,6,Tropical cyclone,False,RED,1000772,NIRAN-21,TC,port,False,False,New Caledonia,NCL,Paagoumène,6,port870
+01/03/2021,07/03/2021,False,6,Tropical cyclone,False,RED,1000772,NIRAN-21,TC,port,False,False,New Caledonia,NCL,Voh,7,port1372
+14/05/2021,17/05/2021,False,3.5,Tropical cyclone,False,RED,1000782,TAUKTAE-21,TC,port,True,False,India,IND,Dahej,1,port271
+14/05/2021,17/05/2021,False,3.5,Tropical cyclone,False,RED,1000782,TAUKTAE-21,TC,port,True,False,India,IND,Jaigad Port,2,port511
+14/05/2021,17/05/2021,False,3.5,Tropical cyclone,False,RED,1000782,TAUKTAE-21,TC,port,True,False,India,IND,Magdalla,3,port679
+14/05/2021,17/05/2021,False,3.5,Tropical cyclone,False,RED,1000782,TAUKTAE-21,TC,port,True,False,India,IND,Mormugao,4,port709
+14/05/2021,17/05/2021,False,3.5,Tropical cyclone,False,RED,1000782,TAUKTAE-21,TC,port,True,False,India,IND,Mumbai-Jawaharlal Nehru (Nhava Sheva),5,port776
+14/05/2021,17/05/2021,False,3.5,Tropical cyclone,False,RED,1000782,TAUKTAE-21,TC,port,True,False,India,IND,Pipavav Port,6,port907
+21/05/2021,21/05/2021,False,0,Earthquake,False,RED,1269679,Earthquake in China,EQ,,False,False,,,,1,
+24/05/2021,26/05/2021,False,2.25,Tropical cyclone,False,RED,1000784,YAAS-21,TC,port,False,False,India,IND,Dhamra Port,1,port290
+24/05/2021,26/05/2021,False,2.25,Tropical cyclone,False,RED,1000784,YAAS-21,TC,port,False,False,India,IND,Haldia,2,port442
+24/05/2021,26/05/2021,False,2.25,Tropical cyclone,False,RED,1000784,YAAS-21,TC,port,False,False,India,IND,Paradip,3,port883
+24/05/2021,31/05/2021,False,7,Flood,False,RED,1100902,"Flood in Bangladesh, India",FL,port,False,False,India,IND,Kolkata (Syama Prasad Mookerje Port),1,port207
+24/05/2021,31/05/2021,False,7,Flood,False,RED,1100902,"Flood in Bangladesh, India",FL,port,False,False,India,IND,Chennai (Madras),2,port235
+24/05/2021,31/05/2021,False,7,Flood,False,RED,1100902,"Flood in Bangladesh, India",FL,port,False,False,India,IND,Dhamra Port,3,port290
+24/05/2021,31/05/2021,False,7,Flood,False,RED,1100902,"Flood in Bangladesh, India",FL,port,False,False,India,IND,Haldia,4,port442
+24/05/2021,31/05/2021,False,7,Flood,False,RED,1100902,"Flood in Bangladesh, India",FL,port,False,False,India,IND,Kamarajar Port,5,port534
+24/05/2021,31/05/2021,False,7,Flood,False,RED,1100902,"Flood in Bangladesh, India",FL,port,False,False,India,IND,Karaikal,6,port544
+24/05/2021,31/05/2021,False,7,Flood,False,RED,1100902,"Flood in Bangladesh, India",FL,port,False,False,India,IND,Paradip,7,port883
+24/05/2021,31/05/2021,False,7,Flood,False,RED,1100902,"Flood in Bangladesh, India",FL,port,False,False,India,IND,Tuticorin,8,port1331
+23/05/2021,04/06/2021,False,12,Other natural,False,RED,1000023,Eruption  Nyiragongo,VO,,False,False,,,,1,
+20/06/2021,30/07/2021,False,40,Flood,True,RED,1100932,Flood in China,FL,,False,False,,,,1,
+14/08/2021,14/08/2021,False,0,Earthquake,False,RED,1281677,Earthquake in Haiti,EQ,,False,False,,,,1,
+13/08/2021,21/08/2021,False,8.25,Tropical cyclone,False,RED,1000814,GRACE-21,TC,port,False,False,Mexico,MEX,San Miguel De Cozumel,1,port1144
+13/08/2021,21/08/2021,False,8.25,Tropical cyclone,False,RED,1000814,GRACE-21,TC,port,False,False,Mexico,MEX,Tuxpan,2,port1332
+13/08/2021,21/08/2021,False,8.25,Tropical cyclone,False,RED,1000814,GRACE-21,TC,port,False,False,Cayman Islands,CYM,Georgetown,3,port389
+26/08/2021,30/08/2021,False,4.25,Tropical cyclone,False,RED,1000818,IDA-21,TC,port,False,False,United States,USA,Baton Rouge,1,port126
+26/08/2021,30/08/2021,False,4.25,Tropical cyclone,False,RED,1000818,IDA-21,TC,port,False,False,United States,USA,Fourchon,2,port352
+26/08/2021,30/08/2021,False,4.25,Tropical cyclone,False,RED,1000818,IDA-21,TC,port,False,False,United States,USA,New Orleans,3,port812
+26/08/2021,30/08/2021,False,4.25,Tropical cyclone,False,RED,1000818,IDA-21,TC,port,False,False,United States,USA,South Louisiana,4,port1214
+06/09/2021,18/09/2021,False,11.75,Tropical cyclone,False,RED,1000824,CHANTHU-21,TC,port,False,False,Taiwan Province of China,TWN,Keelung,1,port238
+06/09/2021,18/09/2021,False,11.75,Tropical cyclone,False,RED,1000824,CHANTHU-21,TC,port,False,False,Taiwan Province of China,TWN,Hualien,2,port482
+06/09/2021,18/09/2021,False,11.75,Tropical cyclone,False,RED,1000824,CHANTHU-21,TC,port,False,False,Taiwan Province of China,TWN,Taipei,3,port1261
+24/07/2021,01/10/2021,False,69,Flood,True,RED,1100977,Flood in India,FL,,False,False,,,,1,
+28/11/2021,28/11/2021,False,0,Earthquake,False,RED,1298872,Earthquake in Peru,EQ,,False,False,,,,1,
+13/12/2021,20/12/2021,False,7.75,Tropical cyclone,False,RED,1000853,RAI-21,TC,port,False,False,Philippines,PHL,Buco,1,port182
+13/12/2021,20/12/2021,False,7.75,Tropical cyclone,False,RED,1000853,RAI-21,TC,port,False,False,Philippines,PHL,Butuan City,2,port198
+13/12/2021,20/12/2021,False,7.75,Tropical cyclone,False,RED,1000853,RAI-21,TC,port,False,False,Philippines,PHL,Cebu,3,port224
+13/12/2021,20/12/2021,False,7.75,Tropical cyclone,False,RED,1000853,RAI-21,TC,port,False,False,Philippines,PHL,Masao,4,port716
+13/12/2021,20/12/2021,False,7.75,Tropical cyclone,False,RED,1000853,RAI-21,TC,port,False,False,Philippines,PHL,Nasipit Port,5,port797
+13/12/2021,20/12/2021,False,7.75,Tropical cyclone,False,RED,1000853,RAI-21,TC,port,False,False,Philippines,PHL,Ormoc,6,port858
+13/12/2021,20/12/2021,False,7.75,Tropical cyclone,False,RED,1000853,RAI-21,TC,port,False,False,Philippines,PHL,Puerto Princesa,7,port1056
+13/12/2021,20/12/2021,False,7.75,Tropical cyclone,False,RED,1000853,RAI-21,TC,port,False,False,Philippines,PHL,Surigao City,8,port1238
+13/12/2021,20/12/2021,False,7.75,Tropical cyclone,False,RED,1000853,RAI-21,TC,port,False,False,Philippines,PHL,Villanueva,9,port1366
+20/12/2021,18/01/2022,False,29,Other natural,False,RED,1000036,Eruption  Hunga Tonga-Hunga Ha apai,VO,port,False,False,Tonga,TON,Nuku'alofa,1,port836
+24/01/2022,24/01/2022,False,0,Earthquake,False,RED,1307299,Earthquake in Haiti,EQ,port,False,False,Haiti,HTI,Port Au Prince,1,port934
+24/01/2022,24/01/2022,False,0,Earthquake,False,RED,1307299,Earthquake in Haiti,EQ,port,False,False,Haiti,HTI,Saint-Marc,2,port1125
+27/01/2022,08/02/2022,False,12.5,Tropical cyclone,False,RED,1000859,BATSIRAI-22,TC,port,False,False,Madagascar,MDG,Tulear (Toliara),1,port1307
+27/01/2022,08/02/2022,False,12.5,Tropical cyclone,False,RED,1000859,BATSIRAI-22,TC,port,False,False,Mauritius,MUS,Port Louis,2,port965
+16/02/2022,24/02/2022,False,8,Tropical cyclone,False,RED,1000866,EMNATI-22,TC,port,False,False,Madagascar,MDG,Ehoala,1,port340
+16/02/2022,24/02/2022,False,8,Tropical cyclone,False,RED,1000866,EMNATI-22,TC,port,False,False,Madagascar,MDG,Toamasina,2,port1301
+16/02/2022,24/02/2022,False,8,Tropical cyclone,False,RED,1000866,EMNATI-22,TC,port,False,False,Madagascar,MDG,Tulear (Toliara),3,port1307
+21/06/2022,21/06/2022,False,0,Earthquake,False,RED,1327560,Earthquake in Afghanistan,EQ,,False,False,,,,1,
+14/06/2022,31/08/2022,False,78,Flood,True,RED,1101522,Flood in Pakistan,FL,,False,False,,,,1,
+10/09/2022,10/09/2022,False,0,Earthquake,False,RED,1337179,Earthquake in Papua New Guinea,EQ,port,False,False,Papua New Guinea,PNG,Lae,1,port624
+14/09/2022,16/09/2022,False,2,Flood,False,RED,1101664,"Flood in China, Taiwan",FL,port,False,False,China,CHN,Haimen,1,port438
+14/09/2022,16/09/2022,False,2,Flood,False,RED,1101664,"Flood in China, Taiwan",FL,port,False,False,China,CHN,Ningbo,2,port824
+14/09/2022,16/09/2022,False,2,Flood,False,RED,1101664,"Flood in China, Taiwan",FL,port,False,False,China,CHN,Shanghai,3,port1188
+14/09/2022,16/09/2022,False,2,Flood,False,RED,1101664,"Flood in China, Taiwan",FL,port,False,False,China,CHN,Wenzhou,4,port1390
+14/09/2022,16/09/2022,False,2,Flood,False,RED,1101664,"Flood in China, Taiwan",FL,port,False,False,China,CHN,Zhapu,5,port1427
+14/09/2022,16/09/2022,False,2,Flood,False,RED,1101664,"Flood in China, Taiwan",FL,port,False,False,China,CHN,Zhoushan,6,port1429
+14/09/2022,24/09/2022,False,10.25,Tropical cyclone,False,RED,1000916,FIONA-22,TC,port,False,False,United States,USA,Sydney,1,port1245
+14/09/2022,24/09/2022,False,10.25,Tropical cyclone,False,RED,1000916,FIONA-22,TC,port,False,False,Canada,CAN,Canaport (St. John),2,port211
+14/09/2022,24/09/2022,False,10.25,Tropical cyclone,False,RED,1000916,FIONA-22,TC,port,False,False,Canada,CAN,Halifax,3,port443
+14/09/2022,24/09/2022,False,10.25,Tropical cyclone,False,RED,1000916,FIONA-22,TC,port,False,False,Canada,CAN,Channel-Port aux Basques,4,port935
+14/09/2022,24/09/2022,False,10.25,Tropical cyclone,False,RED,1000916,FIONA-22,TC,port,False,False,Canada,CAN,Saint John,5,port1219
+14/09/2022,24/09/2022,False,10.25,Tropical cyclone,False,RED,1000916,FIONA-22,TC,port,False,False,Dominican Republic,DOM,Caucedo,6,port51
+14/09/2022,24/09/2022,False,10.25,Tropical cyclone,False,RED,1000916,FIONA-22,TC,port,False,False,Dominican Republic,DOM,Puerto Plata,7,port1055
+14/09/2022,24/09/2022,False,10.25,Tropical cyclone,False,RED,1000916,FIONA-22,TC,port,False,False,Dominican Republic,DOM,San Pedro De Macoris,8,port1147
+14/09/2022,24/09/2022,False,10.25,Tropical cyclone,False,RED,1000916,FIONA-22,TC,port,False,False,St.  Kitts and Nevis,KNA,Basseterre,9,port122
+14/09/2022,24/09/2022,False,10.25,Tropical cyclone,False,RED,1000916,FIONA-22,TC,port,False,False,St.  Kitts and Nevis,KNA,Charlestown,10,port232
+14/09/2022,24/09/2022,False,10.25,Tropical cyclone,False,RED,1000916,FIONA-22,TC,port,False,False,Montserrat,MSR,Brades,11,port164
+14/09/2022,24/09/2022,False,10.25,Tropical cyclone,False,RED,1000916,FIONA-22,TC,port,False,False,Montserrat,MSR,Plymouth,12,port913
+14/09/2022,24/09/2022,False,10.25,Tropical cyclone,False,RED,1000916,FIONA-22,TC,port,False,False,Turks and Caicos Islands,TCA,Grand Turk,13,port414
+14/09/2022,24/09/2022,False,10.25,Tropical cyclone,False,RED,1000916,FIONA-22,TC,port,False,False,Turks and Caicos Islands,TCA,Providenciales,14,port1025
+14/09/2022,24/09/2022,False,10.25,Tropical cyclone,False,RED,1000916,FIONA-22,TC,port,False,False,Puerto Rico,PRI,Guayanilla,15,port910
+14/09/2022,24/09/2022,False,10.25,Tropical cyclone,False,RED,1000916,FIONA-22,TC,port,False,False,Guadeloupe,GLP,Pointe A Pitre,16,port922
+14/09/2022,24/09/2022,False,10.25,Tropical cyclone,False,RED,1000916,FIONA-22,TC,port,False,False,Antigua and Barbuda,ATG,Port of Saint John's,17,port1221
+22/09/2022,28/09/2022,False,6,Tropical cyclone,False,RED,1000922,NORU-22,TC,port,False,False,Philippines,PHL,Manila,1,port694
+22/09/2022,28/09/2022,False,6,Tropical cyclone,False,RED,1000922,NORU-22,TC,port,False,False,Philippines,PHL,Subic Bay,2,port1232
+22/09/2022,28/09/2022,False,6,Tropical cyclone,False,RED,1000922,NORU-22,TC,port,False,False,Vietnam,VNM,Dung Quat,3,port213
+22/09/2022,28/09/2022,False,6,Tropical cyclone,False,RED,1000922,NORU-22,TC,port,False,False,Vietnam,VNM,Da Nang,4,port269
+23/09/2022,02/10/2022,False,8.75,Tropical cyclone,False,RED,1000923,IAN-22,TC,port,False,False,United States,USA,Canaveral Harbor,1,port212
+23/09/2022,02/10/2022,False,8.75,Tropical cyclone,False,RED,1000923,IAN-22,TC,port,False,False,United States,USA,Charleston,2,port231
+23/09/2022,02/10/2022,False,8.75,Tropical cyclone,False,RED,1000923,IAN-22,TC,port,False,False,United States,USA,Jacksonville,3,port513
+23/09/2022,02/10/2022,False,8.75,Tropical cyclone,False,RED,1000923,IAN-22,TC,port,False,False,United States,USA,Port Manatee,4,port967
+23/09/2022,02/10/2022,False,8.75,Tropical cyclone,False,RED,1000923,IAN-22,TC,port,False,False,United States,USA,Tampa Port,5,port1259
+23/09/2022,02/10/2022,False,8.75,Tropical cyclone,False,RED,1000923,IAN-22,TC,port,False,False,United States,USA,"Wilmington, NC",6,port1399
+23/09/2022,02/10/2022,False,8.75,Tropical cyclone,False,RED,1000923,IAN-22,TC,port,False,False,Cuba,CUB,La Habana,7,port86
+23/09/2022,02/10/2022,False,8.75,Tropical cyclone,False,RED,1000923,IAN-22,TC,port,False,False,Cuba,CUB,Mariel,8,port704
+20/10/2022,24/10/2022,False,4,Tropical cyclone,False,RED,1000940,ROSLYN-22,TC,,False,False,,,,1,
+10/09/2022,26/10/2022,False,46,Flood,True,RED,1101659,Flood in Nigeria,FL,port,False,False,Nigeria,NGA,Calabar,1,port205
+10/09/2022,26/10/2022,False,46,Flood,True,RED,1101659,Flood in Nigeria,FL,port,False,False,Nigeria,NGA,Koko,2,port587
+10/09/2022,26/10/2022,False,46,Flood,True,RED,1101659,Flood in Nigeria,FL,port,False,False,Nigeria,NGA,Sapele,3,port1165
+10/09/2022,26/10/2022,False,46,Flood,True,RED,1101659,Flood in Nigeria,FL,port,False,False,Nigeria,NGA,Warri,4,port1383
+21/11/2022,21/11/2022,False,0,Earthquake,False,RED,1347183,Earthquake in Indonesia,EQ,port,False,False,Indonesia,IDN,Tanjung Priok,1,port514
+21/11/2022,21/11/2022,False,0,Earthquake,False,RED,1347183,Earthquake in Indonesia,EQ,port,False,False,Indonesia,IDN,PelabuhanRatuCoalPowerPlant,2,port894
+06/02/2023,06/02/2023,False,0,Earthquake,False,RED,1357560,Earthquake in Türkiye,EQ,,False,False,,,,1,
+06/02/2023,06/02/2023,False,0,Earthquake,False,RED,1357372,Earthquake in Türkiye,EQ,port,False,False,Türkiye,TUR,Delta Terminal,1,port286
+06/02/2023,06/02/2023,False,0,Earthquake,False,RED,1357372,Earthquake in Türkiye,EQ,port,False,False,Türkiye,TUR,Iskenderun,2,port503
+06/02/2023,06/02/2023,False,0,Earthquake,False,RED,1357372,Earthquake in Türkiye,EQ,port,False,False,Türkiye,TUR,Toros Gubre,3,port1313
+06/02/2023,06/02/2023,False,0,Earthquake,False,RED,1357372,Earthquake in Türkiye,EQ,port,False,False,Türkiye,TUR,Yakacik,4,port1406
+02/02/2023,15/02/2023,False,13,Other natural,False,RED,1012119,Forest fires in Chile,WF,,False,False,,,,1,
+27/02/2023,03/03/2023,False,4.25,Tropical cyclone,False,RED,1000965,JUDY-23,TC,port,False,False,Vanuatu,VUT,Port Vila,1,port980
+01/03/2023,05/03/2023,False,3.75,Tropical cyclone,False,RED,1000966,KEVIN-23,TC,port,False,False,Vanuatu,VUT,Luganville,1,port669
+01/03/2023,05/03/2023,False,3.75,Tropical cyclone,False,RED,1000966,KEVIN-23,TC,port,False,False,Vanuatu,VUT,Port Vila,2,port980
+06/02/2023,12/03/2023,False,33.75,Tropical cyclone,True,RED,1000961,FREDDY-23,TC,,False,False,,,,1,
+18/03/2023,18/03/2023,False,0,Earthquake,False,RED,1365556,Earthquake in Ecuador,EQ,port,False,False,Ecuador,ECU,Guayaquil,1,port426
+18/03/2023,18/03/2023,False,0,Earthquake,False,RED,1365556,Earthquake in Ecuador,EQ,port,False,False,Ecuador,ECU,Puerto Bolivar,2,port1028
+11/05/2023,14/05/2023,False,3.5,Tropical cyclone,False,RED,1000970,MOCHA-23,TC,port,False,False,Myanmar,MMR,Kyaukpyu,1,port961
+13/05/2023,15/05/2023,False,2,Flood,False,RED,1102000,"Flood in Bangladesh, India, Myanmar",FL,,False,False,,,,1,
+20/05/2023,03/06/2023,False,14,Tropical cyclone,False,RED,1000972,MAWAR-23,TC,port,False,False,Guam,GUM,Apra Harbor,1,port61
+20/05/2023,03/06/2023,False,14,Tropical cyclone,False,RED,1000972,MAWAR-23,TC,port,False,False,Northern Mariana Islands,MNP,Rota,2,port1113
+21/07/2023,28/07/2023,False,6.75,Tropical cyclone,False,RED,1000985,DOKSURI-23,TC,port,False,False,China,CHN,Fuzhou,1,port370
+21/07/2023,28/07/2023,False,6.75,Tropical cyclone,False,RED,1000985,DOKSURI-23,TC,port,False,False,China,CHN,Quanzhou,2,port1074
+21/07/2023,28/07/2023,False,6.75,Tropical cyclone,False,RED,1000985,DOKSURI-23,TC,port,False,False,China,CHN,Shijing Longxiang,3,port1192
+21/07/2023,28/07/2023,False,6.75,Tropical cyclone,False,RED,1000985,DOKSURI-23,TC,port,False,False,China,CHN,Xiamen,4,port1404
+21/07/2023,28/07/2023,False,6.75,Tropical cyclone,False,RED,1000985,DOKSURI-23,TC,port,False,False,China,CHN,Xiuyu,5,port1405
+21/07/2023,28/07/2023,False,6.75,Tropical cyclone,False,RED,1000985,DOKSURI-23,TC,port,False,False,Taiwan Province of China,TWN,Kaohsiung,6,port541
+23/08/2023,03/09/2023,False,10.75,Tropical cyclone,False,RED,1000999,SAOLA-23,TC,port,False,False,China,CHN,Guangdong Yangjiang Port,1,port423
+23/08/2023,03/09/2023,False,10.75,Tropical cyclone,False,RED,1000999,SAOLA-23,TC,port,False,False,China,CHN,Guangzhou (Nansha),2,port425
+23/08/2023,03/09/2023,False,10.75,Tropical cyclone,False,RED,1000999,SAOLA-23,TC,port,False,False,China,CHN,Haifeng power,3,port436
+23/08/2023,03/09/2023,False,10.75,Tropical cyclone,False,RED,1000999,SAOLA-23,TC,port,False,False,China,CHN,Huizhou,4,port484
+23/08/2023,03/09/2023,False,10.75,Tropical cyclone,False,RED,1000999,SAOLA-23,TC,port,False,False,China,CHN,Shekou (Shenzhen),5,port1189
+23/08/2023,03/09/2023,False,10.75,Tropical cyclone,False,RED,1000999,SAOLA-23,TC,port,False,False,China,CHN,Shui Dong,6,port1196
+23/08/2023,03/09/2023,False,10.75,Tropical cyclone,False,RED,1000999,SAOLA-23,TC,port,False,False,China,CHN,Yantian,7,port1414
+23/08/2023,03/09/2023,False,10.75,Tropical cyclone,False,RED,1000999,SAOLA-23,TC,port,True,False,Hong Kong SAR,HKG,Hong Kong,8,port474
+23/08/2023,03/09/2023,False,10.75,Tropical cyclone,False,RED,1000999,SAOLA-23,TC,port,False,False,Macao SAR,MAC,Macau,9,port674
+28/08/2023,04/09/2023,False,7.25,Tropical cyclone,False,RED,1001002,HAIKUI-23,TC,port,False,False,China,CHN,Shijing Longxiang,1,port1192
+28/08/2023,04/09/2023,False,7.25,Tropical cyclone,False,RED,1001002,HAIKUI-23,TC,port,False,False,China,CHN,Xiamen,2,port1404
+28/08/2023,04/09/2023,False,7.25,Tropical cyclone,False,RED,1001002,HAIKUI-23,TC,port,False,False,Taiwan Province of China,TWN,Kaohsiung,3,port541
+28/08/2023,04/09/2023,False,7.25,Tropical cyclone,False,RED,1001002,HAIKUI-23,TC,port,False,False,Taiwan Province of China,TWN,Mailiao,4,port681
+08/09/2023,08/09/2023,False,0,Earthquake,False,RED,1390643,Earthquake in Morocco,EQ,,False,False,,,,1,
+15/10/2023,15/10/2023,False,0,Earthquake,False,RED,1396085,Earthquake in Afghanistan,EQ,,False,False,,,,1,
+03/10/2023,11/10/2023,False,8,Tropical cyclone,False,RED,1001019,LIDIA-23,TC,,False,False,,,,1,
+11/10/2023,11/10/2023,False,0,Earthquake,False,RED,1395488,Earthquake in Afghanistan,EQ,,False,False,,,,1,
+07/10/2023,07/10/2023,False,0,Earthquake,False,RED,1394961,Earthquake in Afghanistan,EQ,,False,False,,,,1,
+07/10/2023,07/10/2023,False,0,Earthquake,False,RED,1394958,Earthquake in Afghanistan,EQ,,False,False,,,,1,
+07/10/2023,07/10/2023,False,0,Earthquake,False,RED,1394952,Earthquake in Afghanistan,EQ,,False,False,,,,1,
+08/09/2023,14/09/2023,False,5.958333333,Flood,False,RED,1102204,Flood in Libya,FL,,False,False,,,,1,
+21/10/2023,26/10/2023,False,4.25,Tropical cyclone,False,RED,1001027,LOLA-23,TC,port,False,False,Vanuatu,VUT,Luganville,1,port669
+22/10/2023,25/10/2023,False,3.25,Tropical cyclone,False,RED,1001028,OTIS-23,TC,port,False,False,Mexico,MEX,Acapulco,1,port7
+23/10/2023,24/10/2023,False,1.5,Tropical cyclone,False,RED,1001029,HAMOON-23,TC,port,False,False,Bangladesh,BGD,Chittagong,1,port241
+17/10/2023,23/10/2023,False,5.75,Tropical cyclone,False,RED,1001024,NORMA-23,TC,port,False,False,Mexico,MEX,Pichilingue,1,port905
+17/10/2023,23/10/2023,False,5.75,Tropical cyclone,False,RED,1001024,NORMA-23,TC,port,False,False,Mexico,MEX,Topolobampo,2,port1310
+29/09/2023,10/10/2023,False,10.5,Tropical cyclone,False,RED,1001018,KOINU-23,TC,port,False,False,Taiwan Province of China,TWN,Hualien,1,port482
+29/09/2023,10/10/2023,False,10.5,Tropical cyclone,False,RED,1001018,KOINU-23,TC,port,False,False,Taiwan Province of China,TWN,Kaohsiung,2,port541
+29/09/2023,10/10/2023,False,10.5,Tropical cyclone,False,RED,1001018,KOINU-23,TC,port,False,False,Taiwan Province of China,TWN,Mailiao,3,port681
+29/09/2023,10/10/2023,False,10.5,Tropical cyclone,False,RED,1001018,KOINU-23,TC,port,True,False,Hong Kong SAR,HKG,Hong Kong,4,port474
+29/09/2023,10/10/2023,False,10.5,Tropical cyclone,False,RED,1001018,KOINU-23,TC,port,False,False,Macao SAR,MAC,Macau,5,port674
+18/12/2023,18/12/2023,False,0,Earthquake,False,RED,1406601,Earthquake in China,EQ,,False,False,,,,1,
+16/12/2023,,True,1077,Geopolitical / other,True,RED,1000000,RED SEA TENSIONS,OT,chokepoint,False,False,,,,1,chokepoint4
+16/12/2023,,True,1077,Geopolitical / other,True,RED,1000000,RED SEA TENSIONS,OT,chokepoint,False,False,,,,2,chokepoint1
+16/12/2023,,True,1077,Geopolitical / other,True,RED,1000000,RED SEA TENSIONS,OT,chokepoint,False,False,,,,3,chokepoint7
+03/11/2023,05/08/2024,False,276.166666667,Geopolitical / other,True,RED,1000001,RESTRICTIONS PANAMA CANAL,OT,chokepoint,False,False,,,,1,chokepoint2
+26/03/2024,12/06/2024,False,78.166666667,Geopolitical / other,True,RED,10000002,COLLAPSE FRANCIS SCOTT KEY BRIDGE,OT,port,False,False,United States,USA,Baltimore,1,port103
+28/06/2024,09/07/2024,False,10.5,Tropical cyclone,False,RED,1001067,BERYL-24,TC,port,False,False,United States,USA,Freeport (US-FL),1,port358
+28/06/2024,09/07/2024,False,10.5,Tropical cyclone,False,RED,1001067,BERYL-24,TC,port,False,False,United States,USA,Galveston,2,port373
+28/06/2024,09/07/2024,False,10.5,Tropical cyclone,False,RED,1001067,BERYL-24,TC,port,False,False,United States,USA,Houston (US-TX),3,port481
+28/06/2024,09/07/2024,False,10.5,Tropical cyclone,False,RED,1001067,BERYL-24,TC,port,False,False,United States,USA,Port Lavaca,4,port963
+28/06/2024,09/07/2024,False,10.5,Tropical cyclone,False,RED,1001067,BERYL-24,TC,port,False,False,United States,USA,Texas City,5,port1285
+28/06/2024,09/07/2024,False,10.5,Tropical cyclone,False,RED,1001067,BERYL-24,TC,port,False,False,Mexico,MEX,Progreso,6,port1023
+28/06/2024,09/07/2024,False,10.5,Tropical cyclone,False,RED,1001067,BERYL-24,TC,port,False,False,Mexico,MEX,San Miguel De Cozumel,7,port1144
+28/06/2024,09/07/2024,False,10.5,Tropical cyclone,False,RED,1001067,BERYL-24,TC,port,False,False,St.  Vincent and the Grenadines,VCT,Kingstown,8,port574
+28/06/2024,09/07/2024,False,10.5,Tropical cyclone,False,RED,1001067,BERYL-24,TC,port,False,False,Jamaica,JAM,Falmouth,9,port336
+28/06/2024,09/07/2024,False,10.5,Tropical cyclone,False,RED,1001067,BERYL-24,TC,port,False,False,Jamaica,JAM,Kingston,10,port572
+28/06/2024,09/07/2024,False,10.5,Tropical cyclone,False,RED,1001067,BERYL-24,TC,port,False,False,Jamaica,JAM,Montego Bay,11,port763
+28/06/2024,09/07/2024,False,10.5,Tropical cyclone,False,RED,1001067,BERYL-24,TC,port,False,False,Jamaica,JAM,Ocho Rios,12,port840
+28/06/2024,09/07/2024,False,10.5,Tropical cyclone,False,RED,1001067,BERYL-24,TC,port,False,False,Jamaica,JAM,Port Esquivel,13,port949
+28/06/2024,09/07/2024,False,10.5,Tropical cyclone,False,RED,1001067,BERYL-24,TC,port,False,False,Jamaica,JAM,Rio Bueno,14,port1102
+28/06/2024,09/07/2024,False,10.5,Tropical cyclone,False,RED,1001067,BERYL-24,TC,port,False,False,Cayman Islands,CYM,Georgetown,15,port389
+28/06/2024,09/07/2024,False,10.5,Tropical cyclone,False,RED,1001067,BERYL-24,TC,port,False,False,Grenada,GRD,Saint George's,16,port1223
+19/07/2024,25/07/2024,False,5.75,Tropical cyclone,False,RED,1001072,GAEMI-24,TC,port,False,False,China,CHN,Fuzhou,1,port370
+19/07/2024,25/07/2024,False,5.75,Tropical cyclone,False,RED,1001072,GAEMI-24,TC,port,False,False,China,CHN,Quanzhou,2,port1074
+19/07/2024,25/07/2024,False,5.75,Tropical cyclone,False,RED,1001072,GAEMI-24,TC,port,False,False,China,CHN,Shijing Longxiang,3,port1192
+19/07/2024,25/07/2024,False,5.75,Tropical cyclone,False,RED,1001072,GAEMI-24,TC,port,False,False,China,CHN,Xiagong,4,port1403
+19/07/2024,25/07/2024,False,5.75,Tropical cyclone,False,RED,1001072,GAEMI-24,TC,port,False,False,China,CHN,Xiuyu,5,port1405
+19/07/2024,25/07/2024,False,5.75,Tropical cyclone,False,RED,1001072,GAEMI-24,TC,port,False,False,Taiwan Province of China,TWN,Keelung,6,port238
+19/07/2024,25/07/2024,False,5.75,Tropical cyclone,False,RED,1001072,GAEMI-24,TC,port,False,False,Taiwan Province of China,TWN,Hualien,7,port482
+19/07/2024,25/07/2024,False,5.75,Tropical cyclone,False,RED,1001072,GAEMI-24,TC,port,False,False,Taiwan Province of China,TWN,Kaohsiung,8,port541
+19/07/2024,25/07/2024,False,5.75,Tropical cyclone,False,RED,1001072,GAEMI-24,TC,port,False,False,Taiwan Province of China,TWN,Mailiao,9,port681
+19/07/2024,25/07/2024,False,5.75,Tropical cyclone,False,RED,1001072,GAEMI-24,TC,port,False,False,Taiwan Province of China,TWN,Taichung,10,port1252
+19/07/2024,25/07/2024,False,5.75,Tropical cyclone,False,RED,1001072,GAEMI-24,TC,port,False,False,Taiwan Province of China,TWN,Taipei,11,port1261
+12/08/2024,18/08/2024,False,5.75,Tropical cyclone,False,RED,1001082,AMPIL-24,TC,,False,False,,,,1,
+11/08/2024,13/08/2024,False,2,Other natural,False,RED,1021078,Forest fires in Greece,WF,,False,False,,,,1,
+23/09/2024,27/09/2024,False,4.25,Tropical cyclone,False,RED,1001101,HELENE-24,TC,port,False,False,United States,USA,Panama City,1,port879
+23/09/2024,27/09/2024,False,4.25,Tropical cyclone,False,RED,1001101,HELENE-24,TC,port,False,False,Mexico,MEX,San Miguel De Cozumel,2,port1144
+01/09/2024,07/09/2024,False,5.75,Tropical cyclone,False,RED,1001090,YAGI-24,TC,port,False,False,China,CHN,Basuo,1,port123
+01/09/2024,07/09/2024,False,5.75,Tropical cyclone,False,RED,1001090,YAGI-24,TC,port,False,False,China,CHN,Beihai,2,port136
+01/09/2024,07/09/2024,False,5.75,Tropical cyclone,False,RED,1001090,YAGI-24,TC,port,False,False,China,CHN,Chiwan,3,port242
+01/09/2024,07/09/2024,False,5.75,Tropical cyclone,False,RED,1001090,YAGI-24,TC,port,False,False,China,CHN,Fangcheng,4,port339
+01/09/2024,07/09/2024,False,5.75,Tropical cyclone,False,RED,1001090,YAGI-24,TC,port,False,False,China,CHN,Guangxi Beibu Gulf Port,5,port424
+01/09/2024,07/09/2024,False,5.75,Tropical cyclone,False,RED,1001090,YAGI-24,TC,port,False,False,China,CHN,Haikou,6,port437
+01/09/2024,07/09/2024,False,5.75,Tropical cyclone,False,RED,1001090,YAGI-24,TC,port,False,False,China,CHN,Qinzhou,7,port1071
+01/09/2024,07/09/2024,False,5.75,Tropical cyclone,False,RED,1001090,YAGI-24,TC,port,False,False,China,CHN,Shui Dong,8,port1196
+01/09/2024,07/09/2024,False,5.75,Tropical cyclone,False,RED,1001090,YAGI-24,TC,port,False,False,China,CHN,Yangpu,9,port1409
+01/09/2024,07/09/2024,False,5.75,Tropical cyclone,False,RED,1001090,YAGI-24,TC,port,False,False,China,CHN,Zhanjiang,10,port1426
+01/09/2024,07/09/2024,False,5.75,Tropical cyclone,False,RED,1001090,YAGI-24,TC,port,False,False,Vietnam,VNM,Hai Phong,11,port434
+01/09/2024,07/09/2024,False,5.75,Tropical cyclone,False,RED,1001090,YAGI-24,TC,port,False,False,Vietnam,VNM,Hon Gai,12,port473
+01/10/2024,02/10/2024,False,1.916666667,Geopolitical / other,False,RED,10000003,US PORTS STRIKE,OT,port,False,False,United States,USA,New Orleans,1,port812
+01/10/2024,02/10/2024,False,1.916666667,Geopolitical / other,False,RED,10000003,US PORTS STRIKE,OT,port,True,False,United States,USA,New York-New Jersey,2,port815
+01/10/2024,02/10/2024,False,1.916666667,Geopolitical / other,False,RED,10000003,US PORTS STRIKE,OT,port,False,False,United States,USA,Norfolk,3,port826
+01/10/2024,02/10/2024,False,1.916666667,Geopolitical / other,False,RED,10000003,US PORTS STRIKE,OT,port,False,False,United States,USA,Baltimore,4,port103
+01/10/2024,02/10/2024,False,1.916666667,Geopolitical / other,False,RED,10000003,US PORTS STRIKE,OT,port,False,False,United States,USA,Philadelphia,5,port901
+01/10/2024,02/10/2024,False,1.916666667,Geopolitical / other,False,RED,10000003,US PORTS STRIKE,OT,port,False,False,United States,USA,Boston,6,port159
+01/10/2024,02/10/2024,False,1.916666667,Geopolitical / other,False,RED,10000003,US PORTS STRIKE,OT,port,False,False,United States,USA,Jacksonville,7,port513
+01/10/2024,02/10/2024,False,1.916666667,Geopolitical / other,False,RED,10000003,US PORTS STRIKE,OT,port,False,False,United States,USA,Miami,8,port736
+01/10/2024,02/10/2024,False,1.916666667,Geopolitical / other,False,RED,10000003,US PORTS STRIKE,OT,port,False,False,United States,USA,Mobile,9,port754
+01/10/2024,02/10/2024,False,1.916666667,Geopolitical / other,False,RED,10000003,US PORTS STRIKE,OT,port,False,False,United States,USA,Savannah,10,port1170
+01/10/2024,02/10/2024,False,1.916666667,Geopolitical / other,False,RED,10000003,US PORTS STRIKE,OT,port,False,False,United States,USA,Tampa Port,11,port1259
+01/10/2024,02/10/2024,False,1.916666667,Geopolitical / other,False,RED,10000003,US PORTS STRIKE,OT,port,False,False,United States,USA,"Wilmington, DE",12,port1398
+01/10/2024,02/10/2024,False,1.916666667,Geopolitical / other,False,RED,10000003,US PORTS STRIKE,OT,port,False,False,United States,USA,Charleston,13,port231
+01/10/2024,02/10/2024,False,1.916666667,Geopolitical / other,False,RED,10000003,US PORTS STRIKE,OT,port,False,False,United States,USA,Houston (US-TX),14,port481
+01/10/2024,02/10/2024,False,1.916666667,Geopolitical / other,False,RED,10000003,US PORTS STRIKE,OT,port,False,False,Canada,CAN,Montreal,15,port766
+01/10/2024,02/10/2024,False,1.916666667,Geopolitical / other,False,RED,10000003,US PORTS STRIKE,OT,port,False,False,United States,USA,Port of Virginia,16,port2066
+01/10/2024,02/10/2024,False,1.916666667,Geopolitical / other,False,RED,10000003,US PORTS STRIKE,OT,port,False,False,United States,USA,Port Everglades,17,port951
+05/10/2024,09/10/2024,False,3.75,Tropical cyclone,False,RED,1001111,MILTON-24,TC,port,False,False,United States,USA,Canaveral Harbor,1,port212
+05/10/2024,09/10/2024,False,3.75,Tropical cyclone,False,RED,1001111,MILTON-24,TC,port,False,False,United States,USA,Palm Beach,2,port876
+05/10/2024,09/10/2024,False,3.75,Tropical cyclone,False,RED,1001111,MILTON-24,TC,port,False,False,United States,USA,Port Manatee,3,port967
+05/10/2024,09/10/2024,False,3.75,Tropical cyclone,False,RED,1001111,MILTON-24,TC,port,False,False,United States,USA,Tampa Port,4,port1259
+05/10/2024,09/10/2024,False,3.75,Tropical cyclone,False,RED,1001111,MILTON-24,TC,port,False,False,Mexico,MEX,Progreso,5,port1023
+09/11/2024,19/11/2024,False,10.5,Tropical cyclone,False,RED,1001124,MAN-YI-24,TC,,False,False,,,,1,
+11/11/2024,16/11/2024,False,5.25,Tropical cyclone,False,RED,1001126,USAGI-24,TC,,False,False,,,,1,
+03/11/2024,12/11/2024,False,9.25,Tropical cyclone,False,RED,1001121,YINXING-24,TC,,False,False,,,,1,
+25/10/2024,01/11/2024,False,7.75,Tropical cyclone,False,RED,1001118,KONG-REY-24,TC,port,False,False,Taiwan Province of China,TWN,Keelung,1,port238
+25/10/2024,01/11/2024,False,7.75,Tropical cyclone,False,RED,1001118,KONG-REY-24,TC,port,False,False,China,CHN,Ningbo,2,port824
+25/10/2024,01/11/2024,False,7.75,Tropical cyclone,False,RED,1001118,KONG-REY-24,TC,port,False,False,Taiwan Province of China,TWN,Mailiao,3,port681
+25/10/2024,01/11/2024,False,7.75,Tropical cyclone,False,RED,1001118,KONG-REY-24,TC,port,False,False,Taiwan Province of China,TWN,Suao,4,port2230
+25/10/2024,01/11/2024,False,7.75,Tropical cyclone,False,RED,1001118,KONG-REY-24,TC,port,False,False,China,CHN,Wenzhou,5,port1390
+25/10/2024,01/11/2024,False,7.75,Tropical cyclone,False,RED,1001118,KONG-REY-24,TC,port,False,False,Taiwan Province of China,TWN,Anping,6,port2229
+25/10/2024,01/11/2024,False,7.75,Tropical cyclone,False,RED,1001118,KONG-REY-24,TC,port,False,False,Taiwan Province of China,TWN,Kaohsiung,7,port541
+25/10/2024,01/11/2024,False,7.75,Tropical cyclone,False,RED,1001118,KONG-REY-24,TC,port,False,False,China,CHN,Quanzhou,8,port1074
+25/10/2024,01/11/2024,False,7.75,Tropical cyclone,False,RED,1001118,KONG-REY-24,TC,port,False,False,China,CHN,Haimen,9,port438
+25/10/2024,01/11/2024,False,7.75,Tropical cyclone,False,RED,1001118,KONG-REY-24,TC,port,False,False,Taiwan Province of China,TWN,Hualien,10,port482
+25/10/2024,01/11/2024,False,7.75,Tropical cyclone,False,RED,1001118,KONG-REY-24,TC,port,False,False,China,CHN,Xiuyu,11,port1405
+25/10/2024,01/11/2024,False,7.75,Tropical cyclone,False,RED,1001118,KONG-REY-24,TC,port,False,False,Taiwan Province of China,TWN,Taipei,12,port1261
+25/10/2024,01/11/2024,False,7.75,Tropical cyclone,False,RED,1001118,KONG-REY-24,TC,port,False,False,China,CHN,Shijing Longxiang,13,port1192
+25/10/2024,01/11/2024,False,7.75,Tropical cyclone,False,RED,1001118,KONG-REY-24,TC,port,False,False,China,CHN,Fuzhou,14,port370
+25/10/2024,01/11/2024,False,7.75,Tropical cyclone,False,RED,1001118,KONG-REY-24,TC,port,False,False,Taiwan Province of China,TWN,Taichung,15,port1252
+25/10/2024,01/11/2024,False,7.75,Tropical cyclone,False,RED,1001118,KONG-REY-24,TC,port,False,False,China,CHN,Xiamen,16,port1404
+25/10/2024,01/11/2024,False,7.75,Tropical cyclone,False,RED,1001118,KONG-REY-24,TC,port,False,False,China,CHN,Xiagong,17,port1403
+20/10/2024,26/10/2024,False,6,Flood,False,RED,1102974,Flood in India,FL,port,False,False,India,IND,Paradip,1,port883
+20/10/2024,26/10/2024,False,6,Flood,False,RED,1102974,Flood in India,FL,port,False,False,India,IND,Haldia,2,port442
+20/10/2024,26/10/2024,False,6,Flood,False,RED,1102974,Flood in India,FL,port,False,False,India,IND,Kolkata (Syama Prasad Mookerje Port),3,port207
+20/10/2024,26/10/2024,False,6,Flood,False,RED,1102974,Flood in India,FL,port,False,False,India,IND,Dhamra Port,4,port290
+23/10/2024,25/10/2024,False,1.75,Tropical cyclone,False,RED,1001117,DANA-24,TC,port,False,False,India,IND,Paradip,1,port883
+23/10/2024,25/10/2024,False,1.75,Tropical cyclone,False,RED,1001117,DANA-24,TC,port,False,False,India,IND,Dhamra Port,2,port290
+28/03/2025,28/03/2025,False,0,Earthquake,False,RED,1474479,Earthquake in Myanmar,EQ,,False,False,,,,1,
+28/03/2025,28/03/2025,False,0,Earthquake,False,RED,1474477,Earthquake in Myanmar,EQ,,False,False,,,,1,
+07/01/2025,07/01/2025,False,0,Earthquake,False,RED,1461014,Earthquake in China,EQ,,False,False,,,,1,
+08/03/2025,16/03/2025,False,7.25,Tropical cyclone,False,RED,1001154,JUDE-25,TC,port,False,False,Madagascar,MDG,Tulear (Toliara),1,port1307
+08/03/2025,16/03/2025,False,7.25,Tropical cyclone,False,RED,1001154,JUDE-25,TC,port,False,False,Mozambique,MOZ,Nacala,2,port784
+08/03/2025,16/03/2025,False,7.25,Tropical cyclone,False,RED,1001154,JUDE-25,TC,port,False,False,Madagascar,MDG,Ehoala,3,port340
+25/02/2025,02/03/2025,False,5,Tropical cyclone,False,RED,1001151,GARANCE-25,TC,port,False,False,Réunion,REU,Port Est,1,port950
+17/12/2024,17/12/2024,False,0,Earthquake,False,RED,1458084,Earthquake in Vanuatu,EQ,port,False,False,Vanuatu,VUT,Port Vila,1,port980
+09/12/2024,16/12/2024,False,6.75,Tropical cyclone,False,RED,1001131,CHIDO-25,TC,port,False,False,Mayotte,MYT,Port de Longoni,1,port982
+09/12/2024,16/12/2024,False,6.75,Tropical cyclone,False,RED,1001131,CHIDO-25,TC,port,False,False,Mozambique,MOZ,Pemba,2,port896
+16/08/2025,16/08/2025,False,0,Earthquake,False,RED,1496100,Earthquake in Indonesia,EQ,,False,False,,,,1,
+22/08/2025,25/08/2025,False,3,Tropical cyclone,False,RED,1001199,KAJIKI-25,TC,port,False,False,Vietnam,VNM,Nghe Tinh,1,port819
+22/08/2025,25/08/2025,False,3,Tropical cyclone,False,RED,1001199,KAJIKI-25,TC,port,False,False,China,CHN,Basuo,2,port123
+22/08/2025,25/08/2025,False,3,Tropical cyclone,False,RED,1001199,KAJIKI-25,TC,port,False,False,Vietnam,VNM,Nghi Son,3,port2405
+31/08/2025,31/08/2025,False,0,Earthquake,False,RED,1498339,Earthquake in Afghanistan,EQ,,False,False,,,,1,
+04/09/2025,04/09/2025,False,0,Earthquake,False,RED,1498907,Earthquake in Afghanistan,EQ,,False,False,,,,1,
+23/09/2025,28/09/2025,False,5.25,Tropical cyclone,False,RED,1001214,BUALOI-25,TC,port,False,False,Vietnam,VNM,Da Nang,1,port269
+23/09/2025,28/09/2025,False,5.25,Tropical cyclone,False,RED,1001214,BUALOI-25,TC,port,False,False,Vietnam,VNM,Nghe Tinh,2,port819
+23/09/2025,28/09/2025,False,5.25,Tropical cyclone,False,RED,1001214,BUALOI-25,TC,port,False,False,Vietnam,VNM,Nghi Son,3,port2405
+23/09/2025,25/09/2025,False,2,Flood,False,RED,1103514,Flood in China,FL,port,True,False,Hong Kong SAR,HKG,Hong Kong,1,port474
+18/09/2025,24/09/2025,False,6,Tropical cyclone,False,RED,1001211,RAGASA-25,TC,port,False,False,China,CHN,Dongguan,1,port2019
+18/09/2025,24/09/2025,False,6,Tropical cyclone,False,RED,1001211,RAGASA-25,TC,port,False,False,China,CHN,Haifeng power,2,port436
+18/09/2025,24/09/2025,False,6,Tropical cyclone,False,RED,1001211,RAGASA-25,TC,port,False,False,China,CHN,Fangcheng,3,port339
+18/09/2025,24/09/2025,False,6,Tropical cyclone,False,RED,1001211,RAGASA-25,TC,port,False,False,China,CHN,Mawan,4,port2028
+18/09/2025,24/09/2025,False,6,Tropical cyclone,False,RED,1001211,RAGASA-25,TC,port,False,False,China,CHN,Beihai,5,port136
+18/09/2025,24/09/2025,False,6,Tropical cyclone,False,RED,1001211,RAGASA-25,TC,port,False,False,China,CHN,Qinzhou,6,port1071
+18/09/2025,24/09/2025,False,6,Tropical cyclone,False,RED,1001211,RAGASA-25,TC,port,False,False,China,CHN,Yantian,7,port1414
+18/09/2025,24/09/2025,False,6,Tropical cyclone,False,RED,1001211,RAGASA-25,TC,port,False,False,China,CHN,Zhuhai,8,port2112
+18/09/2025,24/09/2025,False,6,Tropical cyclone,False,RED,1001211,RAGASA-25,TC,port,False,False,China,CHN,Huizhou,9,port484
+18/09/2025,24/09/2025,False,6,Tropical cyclone,False,RED,1001211,RAGASA-25,TC,port,False,False,China,CHN,Shekou (Shenzhen),10,port1189
+18/09/2025,24/09/2025,False,6,Tropical cyclone,False,RED,1001211,RAGASA-25,TC,port,False,False,China,CHN,Shui Dong,11,port1196
+18/09/2025,24/09/2025,False,6,Tropical cyclone,False,RED,1001211,RAGASA-25,TC,port,False,False,China,CHN,Dachan Bay,12,port2029
+18/09/2025,24/09/2025,False,6,Tropical cyclone,False,RED,1001211,RAGASA-25,TC,port,False,False,China,CHN,Zhongshan,13,port2287
+18/09/2025,24/09/2025,False,6,Tropical cyclone,False,RED,1001211,RAGASA-25,TC,port,False,False,China,CHN,Guangxi Beibu Gulf Port,14,port424
+18/09/2025,24/09/2025,False,6,Tropical cyclone,False,RED,1001211,RAGASA-25,TC,port,False,False,Macao SAR,MAC,Macau,15,port674
+18/09/2025,24/09/2025,False,6,Tropical cyclone,False,RED,1001211,RAGASA-25,TC,port,True,False,Hong Kong SAR,HKG,Hong Kong,16,port474
+18/09/2025,24/09/2025,False,6,Tropical cyclone,False,RED,1001211,RAGASA-25,TC,port,False,False,China,CHN,Guangdong Yangjiang Port,17,port423
+18/09/2025,24/09/2025,False,6,Tropical cyclone,False,RED,1001211,RAGASA-25,TC,port,False,False,China,CHN,Guangdong Dapeng LNG Terminal,18,port2383
+18/09/2025,24/09/2025,False,6,Tropical cyclone,False,RED,1001211,RAGASA-25,TC,port,False,False,China,CHN,Zhanjiang,19,port1426
+18/09/2025,24/09/2025,False,6,Tropical cyclone,False,RED,1001211,RAGASA-25,TC,port,False,False,China,CHN,Qianhai Bay,20,port2030
+01/10/2025,05/10/2025,False,4.5,Tropical cyclone,False,RED,1001219,MATMO-25,TC,port,False,False,China,CHN,Haikou,1,port437
+01/10/2025,05/10/2025,False,4.5,Tropical cyclone,False,RED,1001219,MATMO-25,TC,port,False,False,China,CHN,Fangcheng,2,port339
+01/10/2025,05/10/2025,False,4.5,Tropical cyclone,False,RED,1001219,MATMO-25,TC,port,False,False,China,CHN,Beihai,3,port136
+01/10/2025,05/10/2025,False,4.5,Tropical cyclone,False,RED,1001219,MATMO-25,TC,port,False,False,China,CHN,Qinzhou,4,port1071
+01/10/2025,05/10/2025,False,4.5,Tropical cyclone,False,RED,1001219,MATMO-25,TC,port,False,False,China,CHN,Shui Dong,5,port1196
+01/10/2025,05/10/2025,False,4.5,Tropical cyclone,False,RED,1001219,MATMO-25,TC,port,False,False,China,CHN,Guangxi Beibu Gulf Port,6,port424
+01/10/2025,05/10/2025,False,4.5,Tropical cyclone,False,RED,1001219,MATMO-25,TC,port,False,False,China,CHN,Chiwan,7,port242
+01/10/2025,05/10/2025,False,4.5,Tropical cyclone,False,RED,1001219,MATMO-25,TC,port,False,False,China,CHN,Zhanjiang,8,port1426
+30/09/2025,30/09/2025,False,0,Earthquake,False,ORANGE,1502713,Earthquake in Philippines,EQ,port,False,False,Philippines,PHL,Isabel,1,port2207
+30/09/2025,30/09/2025,False,0,Earthquake,False,ORANGE,1502713,Earthquake in Philippines,EQ,port,False,False,Philippines,PHL,Cebu,2,port224
+30/09/2025,30/09/2025,False,0,Earthquake,False,ORANGE,1502713,Earthquake in Philippines,EQ,port,False,False,Philippines,PHL,Ormoc,3,port858
+21/10/2025,31/10/2025,False,10,Tropical cyclone,False,RED,1001230,MELISSA-25,TC,port,False,False,Canada,CAN,Saint John's,1,port1220
+21/10/2025,31/10/2025,False,10,Tropical cyclone,False,RED,1001230,MELISSA-25,TC,port,False,False,Canada,CAN,Whiffen Head,2,port256
+21/10/2025,31/10/2025,False,10,Tropical cyclone,False,RED,1001230,MELISSA-25,TC,port,False,False,Jamaica,JAM,Rio Bueno,3,port1102
+21/10/2025,31/10/2025,False,10,Tropical cyclone,False,RED,1001230,MELISSA-25,TC,port,False,False,Cuba,CUB,Nuevitas Bay,4,port835
+21/10/2025,31/10/2025,False,10,Tropical cyclone,False,RED,1001230,MELISSA-25,TC,port,False,False,Jamaica,JAM,Port Kaiser,5,port2172
+21/10/2025,31/10/2025,False,10,Tropical cyclone,False,RED,1001230,MELISSA-25,TC,port,False,False,Jamaica,JAM,Falmouth,6,port336
+21/10/2025,31/10/2025,False,10,Tropical cyclone,False,RED,1001230,MELISSA-25,TC,port,False,False,The Bahamas,BHS,Georgetown,7,port388
+21/10/2025,31/10/2025,False,10,Tropical cyclone,False,RED,1001230,MELISSA-25,TC,port,False,False,Jamaica,JAM,Rocky Point,8,port2332
+21/10/2025,31/10/2025,False,10,Tropical cyclone,False,RED,1001230,MELISSA-25,TC,port,False,False,Canada,CAN,Argentia,9,port66
+21/10/2025,31/10/2025,False,10,Tropical cyclone,False,RED,1001230,MELISSA-25,TC,port,False,False,Jamaica,JAM,Port Esquivel,10,port949
+21/10/2025,31/10/2025,False,10,Tropical cyclone,False,RED,1001230,MELISSA-25,TC,port,False,False,Jamaica,JAM,Port Rhoades,11,port2330
+21/10/2025,31/10/2025,False,10,Tropical cyclone,False,RED,1001230,MELISSA-25,TC,port,False,False,Cuba,CUB,Santiago De Cuba,12,port1156
+21/10/2025,31/10/2025,False,10,Tropical cyclone,False,RED,1001230,MELISSA-25,TC,port,False,False,Jamaica,JAM,Ocho Rios,13,port840
+21/10/2025,31/10/2025,False,10,Tropical cyclone,False,RED,1001230,MELISSA-25,TC,port,False,False,Cuba,CUB,Moa,14,port223
+21/10/2025,31/10/2025,False,10,Tropical cyclone,False,RED,1001230,MELISSA-25,TC,port,False,False,Jamaica,JAM,Montego Bay,15,port763
+21/10/2025,31/10/2025,False,10,Tropical cyclone,False,RED,1001230,MELISSA-25,TC,port,False,False,Canada,CAN,Holyrood,16,port2105
+21/10/2025,31/10/2025,False,10,Tropical cyclone,False,RED,1001230,MELISSA-25,TC,port,False,False,Jamaica,JAM,Kingston,17,port572
+02/11/2025,02/11/2025,False,0,Earthquake,False,RED,1508467,Earthquake in Afghanistan,EQ,,False,False,,,,1,
+01/11/2025,06/11/2025,False,5.25,Tropical cyclone,False,RED,1001233,KALMAEGI-25,TC,port,False,False,Philippines,PHL,Isabel,1,port2207
+01/11/2025,06/11/2025,False,5.25,Tropical cyclone,False,RED,1001233,KALMAEGI-25,TC,port,False,False,Vietnam,VNM,Van Phong,2,port2262
+01/11/2025,06/11/2025,False,5.25,Tropical cyclone,False,RED,1001233,KALMAEGI-25,TC,port,False,False,Vietnam,VNM,Quy Nhon,3,port1078
+01/11/2025,06/11/2025,False,5.25,Tropical cyclone,False,RED,1001233,KALMAEGI-25,TC,port,False,False,Philippines,PHL,Cebu,4,port224
+01/11/2025,06/11/2025,False,5.25,Tropical cyclone,False,RED,1001233,KALMAEGI-25,TC,port,False,False,Philippines,PHL,Bacolod,5,port2395
+01/11/2025,06/11/2025,False,5.25,Tropical cyclone,False,RED,1001233,KALMAEGI-25,TC,port,False,False,Philippines,PHL,Iloilo,6,port2055
+01/11/2025,06/11/2025,False,5.25,Tropical cyclone,False,RED,1001233,KALMAEGI-25,TC,port,False,False,Philippines,PHL,Ormoc,7,port858
+04/11/2025,11/11/2025,False,7,Tropical cyclone,False,RED,1001234,FUNG-WONG-25,TC,port,False,False,Philippines,PHL,Pagbilao,1,port2384
+04/11/2025,11/11/2025,False,7,Tropical cyclone,False,RED,1001234,FUNG-WONG-25,TC,port,False,False,Philippines,PHL,Subic Bay,2,port1232
+04/11/2025,11/11/2025,False,7,Tropical cyclone,False,RED,1001234,FUNG-WONG-25,TC,port,False,False,Philippines,PHL,Manila,3,port694
+06/02/2026,18/02/2026,False,12.5,Tropical cyclone,False,RED,1001256,GEZANI-26,TC,,False,False,,,,1,
+01/03/2026,,True,271,Geopolitical / other,True,RED,10000004,HORMUZ-26,OT,chokepoint,False,False,,,,1,chokepoint6
+24/06/2026,24/06/2026,False,0,Earthquake,False,RED,1548377,Earthquake in Venezuela,EQ,port,False,False,Venezuela,VEN,Puerto Cabello,1,port1029
+24/06/2026,24/06/2026,False,0,Earthquake,False,RED,1548377,Earthquake in Venezuela,EQ,port,False,False,Venezuela,VEN,El Palito,2,port320
+24/06/2026,24/06/2026,False,0,Earthquake,False,RED,1548377,Earthquake in Venezuela,EQ,port,False,False,Venezuela,VEN,Catia La Mar,3,port2260
+24/06/2026,24/06/2026,False,0,Earthquake,False,RED,1548377,Earthquake in Venezuela,EQ,port,False,False,Venezuela,VEN,La Guaira,4,port618
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,Japan,JPN,Kinwan,1,port2180
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,Japan,JPN,Henza Island,2,port2173
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,China,CHN,Zhapu,3,port1427
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,China,CHN,Taizhou (Damaiyu),4,port2421
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,Taiwan Province of China,TWN,Hualien,5,port482
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,China,CHN,Toumen,6,port2424
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,Japan,JPN,Nakagusukuwan,7,port2177
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,China,CHN,Huangdun,8,port2415
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,Northern Mariana Islands,MNP,Tinian,9,port1300
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,Guam,GUM,Apra Harbor,10,port61
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,Japan,JPN,Naha,11,port2040
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,China,CHN,Wenzhou Huagang,12,port2504
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,China,CHN,Taizhou (Jiantiao),13,port2422
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,China,CHN,Ningbo,14,port824
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,Taiwan Province of China,TWN,Suao,15,port2230
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,China,CHN,Gushan,16,port2413
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,China,CHN,Wenzhou LNG Terminal,17,port2505
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,China,CHN,Jiaxing,18,port2021
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,Taiwan Province of China,TWN,Keelung,19,port238
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,China,CHN,Fuzhou,20,port370
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,China,CHN,Haiyan,21,port2414
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,China,CHN,Zhoushan,22,port1429
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,Japan,JPN,Ishigaki,23,port2304
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,China,CHN,Wenzhou,24,port1390
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,Northern Mariana Islands,MNP,Rota,25,port1113
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,Taiwan Province of China,TWN,Taoyuan LNG Terminal,26,port2502
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,China,CHN,Shanghai (Yangshan),27,port2027
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,China,CHN,Taizhou (Wenling),28,port2423
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,China,CHN,Qushan Island,29,port2111
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,China,CHN,Liuheng LNG Terminal,30,port2491
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,Japan,JPN,Nakagusuku LNG Terminal,31,port2497
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,Northern Mariana Islands,MNP,Saipan,32,port1126
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,China,CHN,Yueqing,33,port2426
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,Taiwan Province of China,TWN,Taipei,34,port1261
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,China,CHN,Haimen,35,port438
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,China,CHN,Xiagong,36,port1403
+01/07/2026,11/07/2026,False,10.75,Tropical cyclone,False,RED,1001279,BAVI-26,TC,port,False,False,Japan,JPN,Hirara,37,port2302
+10/08/2026,10/08/2026,False,0,Earthquake,False,RED,1557236,Earthquake in Colombia,EQ,,False,False,,,,1,
+22/07/2026,01/08/2026,False,10,Other natural,False,RED,1029628,Forest fires in France,WF,,False,False,,,,1,
+14/08/2026,14/08/2026,False,0,Earthquake,False,RED,1558059,Earthquake in Indonesia,EQ,port,False,False,Indonesia,IDN,Ende,1,port325

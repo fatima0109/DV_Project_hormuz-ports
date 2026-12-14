@@ -27,6 +27,7 @@ Every task card is written so that a smaller model (e.g. Claude Sonnet) can carr
 | 3 | `03_data_model_and_merge_plan.md` | Tables, keys, granularity, which joins happen where, and why | Everyone + merge agent |
 | 4 | `04_agent_protocol.md` | **Rules for every AI agent**: stop points, checkpoint reports, the decision log | Every agent, always |
 | 5 | `05_decisions_log.md` | Open decisions with options and a recommendation. Humans fill in the answers | Humans |
+| 5b | `06_design_v2_chokepoint_shocks.md` | **Design v2 (8 Dec, D-13):** the dashboard design now followed, the new datasets, corrections to the design doc, cleaning rules R-F1…R-F12 | Everyone |
 | 6 | `phases/` | One file per phase with numbered task cards | Owners + agents |
 | 7 | `templates/` | Checkpoint HTML template, task-card template, copy-paste agent prompts | Agents |
 

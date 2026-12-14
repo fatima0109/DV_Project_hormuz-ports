@@ -1,0 +1,1353 @@
+﻿country,ISO3,lat,lon,damage_usd_m,downtime_days,hazard,portid,portname,scenario
+Iran,IRN,28.99153747,50.83467263,1.151662643,,Coastal flooding,port196,Bushehr,RCP4.5
+India,IND,22.76296998,69.6220188,17.267277091,1.440261566,All hazards total,port777,Mundra,RCP8.5
+India,IND,22.36483725,69.80786454,,0.003603604,Exceedance of operational thresholds,port1199,Sikka,RCP4.5
+United Arab Emirates,ARE,25.41978684,55.45367849,0.018840935,0.160681194,Tropical cyclone,port13,Ajman,RCP2.6
+India,IND,23.0091192,70.21565487,,0.001711712,Exceedance of operational thresholds,port540,Kandla,RCP4.5
+United Arab Emirates,ARE,25.35368858,56.36875484,0.006037031,0.167939014,Tropical cyclone,port561,Khawr Fakkan,RCP4.5
+India,IND,22.76296998,69.6220188,7.057434287,1.058631010,All hazards total,port777,Mundra,RCP4.5
+Qatar,QAT,25.90850676,51.59049926,0.068489476,,Fluvial flooding,port1090,Ras Laffan,RCP2.6
+United Arab Emirates,ARE,25.41978684,55.45367849,,0.050315315,Exceedance of operational thresholds,port13,Ajman,RCP2.6
+Yemen,YEM,12.78186553,44.95494325,0.124148009,0.055490076,Tropical cyclone,port9,Aden,RCP2.6
+Pakistan,PAK,24.80838458,67.32181857,0.008135718,,Pluvial flooding,port775,Muhamamad Bin Qasim,RCP8.5
+India,IND,21.70299817,72.57511466,3.024930836,0.531689063,Tropical cyclone,port271,Dahej,Present
+Colombia,COL,10.33500602,-75.51291158,1.635004075,,Pluvial flooding,port218,Cartagena,RCP4.5
+India,IND,21.70299817,72.57511466,13.042899304,0.875672161,All hazards total,port271,Dahej,RCP2.6
+Morocco,MAR,35.87985242,-5.511023901,1.138853557,0.100891973,Tropical cyclone,port1265,Tangier-Mediterranean,RCP2.6
+United Arab Emirates,ARE,25.35368858,56.36875484,1.376956799e-05,,Pluvial flooding,port561,Khawr Fakkan,RCP2.6
+United Arab Emirates,ARE,24.61243288,54.563683,27.519331923,4.052242844,All hazards total,port5,Abu Zaby,RCP4.5
+Bahrain,BHR,26.18935646,50.66794163,,0.027768189,Tropical cyclone,port1203,Sitrah,RCP4.5
+Saudi Arabia,SAU,26.47626701,50.19439715,0.000762453,,Pluvial flooding,port275,Damman,RCP4.5
+Australia,AUS,-27.40850097,153.1455832,46.995341792,0.930272442,All hazards total,port174,Brisbane,RCP8.5
+United Arab Emirates,ARE,24.61243288,54.563683,44.773312469,6.224357617,All hazards total,port5,Abu Zaby,RCP8.5
+India,IND,15.40731887,73.80153102,1.433596113,0.632021156,Fluvial flooding,port709,Mormugao,RCP8.5
+United Arab Emirates,ARE,25.20017278,56.35942059,0.155422347,,Fluvial flooding,port362,Fujayrah Harbor,RCP8.5
+India,IND,18.91732276,72.93965039,3.431909110,0.432271335,Tropical cyclone,port776,Mumbai,RCP8.5
+Hong Kong SAR,HKG,22.33510926,114.0966519,18.353535739,2.620423610,All hazards total,port474,Hong Kong,RCP2.6
+Saudi Arabia,SAU,22.63873353,39.05376029,,0.000355950,Tropical cyclone,port1081,Rabigh,Present
+India,IND,22.76296998,69.6220188,12.103294562,1.128516514,All hazards total,port777,Mundra,RCP2.6
+India,IND,17.29523509,73.21867272,0.004219509,,Pluvial flooding,port511,JSW Jaigad Port Limited,RCP8.5
+United States,USA,33.75569193,-118.2437881,0.021788499,0.034512886,Tropical cyclone,port664,Los Angeles,Present
+United Arab Emirates,ARE,25.27337362,55.290821,0.884376089,0.104327651,All hazards total,port306,Dubayy,RCP8.5
+United Arab Emirates,ARE,25.27337362,55.290821,0.013095612,,Fluvial flooding,port306,Dubayy,RCP2.6
+India,IND,17.29523509,73.21867272,0.441334967,0.077389315,Fluvial flooding,port511,JSW Jaigad Port Limited,Present
+United Arab Emirates,ARE,25.46752849,55.49501172,,0.000270270,Exceedance of operational thresholds,port22,Al Hamriyah LPG Terminal,RCP2.6
+Saudi Arabia,SAU,26.47626701,50.19439715,,0.026730510,Tropical cyclone,port275,Damman,RCP8.5
+Djibouti,DJI,11.59746443,43.10371866,0.001955833,,Pluvial flooding,port294,Djibouti,RCP2.6
+United States,USA,33.75569193,-118.2437881,2.957247689,,Coastal flooding,port664,Los Angeles,RCP4.5
+Pakistan,PAK,24.80838458,67.32181857,0.635265248,,Coastal flooding,port775,Muhamamad Bin Qasim,Present
+Iran,IRN,30.4356647,49.06761425,4.771724976,0.000956039,All hazards total,port108,Bandar Khomeyni,RCP4.5
+Spain,ESP,36.16592191,-5.414266528,0.581818003,,Coastal flooding,port31,Algeciras,RCP8.5
+India,IND,15.40731887,73.80153102,1.234810446,,Coastal flooding,port709,Mormugao,RCP8.5
+India,IND,20.90789389,71.46568355,0.145653677,,Pluvial flooding,port907,Pipavav,RCP2.6
+Saudi Arabia,SAU,23.95087468,38.27170365,1.443158392,0.003376246,All hazards total,port570,King Fahd Port,RCP2.6
+Oman,OMN,16.94229498,54.0083198,2.488844349,0.333144638,All hazards total,port746,Mina Raysut,RCP2.6
+Iraq,IRQ,30.1137845,47.90182168,2.602046676,0.004779347,All hazards total,port1341,Umm Qasr,RCP4.5
+Kuwait,KWT,29.0455478,48.14514574,0.488700093,,Coastal flooding,port743,Mina Al Ahmadi,RCP2.6
+Spain,ESP,36.16592191,-5.414266528,0.353351127,,Coastal flooding,port31,Algeciras,RCP4.5
+Bahrain,BHR,26.18935646,50.66794163,0.004348609,,Pluvial flooding,port1203,Sitrah,RCP4.5
+Yemen,YEM,12.78186553,44.95494325,10.295319577,0.057816658,All hazards total,port9,Aden,RCP8.5
+Brazil,BRA,-23.91706787,-46.33656353,1.406390381,,Coastal flooding,port1160,Santos,RCP2.6
+Pakistan,PAK,24.80838458,67.32181857,0.008135718,,Pluvial flooding,port775,Muhamamad Bin Qasim,RCP2.6
+Sudan,SDN,19.603933,37.23334445,0.001419661,,Pluvial flooding,port977,Port Sudan,Present
+Egypt,EGY,29.90416291,32.46211563,0.023287879,,Coastal flooding,port321,El-Adabiya,RCP8.5
+United Arab Emirates,ARE,24.99941947,55.07781687,1.729559196,0.109710560,All hazards total,port744,Mina Jabal Ali,Present
+Australia,AUS,-27.40850097,153.1455832,0.652262145,0.429932307,Tropical cyclone,port174,Brisbane,RCP4.5
+Oman,OMN,16.94229498,54.0083198,0.007781993,,Pluvial flooding,port746,Mina Raysut,RCP2.6
+Oman,OMN,16.94229498,54.0083198,0.007781993,,Pluvial flooding,port746,Mina Raysut,Present
+United Arab Emirates,ARE,25.20017278,56.35942059,0.109182142,,Earthquake,port362,Fujayrah Harbor,Present
+Australia,AUS,-27.40850097,153.1455832,,0.440135135,Exceedance of operational thresholds,port174,Brisbane,RCP4.5
+India,IND,9.969351911,76.25922208,0.037405716,0.237720783,Tropical cyclone,port583,Kochi (Chochin),RCP4.5
+Pakistan,PAK,24.82327471,66.98321718,0.525050240,0.298728489,Pluvial flooding,port543,Karachi,RCP4.5
+Sudan,SDN,19.603933,37.23334445,0.001419661,,Pluvial flooding,port977,Port Sudan,RCP2.6
+United Arab Emirates,ARE,25.35368858,56.36875484,0.000141513,,Fluvial flooding,port561,Khawr Fakkan,Present
+India,IND,18.91732276,72.93965039,68.272588505,4.102402640,Coastal flooding,port776,Mumbai,RCP2.6
+Saudi Arabia,SAU,21.46079659,39.16640594,0.217640415,,Pluvial flooding,port518,Jiddah,RCP2.6
+Saudi Arabia,SAU,23.95087468,38.27170365,,0.000271581,Tropical cyclone,port570,King Fahd Port,RCP2.6
+India,IND,18.91732276,72.93965039,115.646860301,6.946325107,Coastal flooding,port776,Mumbai,RCP8.5
+Iran,IRN,28.99153747,50.83467263,0.001531569,,Pluvial flooding,port196,Bushehr,RCP4.5
+Pakistan,PAK,24.80838458,67.32181857,0.008135718,,Pluvial flooding,port775,Muhamamad Bin Qasim,RCP4.5
+Saudi Arabia,SAU,27.05573014,49.6603903,0.006770846,,Fluvial flooding,port24,Al Jubayl,RCP4.5
+United States,USA,33.75569193,-118.2437881,7.740369029,0.047508426,Earthquake,port664,Los Angeles,RCP2.6
+Bahrain,BHR,26.18935646,50.66794163,,0.010225225,Exceedance of operational thresholds,port1203,Sitrah,RCP8.5
+United Arab Emirates,ARE,25.96728647,56.06305892,2.138210845,0.360763884,All hazards total,port747,Mina Saqr,RCP8.5
+Kuwait,KWT,29.35210588,47.92389677,0.201697265,,Coastal flooding,port25,Kuwait port,RCP2.6
+Saudi Arabia,SAU,23.95087468,38.27170365,0.201871519,0.003104664,Fluvial flooding,port570,King Fahd Port,RCP2.6
+The Netherlands,NLD,51.92228121,4.215144967,15.440479499,0.003985716,Pluvial flooding,port1114,Rotterdam,RCP4.5
+Spain,ESP,36.16592191,-5.414266528,1.656747735,0.750846225,All hazards total,port31,Algeciras,Present
+India,IND,20.90789389,71.46568355,0.145653677,,Pluvial flooding,port907,Pipavav,Present
+Iraq,IRQ,30.1137845,47.90182168,1.372392162,0.127666054,Fluvial flooding,port1341,Umm Qasr,RCP2.6
+Iran,IRN,30.4356647,49.06761425,0.029485984,,Pluvial flooding,port108,Bandar Khomeyni,RCP4.5
+Saudi Arabia,SAU,26.80319051,49.97698013,0.117504923,0.142175901,All hazards total,port526,Juaymah,Present
+India,IND,18.91732276,72.93965039,164.945143880,8.353087764,All hazards total,port776,Mumbai,RCP8.5
+United Arab Emirates,ARE,24.61243288,54.563683,27.007912560,3.957941418,Coastal flooding,port5,Abu Zaby,RCP4.5
+Pakistan,PAK,24.82327471,66.98321718,21.923518901,0.865841625,All hazards total,port543,Karachi,RCP2.6
+United Arab Emirates,ARE,25.46752849,55.49501172,0.013085674,0.099968180,Tropical cyclone,port22,Al Hamriyah LPG Terminal,RCP4.5
+Morocco,MAR,35.87985242,-5.511023901,2.620102788,,Coastal flooding,port1265,Tangier-Mediterranean,RCP8.5
+Yemen,YEM,12.78186553,44.95494325,0.402911046,,Coastal flooding,port9,Aden,Present
+United Arab Emirates,ARE,25.27337362,55.290821,0.310358778,0.100996505,All hazards total,port306,Dubayy,Present
+Malaysia,MYS,2.972594826,101.3403063,0.880436140,,Pluvial flooding,port960,Port Klang,RCP2.6
+United Arab Emirates,ARE,24.99941947,55.07781687,0.010473579,,Coastal flooding,port744,Mina Jabal Ali,Present
+United Arab Emirates,ARE,24.99941947,55.07781687,1.318143422,,Pluvial flooding,port744,Mina Jabal Ali,RCP4.5
+United Arab Emirates,ARE,25.27337362,55.290821,0.039730113,0.091929304,Tropical cyclone,port306,Dubayy,RCP2.6
+Colombia,COL,10.33500602,-75.51291158,1.635004075,,Pluvial flooding,port218,Cartagena,RCP8.5
+The Netherlands,NLD,51.92228121,4.215144967,0.641941821,0.002265913,Coastal flooding,port1114,Rotterdam,Present
+Pakistan,PAK,24.80838458,67.32181857,0.759377141,0.036577235,Fluvial flooding,port775,Muhamamad Bin Qasim,RCP4.5
+India,IND,23.0091192,70.21565487,0.170259872,0.492075642,Tropical cyclone,port540,Kandla,RCP4.5
+United Arab Emirates,ARE,24.61243288,54.563683,0.015169478,0.091594770,Tropical cyclone,port5,Abu Zaby,Present
+Bahrain,BHR,26.18935646,50.66794163,0.004348609,,Pluvial flooding,port1203,Sitrah,RCP8.5
+Saudi Arabia,SAU,21.46079659,39.16640594,0.000845184,0.000540543,Tropical cyclone,port518,Jiddah,RCP2.6
+United States,USA,40.63298387,-74.17942126,7.919827448,,Pluvial flooding,port815,New York-New Jersey,Present
+Saudi Arabia,SAU,22.63873353,39.05376029,3.033129623,0.030639226,All hazards total,port1081,Rabigh,Present
+South Africa,ZAF,-29.88212961,31.02302243,33.027054148,0.434872436,All hazards total,port311,Durban,RCP2.6
+India,IND,20.90789389,71.46568355,0.348100758,,Coastal flooding,port907,Pipavav,RCP2.6
+Spain,ESP,36.16592191,-5.414266528,0.115783970,0.010621457,Pluvial flooding,port31,Algeciras,RCP8.5
+United Arab Emirates,ARE,25.96728647,56.06305892,0.935697806,0.163169857,All hazards total,port747,Mina Saqr,RCP2.6
+India,IND,21.13429214,72.67743533,12.553115941,0.686745457,Tropical cyclone,port679,Magdalla,RCP4.5
+Morocco,MAR,35.87985242,-5.511023901,1.238464569,0.100097788,Tropical cyclone,port1265,Tangier-Mediterranean,RCP4.5
+United Arab Emirates,ARE,24.99941947,55.07781687,0.166462267,,Fluvial flooding,port744,Mina Jabal Ali,Present
+India,IND,22.36483725,69.80786454,3.002753578,,Pluvial flooding,port1199,Sikka,RCP4.5
+United Arab Emirates,ARE,25.20017278,56.35942059,0.019709567,0.169192562,Tropical cyclone,port362,Fujayrah Harbor,RCP8.5
+Bahrain,BHR,26.18935646,50.66794163,,0.027645222,Tropical cyclone,port1203,Sitrah,RCP2.6
+Iran,IRN,27.13960482,56.06282679,3.035813987,,Fluvial flooding,port106,Bamdar-E Shahid Reajie,RCP8.5
+Sudan,SDN,19.603933,37.23334445,0.008288772,0.000390314,All hazards total,port977,Port Sudan,RCP4.5
+Oman,OMN,24.51168743,56.6127179,18.398167185,2.162640574,All hazards total,port988,Port of Sohar,RCP2.6
+United Arab Emirates,ARE,25.46752849,55.49501172,0.013085674,0.099306619,Tropical cyclone,port22,Al Hamriyah LPG Terminal,RCP2.6
+United Arab Emirates,ARE,24.61243288,54.563683,0.465370168,,Pluvial flooding,port5,Abu Zaby,RCP2.6
+United States,USA,40.63298387,-74.17942126,7.101224808,0.043094658,Fluvial flooding,port815,New York-New Jersey,RCP2.6
+Saudi Arabia,SAU,27.05573014,49.6603903,,0.004684685,Exceedance of operational thresholds,port24,Al Jubayl,RCP2.6
+Djibouti,DJI,11.59746443,43.10371866,0.001413836,,Fluvial flooding,port294,Djibouti,Present
+United Arab Emirates,ARE,25.27337362,55.290821,0.039730113,0.093594877,Tropical cyclone,port306,Dubayy,RCP8.5
+Saudi Arabia,SAU,23.95087468,38.27170365,24.265489758,0.446018408,Fluvial flooding,port570,King Fahd Port,RCP8.5
+India,IND,22.76296998,69.6220188,3.706252703,1.018670875,Tropical cyclone,port777,Mundra,RCP8.5
+India,IND,22.76296998,69.6220188,2.014663229,0.738837596,Tropical cyclone,port777,Mundra,Present
+Hong Kong SAR,HKG,22.33510926,114.0966519,1.457474246,,Pluvial flooding,port474,Hong Kong,RCP2.6
+India,IND,22.76296998,69.6220188,0.338472898,0.013988294,Fluvial flooding,port777,Mundra,RCP4.5
+Saudi Arabia,SAU,22.63873353,39.05376029,1.982184415,,Pluvial flooding,port1081,Rabigh,RCP4.5
+Spain,ESP,41.33797839,2.146489899,1.745100307,,Pluvial flooding,port118,Barcelona,RCP2.6
+South Africa,ZAF,-29.88212961,31.02302243,0.124922422,0.105729962,Tropical cyclone,port311,Durban,RCP4.5
+Iran,IRN,30.4356647,49.06761425,0.029485984,,Pluvial flooding,port108,Bandar Khomeyni,RCP8.5
+India,IND,20.90789389,71.46568355,1.042869191,0.379768723,Tropical cyclone,port907,Pipavav,RCP2.6
+India,IND,15.40731887,73.80153102,0.015059547,0.227825992,Tropical cyclone,port709,Mormugao,RCP2.6
+Australia,AUS,-27.40850097,153.1455832,,0.440135135,Exceedance of operational thresholds,port174,Brisbane,Present
+Somalia,SOM,10.4329427,44.9969791,0.028060482,,Fluvial flooding,port146,Berbera,RCP4.5
+Pakistan,PAK,24.82327471,66.98321718,0.810168023,0.129452502,Fluvial flooding,port543,Karachi,RCP2.6
+India,IND,9.969351911,76.25922208,0.037405716,0.235335022,Tropical cyclone,port583,Kochi (Chochin),Present
+United States,USA,40.63298387,-74.17942126,9.958261243,0.059022493,Fluvial flooding,port815,New York-New Jersey,RCP4.5
+India,IND,22.76296998,69.6220188,0.774060355,0.026553643,Fluvial flooding,port777,Mundra,Present
+Djibouti,DJI,11.59746443,43.10371866,15.531949770,0.114524693,All hazards total,port294,Djibouti,RCP4.5
+Iran,IRN,28.99153747,50.83467263,,0.013781201,Tropical cyclone,port196,Bushehr,RCP8.5
+Qatar,QAT,24.96358831,51.56713164,44.109645228,0.683924036,Coastal flooding,port1342,Umm Said,RCP4.5
+Saudi Arabia,SAU,26.67168923,50.12291543,,0.094864865,Exceedance of operational thresholds,port1091,Ras Tannurah,RCP4.5
+Spain,ESP,41.33797839,2.146489899,2.245011130,0.024617189,Fluvial flooding,port118,Barcelona,RCP4.5
+United Arab Emirates,ARE,25.35368858,56.36875484,0.000411722,,Fluvial flooding,port561,Khawr Fakkan,RCP4.5
+Saudi Arabia,SAU,22.63873353,39.05376029,1.982184415,,Pluvial flooding,port1081,Rabigh,RCP8.5
+Egypt,EGY,29.64742882,32.35392159,0.057064060,,Coastal flooding,port828,North Ain Sukhna Port,RCP2.6
+Spain,ESP,41.33797839,2.146489899,,0.043603604,Exceedance of operational thresholds,port118,Barcelona,RCP4.5
+Pakistan,PAK,24.82327471,66.98321718,2.935239878,0.798974713,All hazards total,port543,Karachi,Present
+South Africa,ZAF,-29.88212961,31.02302243,13.517770843,0.266158659,All hazards total,port311,Durban,Present
+United Arab Emirates,ARE,25.36312735,55.37623329,0.027394912,0.160150944,Tropical cyclone,port72,Ash Shariqah,RCP2.6
+Kuwait,KWT,29.0455478,48.14514574,12.442057576,0.078876404,All hazards total,port743,Mina Al Ahmadi,RCP8.5
+Saudi Arabia,SAU,21.46079659,39.16640594,4.333219833,0.320373404,Fluvial flooding,port518,Jiddah,RCP2.6
+Egypt,EGY,29.64742882,32.35392159,,4.596433934,Exceedance of operational thresholds,port828,North Ain Sukhna Port,RCP2.6
+Brazil,BRA,-23.91706787,-46.33656353,18.960294014,0.285513100,Fluvial flooding,port1160,Santos,RCP4.5
+Australia,AUS,-27.40850097,153.1455832,0.551686096,,Pluvial flooding,port174,Brisbane,RCP2.6
+Qatar,QAT,25.90850676,51.59049926,0.000375637,0.016642319,Tropical cyclone,port1090,Ras Laffan,RCP8.5
+Morocco,MAR,35.87985242,-5.511023901,,0.055375375,Exceedance of operational thresholds,port1265,Tangier-Mediterranean,RCP2.6
+Malaysia,MYS,2.972594826,101.3403063,0.293311545,,Fluvial flooding,port960,Port Klang,RCP4.5
+Pakistan,PAK,24.82327471,66.98321718,0.525050240,0.298728489,Pluvial flooding,port543,Karachi,RCP8.5
+Brazil,BRA,-23.91706787,-46.33656353,11.932069967,0.179911962,Fluvial flooding,port1160,Santos,RCP2.6
+South Africa,ZAF,-29.88212961,31.02302243,28.315509223,0.473146266,Fluvial flooding,port311,Durban,RCP4.5
+Spain,ESP,41.33797839,2.146489899,1.745100307,,Pluvial flooding,port118,Barcelona,RCP4.5
+Saudi Arabia,SAU,26.67168923,50.12291543,11.449442179,0.109491817,All hazards total,port1091,Ras Tannurah,RCP8.5
+Spain,ESP,41.33797839,2.146489899,0.025028403,0.002984559,Tropical cyclone,port118,Barcelona,RCP2.6
+India,IND,12.93776393,74.81887955,0.859008725,,Pluvial flooding,port811,New Mangalore,Present
+Djibouti,DJI,11.59746443,43.10371866,0.004088646,,Fluvial flooding,port294,Djibouti,RCP4.5
+Yemen,YEM,12.78186553,44.95494325,0.016584593,,Pluvial flooding,port9,Aden,Present
+United Arab Emirates,ARE,24.99941947,55.07781687,7.980618868,0.112966150,All hazards total,port744,Mina Jabal Ali,RCP8.5
+Oman,OMN,16.94229498,54.0083198,2.088658908,0.036629100,Fluvial flooding,port746,Mina Raysut,RCP2.6
+Pakistan,PAK,24.82327471,66.98321718,0.767361975,0.437660634,Tropical cyclone,port543,Karachi,RCP2.6
+Iraq,IRQ,30.1137845,47.90182168,1.610383459,0.146313248,Fluvial flooding,port1341,Umm Qasr,RCP8.5
+Iran,IRN,27.14750008,56.20294512,0.017721291,0.003985716,Pluvial flooding,port107,Bandar Abbas,RCP4.5
+India,IND,17.29523509,73.21867272,,0.001531532,Exceedance of operational thresholds,port511,JSW Jaigad Port Limited,RCP2.6
+India,IND,21.70299817,72.57511466,0.202551648,,Coastal flooding,port271,Dahej,RCP8.5
+United Arab Emirates,ARE,25.20017278,56.35942059,0.004403152,,Fluvial flooding,port362,Fujayrah Harbor,RCP2.6
+Somalia,SOM,10.4329427,44.9969791,0.367293284,,Coastal flooding,port146,Berbera,Present
+Oman,OMN,24.51168743,56.6127179,56.573042464,34.928906793,All hazards total,port988,Port of Sohar,RCP8.5
+United Arab Emirates,ARE,24.12697586,52.71021364,0.000804937,0.060600775,Tropical cyclone,port512,Jabal Az Zannah-Ruways,Present
+Somalia,SOM,10.4329427,44.9969791,0.001377337,0.035158317,Tropical cyclone,port146,Berbera,RCP4.5
+India,IND,18.91732276,72.93965039,26.794044796,0.592378912,Fluvial flooding,port776,Mumbai,RCP2.6
+Qatar,QAT,25.90850676,51.59049926,0.382895629,0.017158689,All hazards total,port1090,Ras Laffan,Present
+United Arab Emirates,ARE,25.46752849,55.49501172,0.182707462,0.100238450,All hazards total,port22,Al Hamriyah LPG Terminal,RCP4.5
+Oman,OMN,16.94229498,54.0083198,0.235276773,0.003882669,Fluvial flooding,port746,Mina Raysut,RCP4.5
+Yemen,YEM,14.8331155,42.94343741,0.156500956,0.078715537,All hazards total,port18,Al Ahmadi,Present
+Colombia,COL,10.33500602,-75.51291158,0.881048246,0.012282176,Fluvial flooding,port218,Cartagena,RCP4.5
+United States,USA,33.75569193,-118.2437881,3.945470842,,Pluvial flooding,port664,Los Angeles,Present
+Somalia,SOM,10.4329427,44.9969791,4.077561930,,Coastal flooding,port146,Berbera,RCP4.5
+Qatar,QAT,25.90850676,51.59049926,,0.001171171,Exceedance of operational thresholds,port1090,Ras Laffan,RCP8.5
+United States,USA,33.75569193,-118.2437881,20.103351749,0.201595197,All hazards total,port664,Los Angeles,RCP8.5
+India,IND,12.93776393,74.81887955,7.230493224,0.996849542,All hazards total,port811,New Mangalore,RCP8.5
+United States,USA,40.63298387,-74.17942126,,0.320442943,Exceedance of operational thresholds,port815,New York-New Jersey,RCP2.6
+United Arab Emirates,ARE,25.36312735,55.37623329,0.031846484,0.161796876,Tropical cyclone,port72,Ash Shariqah,RCP8.5
+India,IND,20.90789389,71.46568355,4.237090096,2.609686980,All hazards total,port907,Pipavav,RCP2.6
+United States,USA,40.63298387,-74.17942126,8.251769789,0.050015660,Fluvial flooding,port815,New York-New Jersey,Present
+Belgium,BEL,51.27935494,4.317802311,1.609246510,0.009334536,Fluvial flooding,port57,Antwerp,RCP4.5
+United Arab Emirates,ARE,25.96728647,56.06305892,0.052078151,,Earthquake,port747,Mina Saqr,RCP2.6
+India,IND,17.29523509,73.21867272,0.013871362,0.008104482,Earthquake,port511,JSW Jaigad Port Limited,RCP2.6
+Jordan,JOR,29.45171189,34.95864074,0.426976556,0.016972656,Earthquake,port19,Al Aqabah,RCP4.5
+United Arab Emirates,ARE,24.99941947,55.07781687,1.318143422,,Pluvial flooding,port744,Mina Jabal Ali,RCP2.6
+Iran,IRN,30.4356647,49.06761425,0.748481409,,Coastal flooding,port108,Bandar Khomeyni,Present
+India,IND,15.40731887,73.80153102,0.220160673,0.201414485,Pluvial flooding,port709,Mormugao,RCP8.5
+Jordan,JOR,29.45171189,34.95864074,0.426976556,0.016972656,All hazards total,port19,Al Aqabah,Present
+Iran,IRN,28.99153747,50.83467263,1.085335955,0.013631236,All hazards total,port196,Bushehr,RCP2.6
+Qatar,QAT,24.96358831,51.56713164,11.791602596,,Fluvial flooding,port1342,Umm Said,RCP8.5
+Hong Kong SAR,HKG,22.33510926,114.0966519,0.060975173,0.001194914,Coastal flooding,port474,Hong Kong,Present
+Hong Kong SAR,HKG,22.33510926,114.0966519,0.483280296,0.016076433,Fluvial flooding,port474,Hong Kong,Present
+Saudi Arabia,SAU,26.80319051,49.97698013,,0.013662388,Tropical cyclone,port526,Juaymah,Present
+Saudi Arabia,SAU,26.47626701,50.19439715,1.271933278,0.339858505,Coastal flooding,port275,Damman,RCP2.6
+Djibouti,DJI,11.59746443,43.10371866,1.948376702,0.102545059,Earthquake,port294,Djibouti,RCP4.5
+Saudi Arabia,SAU,21.46079659,39.16640594,0.000845184,0.000549804,Tropical cyclone,port518,Jiddah,RCP8.5
+Hong Kong SAR,HKG,22.33510926,114.0966519,0.818075589,0.018033038,Coastal flooding,port474,Hong Kong,RCP4.5
+United Arab Emirates,ARE,25.96728647,56.06305892,0.190545199,,Pluvial flooding,port747,Mina Saqr,RCP8.5
+India,IND,9.969351911,76.25922208,1.637882227,0.260068485,Fluvial flooding,port583,Kochi (Chochin),Present
+Qatar,QAT,24.96358831,51.56713164,0.394539711,,Fluvial flooding,port1342,Umm Said,RCP4.5
+Egypt,EGY,29.64742882,32.35392159,0.002369782,,Coastal flooding,port828,North Ain Sukhna Port,Present
+United Arab Emirates,ARE,25.36312735,55.37623329,0.003083631,,Earthquake,port72,Ash Shariqah,RCP4.5
+United Arab Emirates,ARE,24.99941947,55.07781687,0.234479928,0.109710560,Tropical cyclone,port744,Mina Jabal Ali,Present
+Saudi Arabia,SAU,22.63873353,39.05376029,1.032740843,0.015278577,Fluvial flooding,port1081,Rabigh,Present
+India,IND,17.29523509,73.21867272,9.887177652,,Coastal flooding,port511,JSW Jaigad Port Limited,RCP8.5
+United Arab Emirates,ARE,24.61243288,54.563683,1.567471348,0.242092201,All hazards total,port5,Abu Zaby,Present
+Saudi Arabia,SAU,26.67168923,50.12291543,7.437464405,,Coastal flooding,port1091,Ras Tannurah,RCP2.6
+Saudi Arabia,SAU,26.80319051,49.97698013,0.597929288,,Fluvial flooding,port526,Juaymah,RCP8.5
+South Africa,ZAF,-29.88212961,31.02302243,0.244303121,0.175755500,Tropical cyclone,port311,Durban,RCP8.5
+United Arab Emirates,ARE,25.36312735,55.37623329,0.036849388,0.160150944,All hazards total,port72,Ash Shariqah,RCP2.6
+India,IND,23.0091192,70.21565487,0.998585623,,Pluvial flooding,port540,Kandla,RCP4.5
+India,IND,22.76296998,69.6220188,,0.017027027,Exceedance of operational thresholds,port777,Mundra,RCP8.5
+India,IND,23.0091192,70.21565487,,0.001711712,Exceedance of operational thresholds,port540,Kandla,RCP2.6
+India,IND,23.0091192,70.21565487,0.998585623,,Pluvial flooding,port540,Kandla,RCP2.6
+Kuwait,KWT,29.35210588,47.92389677,0.004674135,0.016961301,Fluvial flooding,port25,Kuwait port,RCP4.5
+Kuwait,KWT,29.35210588,47.92389677,0.220634386,,Coastal flooding,port25,Kuwait port,RCP4.5
+India,IND,9.969351911,76.25922208,2.313625096,0.595723631,All hazards total,port583,Kochi (Chochin),RCP8.5
+Saudi Arabia,SAU,26.67168923,50.12291543,,0.014746459,Tropical cyclone,port1091,Ras Tannurah,Present
+United Arab Emirates,ARE,25.41978684,55.45367849,0.008426276,0.106090335,Fluvial flooding,port13,Ajman,RCP4.5
+Bahrain,BHR,26.18935646,50.66794163,0.004348609,,Pluvial flooding,port1203,Sitrah,RCP2.6
+United Arab Emirates,ARE,25.20017278,56.35942059,30.769442912,0.170273643,All hazards total,port362,Fujayrah Harbor,RCP8.5
+Saudi Arabia,SAU,26.80319051,49.97698013,2.302107390,0.142330846,All hazards total,port526,Juaymah,RCP2.6
+India,IND,22.36483725,69.80786454,0.324975592,,Coastal flooding,port1199,Sikka,RCP8.5
+Djibouti,DJI,11.59746443,43.10371866,0.001955833,,Pluvial flooding,port294,Djibouti,Present
+Iran,IRN,27.14750008,56.20294512,0.004625771,0.147744470,Tropical cyclone,port107,Bandar Abbas,RCP2.6
+United States,USA,40.63298387,-74.17942126,,0.320442943,Exceedance of operational thresholds,port815,New York-New Jersey,RCP4.5
+United Arab Emirates,ARE,25.41978684,55.45367849,0.002845351,,Earthquake,port13,Ajman,RCP2.6
+India,IND,21.13429214,72.67743533,4.963917755,0.278507275,Coastal flooding,port679,Magdalla,RCP8.5
+India,IND,9.969351911,76.25922208,0.037405716,0.239321152,Tropical cyclone,port583,Kochi (Chochin),RCP8.5
+Iraq,IRQ,30.1137845,47.90182168,2.402763341,,Coastal flooding,port1341,Umm Qasr,RCP2.6
+India,IND,23.0091192,70.21565487,0.998585623,,Pluvial flooding,port540,Kandla,RCP8.5
+India,IND,12.93776393,74.81887955,0.131201696,,Coastal flooding,port811,New Mangalore,RCP2.6
+United Arab Emirates,ARE,25.20017278,56.35942059,2.217147929,,Coastal flooding,port362,Fujayrah Harbor,Present
+Qatar,QAT,24.96358831,51.56713164,0.002737733,0.056487164,Tropical cyclone,port1342,Umm Said,RCP4.5
+Iran,IRN,27.14750008,56.20294512,0.009025468,,Earthquake,port107,Bandar Abbas,RCP8.5
+Pakistan,PAK,24.80838458,67.32181857,11.289777546,0.615667408,Tropical cyclone,port775,Muhamamad Bin Qasim,RCP4.5
+Saudi Arabia,SAU,26.47626701,50.19439715,1.395403771,0.374788564,Coastal flooding,port275,Damman,RCP4.5
+Yemen,YEM,14.8331155,42.94343741,0.104934702,0.054320201,All hazards total,port18,Al Ahmadi,RCP4.5
+Iran,IRN,30.4356647,49.06761425,,0.000603775,Tropical cyclone,port108,Bandar Khomeyni,RCP8.5
+Saudi Arabia,SAU,27.05573014,49.6603903,,0.013406564,Tropical cyclone,port24,Al Jubayl,RCP8.5
+India,IND,15.40731887,73.80153102,0.015602363,0.234060178,Tropical cyclone,port709,Mormugao,RCP8.5
+Iraq,IRQ,30.1137845,47.90182168,3.779195865,0.128161942,All hazards total,port1341,Umm Qasr,RCP2.6
+Qatar,QAT,24.96358831,51.56713164,0.329524615,,Pluvial flooding,port1342,Umm Said,RCP2.6
+United Arab Emirates,ARE,24.12697586,52.71021364,6.241341269,0.061278220,All hazards total,port512,Jabal Az Zannah-Ruways,RCP2.6
+Oman,OMN,16.94229498,54.0083198,0.363810059,0.003985716,Fluvial flooding,port746,Mina Raysut,Present
+Egypt,EGY,29.64742882,32.35392159,0.012106278,4.604154823,All hazards total,port828,North Ain Sukhna Port,Present
+Yemen,YEM,14.8331155,42.94343741,0.044117724,0.010621457,Pluvial flooding,port18,Al Ahmadi,RCP8.5
+Saudi Arabia,SAU,21.46079659,39.16640594,0.428003060,0.016057532,All hazards total,port518,Jiddah,RCP4.5
+Saudi Arabia,SAU,26.80319051,49.97698013,0.010449313,,Pluvial flooding,port526,Juaymah,Present
+Saudi Arabia,SAU,26.80319051,49.97698013,0.006758962,,Fluvial flooding,port526,Juaymah,Present
+Saudi Arabia,SAU,21.46079659,39.16640594,0.217640415,,Pluvial flooding,port518,Jiddah,RCP8.5
+Colombia,COL,10.33500602,-75.51291158,2.092998288,0.005814998,Fluvial flooding,port218,Cartagena,RCP8.5
+Belgium,BEL,51.27935494,4.317802311,2.726113794,0.015932186,Fluvial flooding,port57,Antwerp,Present
+India,IND,18.91732276,72.93965039,44.288334445,0.961807357,Fluvial flooding,port776,Mumbai,RCP4.5
+Oman,OMN,24.51168743,56.6127179,,0.000270270,Exceedance of operational thresholds,port988,Port of Sohar,Present
+Oman,OMN,24.51168743,56.6127179,,0.000270270,Exceedance of operational thresholds,port988,Port of Sohar,RCP4.5
+Australia,AUS,-27.40850097,153.1455832,0.634587920,0.049689083,Fluvial flooding,port174,Brisbane,RCP8.5
+United Arab Emirates,ARE,24.61243288,54.563683,2.539499516,,Fluvial flooding,port5,Abu Zaby,RCP8.5
+Morocco,MAR,35.87985242,-5.511023901,0.000358322,,Fluvial flooding,port1265,Tangier-Mediterranean,RCP2.6
+Hong Kong SAR,HKG,22.33510926,114.0966519,1.457474246,,Pluvial flooding,port474,Hong Kong,RCP4.5
+Saudi Arabia,SAU,26.47626701,50.19439715,0.000762453,,Pluvial flooding,port275,Damman,RCP8.5
+United Arab Emirates,ARE,24.12697586,52.71021364,0.000804937,0.061955665,Tropical cyclone,port512,Jabal Az Zannah-Ruways,RCP8.5
+Oman,OMN,16.94229498,54.0083198,0.007781993,,Pluvial flooding,port746,Mina Raysut,RCP8.5
+Saudi Arabia,SAU,27.05573014,49.6603903,0.042868398,,Pluvial flooding,port24,Al Jubayl,RCP8.5
+United States,USA,33.75569193,-118.2437881,17.762034720,0.192273967,All hazards total,port664,Los Angeles,RCP4.5
+India,IND,20.90789389,71.46568355,7.945769351,5.334397379,Fluvial flooding,port907,Pipavav,RCP8.5
+Sudan,SDN,19.603933,37.23334445,0.012161530,0.000380734,All hazards total,port977,Port Sudan,Present
+India,IND,21.13429214,72.67743533,38.780236932,0.996643566,Fluvial flooding,port679,Magdalla,RCP8.5
+Yemen,YEM,14.8331155,42.94343741,0.007045680,0.031046885,Tropical cyclone,port18,Al Ahmadi,RCP8.5
+Spain,ESP,41.33797839,2.146489899,,0.043603604,Exceedance of operational thresholds,port118,Barcelona,RCP2.6
+Saudi Arabia,SAU,21.46079659,39.16640594,10.448144212,0.776358790,All hazards total,port518,Jiddah,RCP8.5
+South Africa,ZAF,-29.88212961,31.02302243,,0.012582583,Exceedance of operational thresholds,port311,Durban,RCP8.5
+Spain,ESP,36.16592191,-5.414266528,0.014686410,,Coastal flooding,port31,Algeciras,Present
+United States,USA,33.75569193,-118.2437881,17.297308652,0.191250347,All hazards total,port664,Los Angeles,RCP2.6
+Egypt,EGY,29.64742882,32.35392159,0.001409969,0.001118084,Fluvial flooding,port828,North Ain Sukhna Port,RCP2.6
+United Arab Emirates,ARE,25.96728647,56.06305892,0.040548607,0.010171207,Fluvial flooding,port747,Mina Saqr,RCP4.5
+Spain,ESP,41.33797839,2.146489899,4.015139840,0.071228673,All hazards total,port118,Barcelona,RCP4.5
+Somalia,SOM,10.4329427,44.9969791,0.000473298,,Pluvial flooding,port146,Berbera,RCP4.5
+India,IND,12.93776393,74.81887955,0.859008725,,Pluvial flooding,port811,New Mangalore,RCP4.5
+United Arab Emirates,ARE,24.61243288,54.563683,1.028368066,0.150046981,Coastal flooding,port5,Abu Zaby,Present
+Somalia,SOM,10.4329427,44.9969791,0.001985596,,Fluvial flooding,port146,Berbera,Present
+Oman,OMN,24.51168743,56.6127179,1.211663959,1.935649571,All hazards total,port988,Port of Sohar,Present
+India,IND,12.93776393,74.81887955,9.032015283,0.941900561,Fluvial flooding,port811,New Mangalore,RCP4.5
+Saudi Arabia,SAU,27.05573014,49.6603903,,0.013254794,Tropical cyclone,port24,Al Jubayl,RCP2.6
+India,IND,20.90789389,71.46568355,1.040405626,0.368235680,Tropical cyclone,port907,Pipavav,Present
+Morocco,MAR,35.87985242,-5.511023901,0.000626135,,Fluvial flooding,port1265,Tangier-Mediterranean,RCP4.5
+United Arab Emirates,ARE,25.96728647,56.06305892,0.322710026,0.164451562,All hazards total,port747,Mina Saqr,Present
+Hong Kong SAR,HKG,22.33510926,114.0966519,13.627978993,2.657392774,Tropical cyclone,port474,Hong Kong,Present
+United Arab Emirates,ARE,25.20017278,56.35942059,,0.001081081,Exceedance of operational thresholds,port362,Fujayrah Harbor,RCP4.5
+Oman,OMN,16.94229498,54.0083198,0.394992276,0.304794035,Tropical cyclone,port746,Mina Raysut,RCP4.5
+Australia,AUS,-27.40850097,153.1455832,45.360679773,1.087828972,All hazards total,port174,Brisbane,RCP4.5
+India,IND,15.40731887,73.80153102,0.220160673,0.201414485,Pluvial flooding,port709,Mormugao,RCP4.5
+India,IND,17.29523509,73.21867272,0.115971052,,Coastal flooding,port511,JSW Jaigad Port Limited,Present
+United Arab Emirates,ARE,24.61243288,54.563683,,0.000450450,Exceedance of operational thresholds,port5,Abu Zaby,Present
+Bahrain,BHR,26.18935646,50.66794163,,0.027952640,Tropical cyclone,port1203,Sitrah,RCP8.5
+Pakistan,PAK,24.82327471,66.98321718,21.545352746,,Coastal flooding,port543,Karachi,RCP8.5
+Qatar,QAT,24.96358831,51.56713164,0.329524615,,Pluvial flooding,port1342,Umm Said,RCP8.5
+United Arab Emirates,ARE,25.35368858,56.36875484,0.119682219,0.169462994,All hazards total,port561,Khawr Fakkan,RCP8.5
+Yemen,YEM,12.78186553,44.95494325,0.010653028,,Fluvial flooding,port9,Aden,Present
+Qatar,QAT,25.90850676,51.59049926,0.000160987,0.015987518,Tropical cyclone,port1090,Ras Laffan,Present
+Saudi Arabia,SAU,27.05573014,49.6603903,,0.004684685,Exceedance of operational thresholds,port24,Al Jubayl,Present
+Kuwait,KWT,29.0455478,48.14514574,0.697712627,,Coastal flooding,port743,Mina Al Ahmadi,RCP8.5
+India,IND,17.29523509,73.21867272,0.744558938,0.130283330,Fluvial flooding,port511,JSW Jaigad Port Limited,RCP4.5
+Malaysia,MYS,2.972594826,101.3403063,3.230837957,0.001338079,All hazards total,port960,Port Klang,Present
+India,IND,21.13429214,72.67743533,1.658272612,,Pluvial flooding,port679,Magdalla,RCP8.5
+Yemen,YEM,14.8331155,42.94343741,0.565954315,0.272221800,All hazards total,port18,Al Ahmadi,RCP2.6
+Pakistan,PAK,24.80838458,67.32181857,0.008135718,,Pluvial flooding,port775,Muhamamad Bin Qasim,Present
+Djibouti,DJI,11.59746443,43.10371866,14.672416723,,Coastal flooding,port294,Djibouti,RCP8.5
+United Arab Emirates,ARE,25.27337362,55.290821,0.023152193,,Fluvial flooding,port306,Dubayy,Present
+United States,USA,33.75569193,-118.2437881,3.040252148,0.042141264,Fluvial flooding,port664,Los Angeles,RCP2.6
+Colombia,COL,10.33500602,-75.51291158,0.245682817,1.662459747,Tropical cyclone,port218,Cartagena,RCP8.5
+Iraq,IRQ,30.1137845,47.90182168,,0.000501128,Tropical cyclone,port1341,Umm Qasr,RCP8.5
+Yemen,YEM,14.8331155,42.94343741,0.025219027,,Earthquake,port18,Al Ahmadi,RCP8.5
+Morocco,MAR,35.87985242,-5.511023901,1.406694022,,Coastal flooding,port1265,Tangier-Mediterranean,RCP2.6
+Malaysia,MYS,2.972594826,101.3403063,,0.002562556,Tropical cyclone,port960,Port Klang,RCP8.5
+India,IND,21.70299817,72.57511466,6.799444422,0.636721950,All hazards total,port271,Dahej,Present
+The Netherlands,NLD,51.92228121,4.215144967,3.377810975,0.011922927,Coastal flooding,port1114,Rotterdam,RCP8.5
+Sudan,SDN,19.603933,37.23334445,,0.000380734,Tropical cyclone,port977,Port Sudan,Present
+United Arab Emirates,ARE,24.99941947,55.07781687,0.234479928,0.112966150,Tropical cyclone,port744,Mina Jabal Ali,RCP8.5
+Saudi Arabia,SAU,21.46079659,39.16640594,0.000845184,0.000531281,Tropical cyclone,port518,Jiddah,Present
+United Arab Emirates,ARE,25.35368858,56.36875484,,0.001081081,Exceedance of operational thresholds,port561,Khawr Fakkan,RCP8.5
+United Arab Emirates,ARE,24.12697586,52.71021364,5.567585952,0.061549198,All hazards total,port512,Jabal Az Zannah-Ruways,RCP4.5
+India,IND,22.76296998,69.6220188,0.142661511,0.010738439,Earthquake,port777,Mundra,Present
+India,IND,22.76296998,69.6220188,3.101109843,,Coastal flooding,port777,Mundra,RCP8.5
+Spain,ESP,36.16592191,-5.414266528,3.138077700,0.818808234,All hazards total,port31,Algeciras,RCP4.5
+Saudi Arabia,SAU,26.67168923,50.12291543,,0.014468891,Tropical cyclone,port1091,Ras Tannurah,RCP2.6
+India,IND,22.36483725,69.80786454,10.746566216,0.915796299,All hazards total,port1199,Sikka,RCP2.6
+Yemen,YEM,12.78186553,44.95494325,8.158448122,0.055490076,All hazards total,port9,Aden,RCP2.6
+United States,USA,40.63298387,-74.17942126,40.969080711,0.153008188,Coastal flooding,port815,New York-New Jersey,RCP8.5
+Kuwait,KWT,29.0455478,48.14514574,3.060913798,0.017508309,Fluvial flooding,port743,Mina Al Ahmadi,RCP2.6
+Spain,ESP,36.16592191,-5.414266528,0.115783970,0.010621457,Pluvial flooding,port31,Algeciras,RCP4.5
+Malaysia,MYS,2.972594826,101.3403063,1.553180473,,Coastal flooding,port960,Port Klang,Present
+India,IND,9.969351911,76.25922208,1.515308491,0.240605662,Fluvial flooding,port583,Kochi (Chochin),RCP2.6
+Saudi Arabia,SAU,22.63873353,39.05376029,27.065669238,0.686764029,All hazards total,port1081,Rabigh,RCP8.5
+Spain,ESP,36.16592191,-5.414266528,0.115783970,0.010621457,Pluvial flooding,port31,Algeciras,Present
+South Africa,ZAF,-29.88212961,31.02302243,0.124922422,0.101296212,Tropical cyclone,port311,Durban,RCP2.6
+India,IND,22.36483725,69.80786454,6.813264684,0.734328069,All hazards total,port1199,Sikka,Present
+Egypt,EGY,29.64742882,32.35392159,0.075523146,,Coastal flooding,port828,North Ain Sukhna Port,RCP8.5
+Bahrain,BHR,26.18935646,50.66794163,,0.010225225,Exceedance of operational thresholds,port1203,Sitrah,RCP4.5
+The Netherlands,NLD,51.92228121,4.215144967,,0.012852853,Exceedance of operational thresholds,port1114,Rotterdam,RCP2.6
+United Arab Emirates,ARE,25.41978684,55.45367849,0.005753328,,Coastal flooding,port13,Ajman,Present
+Saudi Arabia,SAU,27.05573014,49.6603903,,0.004684685,Exceedance of operational thresholds,port24,Al Jubayl,RCP8.5
+South Africa,ZAF,-29.88212961,31.02302243,,0.012582583,Exceedance of operational thresholds,port311,Durban,Present
+Iran,IRN,27.14750008,56.20294512,0.253781294,,Coastal flooding,port107,Bandar Abbas,Present
+Saudi Arabia,SAU,21.46079659,39.16640594,4.551705433,0.320913947,All hazards total,port518,Jiddah,RCP2.6
+Kuwait,KWT,29.35210588,47.92389677,0.022922104,0.066687547,Fluvial flooding,port25,Kuwait port,Present
+Egypt,EGY,29.64742882,32.35392159,,4.596433934,Exceedance of operational thresholds,port828,North Ain Sukhna Port,RCP4.5
+Colombia,COL,10.33500602,-75.51291158,1.635004075,,Pluvial flooding,port218,Cartagena,Present
+Oman,OMN,24.51168743,56.6127179,,0.000270270,Exceedance of operational thresholds,port988,Port of Sohar,RCP8.5
+Somalia,SOM,10.4329427,44.9969791,3.919359760,0.063488246,All hazards total,port146,Berbera,RCP2.6
+India,IND,9.969351911,76.25922208,1.706803069,0.495403507,All hazards total,port583,Kochi (Chochin),Present
+United Arab Emirates,ARE,25.46752849,55.49501172,0.165103442,0.099576890,All hazards total,port22,Al Hamriyah LPG Terminal,RCP2.6
+United States,USA,33.75569193,-118.2437881,3.945470842,,Pluvial flooding,port664,Los Angeles,RCP2.6
+Australia,AUS,-27.40850097,153.1455832,0.551686096,,Pluvial flooding,port174,Brisbane,RCP4.5
+United Arab Emirates,ARE,25.41978684,55.45367849,0.001765418,0.021637889,Fluvial flooding,port13,Ajman,RCP2.6
+Qatar,QAT,25.90850676,51.59049926,,0.001171171,Exceedance of operational thresholds,port1090,Ras Laffan,RCP4.5
+United Arab Emirates,ARE,25.46752849,55.49501172,0.004564452,,Fluvial flooding,port22,Al Hamriyah LPG Terminal,RCP2.6
+United Arab Emirates,ARE,25.35368858,56.36875484,0.069111942,,Coastal flooding,port561,Khawr Fakkan,RCP2.6
+Saudi Arabia,SAU,23.95087468,38.27170365,0.749747889,0.013758899,Fluvial flooding,port570,King Fahd Port,RCP4.5
+United Arab Emirates,ARE,25.46752849,55.49501172,0.476005142,,Fluvial flooding,port22,Al Hamriyah LPG Terminal,RCP8.5
+Saudi Arabia,SAU,26.67168923,50.12291543,0.049181980,,Pluvial flooding,port1091,Ras Tannurah,RCP4.5
+United Arab Emirates,ARE,24.61243288,54.563683,,0.000450450,Exceedance of operational thresholds,port5,Abu Zaby,RCP4.5
+Australia,AUS,-27.40850097,153.1455832,3.908432205,0.217761530,Fluvial flooding,port174,Brisbane,RCP4.5
+The Netherlands,NLD,51.92228121,4.215144967,,0.012852853,Exceedance of operational thresholds,port1114,Rotterdam,RCP8.5
+India,IND,18.91732276,72.93965039,124.443742871,5.925191959,All hazards total,port776,Mumbai,RCP4.5
+Saudi Arabia,SAU,26.47626701,50.19439715,,0.000180180,Exceedance of operational thresholds,port275,Damman,Present
+Qatar,QAT,25.90850676,51.59049926,,0.001171171,Exceedance of operational thresholds,port1090,Ras Laffan,RCP2.6
+United Arab Emirates,ARE,25.36312735,55.37623329,0.000630080,,Pluvial flooding,port72,Ash Shariqah,RCP4.5
+Malaysia,MYS,2.972594826,101.3403063,0.797221345,,Fluvial flooding,port960,Port Klang,Present
+Belgium,BEL,51.27935494,4.317802311,0.064434747,0.012513709,Tropical cyclone,port57,Antwerp,RCP4.5
+United Arab Emirates,ARE,25.46752849,55.49501172,0.013085674,0.102502663,Tropical cyclone,port22,Al Hamriyah LPG Terminal,RCP8.5
+United Arab Emirates,ARE,25.35368858,56.36875484,1.376956799e-05,,Pluvial flooding,port561,Khawr Fakkan,Present
+Saudi Arabia,SAU,21.46079659,39.16640594,0.217640415,,Pluvial flooding,port518,Jiddah,Present
+United Arab Emirates,ARE,25.35368858,56.36875484,0.010796806,0.165970571,All hazards total,port561,Khawr Fakkan,Present
+Hong Kong SAR,HKG,22.33510926,114.0966519,18.147513155,2.571453120,All hazards total,port474,Hong Kong,RCP4.5
+Egypt,EGY,29.90416291,32.46211563,0.016086157,,Coastal flooding,port321,El-Adabiya,RCP4.5
+India,IND,22.76296998,69.6220188,2.521235232,,Coastal flooding,port777,Mundra,RCP4.5
+Qatar,QAT,24.96358831,51.56713164,0.000482962,0.055624904,Tropical cyclone,port1342,Umm Said,Present
+Yemen,YEM,14.8331155,42.94343741,0.025219027,,Earthquake,port18,Al Ahmadi,Present
+Saudi Arabia,SAU,26.47626701,50.19439715,2.278413279,0.636037089,Coastal flooding,port275,Damman,RCP8.5
+India,IND,18.91732276,72.93965039,3.431909110,0.428751975,Tropical cyclone,port776,Mumbai,RCP2.6
+Morocco,MAR,35.87985242,-5.511023901,2.858799803,0.155473163,All hazards total,port1265,Tangier-Mediterranean,RCP4.5
+India,IND,18.91732276,72.93965039,2.375215446,0.386156031,Tropical cyclone,port776,Mumbai,Present
+United Arab Emirates,ARE,25.27337362,55.290821,0.031717079,0.090263730,Tropical cyclone,port306,Dubayy,Present
+Malaysia,MYS,2.972594826,101.3403063,29.263546464,0.001348288,All hazards total,port960,Port Klang,RCP4.5
+Saudi Arabia,SAU,22.63873353,39.05376029,7.891289978,0.152440851,Fluvial flooding,port1081,Rabigh,RCP2.6
+Djibouti,DJI,11.59746443,43.10371866,16.762041961,0.115072770,All hazards total,port294,Djibouti,RCP8.5
+India,IND,22.36483725,69.80786454,,0.003603604,Exceedance of operational thresholds,port1199,Sikka,Present
+Belgium,BEL,51.27935494,4.317802311,0.064434747,0.006949373,Tropical cyclone,port57,Antwerp,Present
+Saudi Arabia,SAU,27.05573014,49.6603903,0.042868398,,Pluvial flooding,port24,Al Jubayl,RCP2.6
+Kuwait,KWT,29.35210588,47.92389677,0.014174239,,Pluvial flooding,port25,Kuwait port,Present
+Iran,IRN,28.99153747,50.83467263,0.001531569,,Pluvial flooding,port196,Bushehr,Present
+India,IND,15.40731887,73.80153102,0.876944364,,Coastal flooding,port709,Mormugao,RCP4.5
+Iran,IRN,28.99153747,50.83467263,1.157137020,0.013691222,All hazards total,port196,Bushehr,RCP4.5
+Malaysia,MYS,2.972594826,101.3403063,,0.001338079,Tropical cyclone,port960,Port Klang,Present
+India,IND,21.13429214,72.67743533,57.977104244,1.961087228,All hazards total,port679,Magdalla,RCP8.5
+India,IND,21.13429214,72.67743533,3.771149365,0.210704681,Coastal flooding,port679,Magdalla,RCP2.6
+Saudi Arabia,SAU,26.80319051,49.97698013,0.010280298,,Fluvial flooding,port526,Juaymah,RCP2.6
+Iran,IRN,27.13960482,56.06282679,2.321159099,,Earthquake,port106,Bamdar-E Shahid Reajie,RCP8.5
+India,IND,22.36483725,69.80786454,,0.003603604,Exceedance of operational thresholds,port1199,Sikka,RCP2.6
+Kuwait,KWT,29.0455478,48.14514574,0.515602480,,Coastal flooding,port743,Mina Al Ahmadi,RCP4.5
+United Arab Emirates,ARE,25.36312735,55.37623329,0.041808428,0.158505013,All hazards total,port72,Ash Shariqah,Present
+United States,USA,33.75569193,-118.2437881,5.070438633,0.070021924,Fluvial flooding,port664,Los Angeles,Present
+India,IND,22.36483725,69.80786454,3.002753578,,Pluvial flooding,port1199,Sikka,RCP8.5
+Saudi Arabia,SAU,26.47626701,50.19439715,0.021332216,0.005035362,Coastal flooding,port275,Damman,Present
+United Arab Emirates,ARE,25.41978684,55.45367849,,0.050315315,Exceedance of operational thresholds,port13,Ajman,Present
+Oman,OMN,16.94229498,54.0083198,0.698624807,0.298249539,All hazards total,port746,Mina Raysut,Present
+India,IND,23.0091192,70.21565487,0.169823618,0.477157212,Tropical cyclone,port540,Kandla,RCP2.6
+India,IND,12.93776393,74.81887955,,0.031036036,Exceedance of operational thresholds,port811,New Mangalore,RCP4.5
+Sudan,SDN,19.603933,37.23334445,0.010741869,,Fluvial flooding,port977,Port Sudan,Present
+Colombia,COL,10.33500602,-75.51291158,1.635004075,,Pluvial flooding,port218,Cartagena,RCP2.6
+Iran,IRN,30.4356647,49.06761425,4.546258535,,Coastal flooding,port108,Bandar Khomeyni,RCP4.5
+Belgium,BEL,51.27935494,4.317802311,123.637537981,0.398698882,All hazards total,port57,Antwerp,RCP2.6
+United Arab Emirates,ARE,25.41978684,55.45367849,0.071621784,,Coastal flooding,port13,Ajman,RCP2.6
+Yemen,YEM,12.78186553,44.95494325,0.209869183,,Fluvial flooding,port9,Aden,RCP8.5
+Pakistan,PAK,24.82327471,66.98321718,0.767986676,0.444365876,Tropical cyclone,port543,Karachi,RCP8.5
+Somalia,SOM,10.4329427,44.9969791,0.000473298,,Pluvial flooding,port146,Berbera,Present
+Malaysia,MYS,2.972594826,101.3403063,0.880436140,,Pluvial flooding,port960,Port Klang,Present
+India,IND,17.29523509,73.21867272,,0.001531532,Exceedance of operational thresholds,port511,JSW Jaigad Port Limited,Present
+Iran,IRN,27.14750008,56.20294512,0.009025468,,Earthquake,port107,Bandar Abbas,Present
+United Arab Emirates,ARE,24.99941947,55.07781687,0.378628088,,Fluvial flooding,port744,Mina Jabal Ali,RCP4.5
+United Arab Emirates,ARE,25.20017278,56.35942059,0.019257400,,Fluvial flooding,port362,Fujayrah Harbor,RCP4.5
+Iran,IRN,28.99153747,50.83467263,0.003942808,,Fluvial flooding,port196,Bushehr,RCP4.5
+Australia,AUS,-27.40850097,153.1455832,45.156805630,,Coastal flooding,port174,Brisbane,RCP8.5
+Colombia,COL,10.33500602,-75.51291158,0.245682817,1.632917394,Tropical cyclone,port218,Cartagena,RCP2.6
+United Arab Emirates,ARE,25.27337362,55.290821,0.255489505,0.010462504,Pluvial flooding,port306,Dubayy,RCP4.5
+Qatar,QAT,25.90850676,51.59049926,0.225153399,,Pluvial flooding,port1090,Ras Laffan,RCP8.5
+India,IND,22.76296998,69.6220188,4.136049514,0.793156706,All hazards total,port777,Mundra,Present
+Morocco,MAR,35.87985242,-5.511023901,1.055780417,0.148171823,All hazards total,port1265,Tangier-Mediterranean,Present
+Saudi Arabia,SAU,23.95087468,38.27170365,4.181980170,0.050872588,All hazards total,port570,King Fahd Port,Present
+Bahrain,BHR,26.18935646,50.66794163,,0.010225225,Exceedance of operational thresholds,port1203,Sitrah,RCP2.6
+India,IND,15.40731887,73.80153102,2.904169595,1.067495818,All hazards total,port709,Mormugao,RCP8.5
+Egypt,EGY,29.64742882,32.35392159,,4.596433934,Exceedance of operational thresholds,port828,North Ain Sukhna Port,Present
+United Arab Emirates,ARE,25.46752849,55.49501172,0.049124774,,Earthquake,port22,Al Hamriyah LPG Terminal,RCP2.6
+Qatar,QAT,24.96358831,51.56713164,0.002737733,0.056856704,Tropical cyclone,port1342,Umm Said,RCP8.5
+Spain,ESP,41.33797839,2.146489899,0.025028403,0.006714231,Tropical cyclone,port118,Barcelona,RCP8.5
+India,IND,18.91732276,72.93965039,75.554739239,4.539790779,Coastal flooding,port776,Mumbai,RCP4.5
+The Netherlands,NLD,51.92228121,4.215144967,0.047006080,0.150966338,Tropical cyclone,port1114,Rotterdam,RCP4.5
+Somalia,SOM,10.4329427,44.9969791,0.001377337,0.035019778,Tropical cyclone,port146,Berbera,RCP2.6
+Iraq,IRQ,30.1137845,47.90182168,5.038375763,0.146814377,All hazards total,port1341,Umm Qasr,RCP8.5
+Saudi Arabia,SAU,26.80319051,49.97698013,0.010449313,,Pluvial flooding,port526,Juaymah,RCP8.5
+India,IND,22.36483725,69.80786454,0.103215161,,Coastal flooding,port1199,Sikka,Present
+Saudi Arabia,SAU,27.05573014,49.6603903,0.058261366,,Fluvial flooding,port24,Al Jubayl,RCP8.5
+Yemen,YEM,12.78186553,44.95494325,7.711478552,,Coastal flooding,port9,Aden,RCP2.6
+Bahrain,BHR,26.18935646,50.66794163,1.223829494,0.037870447,All hazards total,port1203,Sitrah,RCP2.6
+United Arab Emirates,ARE,25.46752849,55.49501172,0.022168473,,Fluvial flooding,port22,Al Hamriyah LPG Terminal,RCP4.5
+Spain,ESP,41.33797839,2.146489899,8.574604731,0.121414729,All hazards total,port118,Barcelona,RCP2.6
+Brazil,BRA,-23.91706787,-46.33656353,,0.021689189,Exceedance of operational thresholds,port1160,Santos,RCP2.6
+South Africa,ZAF,-29.88212961,31.02302243,9.340089494,,Coastal flooding,port311,Durban,RCP2.6
+Yemen,YEM,14.8331155,42.94343741,0.006070200,0.030407418,Tropical cyclone,port18,Al Ahmadi,Present
+Bahrain,BHR,26.18935646,50.66794163,0.004348609,,Pluvial flooding,port1203,Sitrah,Present
+Yemen,YEM,14.8331155,42.94343741,0.081094004,0.037686662,Fluvial flooding,port18,Al Ahmadi,Present
+India,IND,23.0091192,70.21565487,4.370730337,0.578863566,All hazards total,port540,Kandla,RCP4.5
+India,IND,22.76296998,69.6220188,,0.017027027,Exceedance of operational thresholds,port777,Mundra,RCP4.5
+Morocco,MAR,35.87985242,-5.511023901,,0.055375375,Exceedance of operational thresholds,port1265,Tangier-Mediterranean,RCP8.5
+Iran,IRN,27.13960482,56.06282679,0.754082359,,Fluvial flooding,port106,Bamdar-E Shahid Reajie,RCP4.5
+India,IND,22.76296998,69.6220188,0.348811942,,Pluvial flooding,port777,Mundra,Present
+The Netherlands,NLD,51.92228121,4.215144967,18.210732201,0.177417366,All hazards total,port1114,Rotterdam,RCP4.5
+Jordan,JOR,29.45171189,34.95864074,0.426976556,0.016972656,Earthquake,port19,Al Aqabah,Present
+Australia,AUS,-27.40850097,153.1455832,0.570538027,0.429127174,Tropical cyclone,port174,Brisbane,RCP2.6
+United Arab Emirates,ARE,24.99941947,55.07781687,5.457122798,,Fluvial flooding,port744,Mina Jabal Ali,RCP8.5
+United Arab Emirates,ARE,24.12697586,52.71021364,2.372497777,,Coastal flooding,port512,Jabal Az Zannah-Ruways,RCP4.5
+United Arab Emirates,ARE,25.36312735,55.37623329,0.059965601,0.160809317,All hazards total,port72,Ash Shariqah,RCP4.5
+United Arab Emirates,ARE,25.96728647,56.06305892,0.052078151,,Earthquake,port747,Mina Saqr,RCP4.5
+India,IND,22.76296998,69.6220188,,0.017027027,Exceedance of operational thresholds,port777,Mundra,RCP2.6
+United Arab Emirates,ARE,24.12697586,52.71021364,1.699980145,,Fluvial flooding,port512,Jabal Az Zannah-Ruways,Present
+Saudi Arabia,SAU,26.80319051,49.97698013,0.010449313,,Pluvial flooding,port526,Juaymah,RCP4.5
+India,IND,21.70299817,72.57511466,5.187369471,0.607157154,Tropical cyclone,port271,Dahej,RCP4.5
+Saudi Arabia,SAU,26.80319051,49.97698013,0.100296648,,Coastal flooding,port526,Juaymah,Present
+Pakistan,PAK,24.82327471,66.98321718,0.767986676,0.441605201,Tropical cyclone,port543,Karachi,RCP4.5
+Colombia,COL,10.33500602,-75.51291158,0.245682817,1.612346870,Tropical cyclone,port218,Cartagena,RCP4.5
+Djibouti,DJI,11.59746443,43.10371866,0.043854980,0.011979634,Tropical cyclone,port294,Djibouti,RCP4.5
+United Arab Emirates,ARE,24.61243288,54.563683,0.015169478,0.094817920,Tropical cyclone,port5,Abu Zaby,RCP8.5
+Belgium,BEL,51.27935494,4.317802311,128.588824691,0.416654587,All hazards total,port57,Antwerp,RCP4.5
+Djibouti,DJI,11.59746443,43.10371866,0.092458471,,Fluvial flooding,port294,Djibouti,RCP8.5
+Malaysia,MYS,2.972594826,101.3403063,27.044954267,0.001385390,All hazards total,port960,Port Klang,RCP2.6
+Malaysia,MYS,2.972594826,101.3403063,,0.001385390,Tropical cyclone,port960,Port Klang,RCP2.6
+Sudan,SDN,19.603933,37.23334445,0.066226038,0.000394420,All hazards total,port977,Port Sudan,RCP8.5
+United Arab Emirates,ARE,25.36312735,55.37623329,0.000630080,,Pluvial flooding,port72,Ash Shariqah,RCP2.6
+India,IND,22.76296998,69.6220188,3.706252703,1.016877250,Tropical cyclone,port777,Mundra,RCP4.5
+Iran,IRN,30.4356647,49.06761425,4.335117990,,Coastal flooding,port108,Bandar Khomeyni,RCP2.6
+United Arab Emirates,ARE,25.41978684,55.45367849,,0.050315315,Exceedance of operational thresholds,port13,Ajman,RCP8.5
+Saudi Arabia,SAU,22.63873353,39.05376029,10.007638469,0.267322138,All hazards total,port1081,Rabigh,RCP2.6
+Pakistan,PAK,24.80838458,67.32181857,12.673626777,0.593869487,All hazards total,port775,Muhamamad Bin Qasim,Present
+Iran,IRN,27.13960482,56.06282679,0.066180712,0.150740136,Tropical cyclone,port106,Bamdar-E Shahid Reajie,RCP4.5
+India,IND,17.29523509,73.21867272,0.013871362,0.008104482,Earthquake,port511,JSW Jaigad Port Limited,RCP8.5
+Saudi Arabia,SAU,26.80319051,49.97698013,,0.128513514,Exceedance of operational thresholds,port526,Juaymah,RCP4.5
+Oman,OMN,16.94229498,54.0083198,0.392403448,0.296515538,Tropical cyclone,port746,Mina Raysut,RCP2.6
+United Arab Emirates,ARE,24.12697586,52.71021364,1.629374155,,Fluvial flooding,port512,Jabal Az Zannah-Ruways,RCP4.5
+United Arab Emirates,ARE,25.41978684,55.45367849,0.018840935,0.161347354,Tropical cyclone,port13,Ajman,RCP4.5
+Yemen,YEM,12.78186553,44.95494325,0.077158383,,Earthquake,port9,Aden,RCP4.5
+United Arab Emirates,ARE,24.12697586,52.71021364,105.830872750,0.061955665,All hazards total,port512,Jabal Az Zannah-Ruways,RCP8.5
+United Arab Emirates,ARE,25.20017278,56.35942059,0.342945302,,Pluvial flooding,port362,Fujayrah Harbor,RCP4.5
+United Arab Emirates,ARE,25.46752849,55.49501172,0.049124774,,Earthquake,port22,Al Hamriyah LPG Terminal,RCP4.5
+United Arab Emirates,ARE,25.20017278,56.35942059,0.006201717,,Fluvial flooding,port362,Fujayrah Harbor,Present
+Colombia,COL,10.33500602,-75.51291158,3.973685180,2.531292763,All hazards total,port218,Cartagena,RCP8.5
+United States,USA,40.63298387,-74.17942126,7.919827448,,Pluvial flooding,port815,New York-New Jersey,RCP2.6
+Egypt,EGY,29.90416291,32.46211563,0.016086157,11.647710210,All hazards total,port321,El-Adabiya,RCP4.5
+Hong Kong SAR,HKG,22.33510926,114.0966519,1.457474246,,Pluvial flooding,port474,Hong Kong,RCP8.5
+United Arab Emirates,ARE,25.27337362,55.290821,,0.000270270,Exceedance of operational thresholds,port306,Dubayy,Present
+Oman,OMN,24.51168743,56.6127179,20.762256506,3.931260258,All hazards total,port988,Port of Sohar,RCP4.5
+Saudi Arabia,SAU,26.67168923,50.12291543,0.049181980,,Pluvial flooding,port1091,Ras Tannurah,RCP8.5
+United Arab Emirates,ARE,25.36312735,55.37623329,0.031846484,0.160809317,Tropical cyclone,port72,Ash Shariqah,RCP4.5
+India,IND,23.0091192,70.21565487,0.294852013,,Earthquake,port540,Kandla,RCP8.5
+Oman,OMN,24.51168743,56.6127179,0.067839487,0.194431664,Tropical cyclone,port988,Port of Sohar,RCP4.5
+United States,USA,33.75569193,-118.2437881,4.521793837,,Coastal flooding,port664,Los Angeles,RCP8.5
+Brazil,BRA,-23.91706787,-46.33656353,,0.021689189,Exceedance of operational thresholds,port1160,Santos,Present
+Iran,IRN,28.99153747,50.83467263,,0.013631236,Tropical cyclone,port196,Bushehr,RCP2.6
+United States,USA,40.63298387,-74.17942126,36.746632376,0.137089641,Coastal flooding,port815,New York-New Jersey,RCP4.5
+United Arab Emirates,ARE,25.96728647,56.06305892,0.190545199,,Pluvial flooding,port747,Mina Saqr,RCP4.5
+Somalia,SOM,10.4329427,44.9969791,0.001377337,0.034673430,Tropical cyclone,port146,Berbera,Present
+Saudi Arabia,SAU,21.46079659,39.16640594,10.229658612,0.775808985,Fluvial flooding,port518,Jiddah,RCP8.5
+United Arab Emirates,ARE,24.99941947,55.07781687,1.318143422,,Pluvial flooding,port744,Mina Jabal Ali,Present
+Qatar,QAT,25.90850676,51.59049926,0.225153399,,Pluvial flooding,port1090,Ras Laffan,RCP2.6
+United States,USA,40.63298387,-74.17942126,68.987939862,1.606026873,All hazards total,port815,New York-New Jersey,RCP2.6
+Colombia,COL,10.33500602,-75.51291158,,0.863018018,Exceedance of operational thresholds,port218,Cartagena,RCP8.5
+Djibouti,DJI,11.59746443,43.10371866,0.001955833,,Pluvial flooding,port294,Djibouti,RCP4.5
+Saudi Arabia,SAU,22.63873353,39.05376029,0.134955424,0.115199866,Coastal flooding,port1081,Rabigh,RCP4.5
+India,IND,22.76296998,69.6220188,6.322927063,0.244833916,Fluvial flooding,port777,Mundra,RCP2.6
+India,IND,21.70299817,72.57511466,0.959779741,,Pluvial flooding,port271,Dahej,Present
+India,IND,18.91732276,72.93965039,9.945939635,0.224306151,Fluvial flooding,port776,Mumbai,Present
+Saudi Arabia,SAU,27.05573014,49.6603903,0.051105947,0.017787708,All hazards total,port24,Al Jubayl,Present
+Iran,IRN,27.13960482,56.06282679,2.321159099,,Earthquake,port106,Bamdar-E Shahid Reajie,Present
+Colombia,COL,10.33500602,-75.51291158,3.089256418,0.010621457,Fluvial flooding,port218,Cartagena,Present
+Brazil,BRA,-23.91706787,-46.33656353,0.426413284,,Pluvial flooding,port1160,Santos,RCP8.5
+Sudan,SDN,19.603933,37.23334445,0.006869112,,Fluvial flooding,port977,Port Sudan,RCP4.5
+India,IND,15.40731887,73.80153102,0.012376422,0.224679487,Tropical cyclone,port709,Mormugao,Present
+United States,USA,33.75569193,-118.2437881,0.050839832,0.033740707,Tropical cyclone,port664,Los Angeles,RCP8.5
+Iran,IRN,27.14750008,56.20294512,0.017721291,0.003985716,Pluvial flooding,port107,Bandar Abbas,RCP8.5
+Kuwait,KWT,29.0455478,48.14514574,1.370180021,,Pluvial flooding,port743,Mina Al Ahmadi,RCP4.5
+Morocco,MAR,35.87985242,-5.511023901,1.619709099,,Coastal flooding,port1265,Tangier-Mediterranean,RCP4.5
+Iran,IRN,27.13960482,56.06282679,31.050203323,,Coastal flooding,port106,Bamdar-E Shahid Reajie,RCP2.6
+United Arab Emirates,ARE,25.20017278,56.35942059,0.342945302,,Pluvial flooding,port362,Fujayrah Harbor,Present
+South Africa,ZAF,-29.88212961,31.02302243,8.813938567,0.146045039,Fluvial flooding,port311,Durban,Present
+India,IND,12.93776393,74.81887955,,0.031036036,Exceedance of operational thresholds,port811,New Mangalore,RCP8.5
+Colombia,COL,10.33500602,-75.51291158,3.551021542,0.010422102,Fluvial flooding,port218,Cartagena,RCP2.6
+Pakistan,PAK,24.82327471,66.98321718,0.764301465,0.426884381,Tropical cyclone,port543,Karachi,Present
+Colombia,COL,10.33500602,-75.51291158,5.431708433,2.506357515,All hazards total,port218,Cartagena,RCP2.6
+Oman,OMN,16.94229498,54.0083198,1.719572459,0.340741901,All hazards total,port746,Mina Raysut,RCP8.5
+Iran,IRN,27.13960482,56.06282679,1.281373994,,Pluvial flooding,port106,Bamdar-E Shahid Reajie,RCP8.5
+United Arab Emirates,ARE,25.35368858,56.36875484,0.000103021,,Fluvial flooding,port561,Khawr Fakkan,RCP2.6
+United Arab Emirates,ARE,25.36312735,55.37623329,0.000630080,,Pluvial flooding,port72,Ash Shariqah,Present
+Somalia,SOM,10.4329427,44.9969791,0.024530064,,Fluvial flooding,port146,Berbera,RCP2.6
+The Netherlands,NLD,51.92228121,4.215144967,16.094629538,0.172114561,All hazards total,port1114,Rotterdam,Present
+India,IND,22.36483725,69.80786454,1.901514076,0.730724465,Tropical cyclone,port1199,Sikka,Present
+India,IND,20.90789389,71.46568355,1.042869191,0.381492678,Tropical cyclone,port907,Pipavav,RCP4.5
+Saudi Arabia,SAU,26.80319051,49.97698013,,0.128513514,Exceedance of operational thresholds,port526,Juaymah,RCP2.6
+Malaysia,MYS,2.972594826,101.3403063,28.089798779,,Coastal flooding,port960,Port Klang,RCP4.5
+Saudi Arabia,SAU,27.05573014,49.6603903,0.042868398,,Pluvial flooding,port24,Al Jubayl,Present
+India,IND,22.36483725,69.80786454,3.197963725,0.912192695,Tropical cyclone,port1199,Sikka,RCP2.6
+India,IND,20.90789389,71.46568355,0.048419353,,Coastal flooding,port907,Pipavav,Present
+The Netherlands,NLD,51.92228121,4.215144967,2.723246622,0.009612460,Coastal flooding,port1114,Rotterdam,RCP4.5
+India,IND,23.0091192,70.21565487,23.490889450,1.846540899,All hazards total,port540,Kandla,RCP8.5
+Somalia,SOM,10.4329427,44.9969791,4.707585703,,Coastal flooding,port146,Berbera,RCP8.5
+Kuwait,KWT,29.35210588,47.92389677,,0.000502886,Tropical cyclone,port25,Kuwait port,Present
+India,IND,22.76296998,69.6220188,0.348811942,,Pluvial flooding,port777,Mundra,RCP4.5
+Iran,IRN,27.13960482,56.06282679,36.442259948,0.150740136,All hazards total,port106,Bamdar-E Shahid Reajie,RCP4.5
+Qatar,QAT,25.90850676,51.59049926,0.745238411,0.017813490,All hazards total,port1090,Ras Laffan,RCP8.5
+India,IND,18.91732276,72.93965039,16.814209260,0.810524823,All hazards total,port776,Mumbai,Present
+India,IND,22.76296998,69.6220188,0.855852477,,Coastal flooding,port777,Mundra,Present
+India,IND,22.36483725,69.80786454,0.277820150,,Coastal flooding,port1199,Sikka,RCP2.6
+Kuwait,KWT,29.35210588,47.92389677,0.363336421,,Coastal flooding,port25,Kuwait port,RCP8.5
+India,IND,22.76296998,69.6220188,9.968441091,0.393825225,Fluvial flooding,port777,Mundra,RCP8.5
+Iran,IRN,30.4356647,49.06761425,,0.000360360,Exceedance of operational thresholds,port108,Bandar Khomeyni,RCP4.5
+Yemen,YEM,12.78186553,44.95494325,8.442904472,0.055762502,All hazards total,port9,Aden,RCP4.5
+Iran,IRN,27.13960482,56.06282679,32.019463784,,Coastal flooding,port106,Bamdar-E Shahid Reajie,RCP4.5
+Yemen,YEM,12.78186553,44.95494325,0.093011683,0.053013901,Tropical cyclone,port9,Aden,Present
+India,IND,17.29523509,73.21867272,6.351972100,,Coastal flooding,port511,JSW Jaigad Port Limited,RCP4.5
+United Arab Emirates,ARE,25.35368858,56.36875484,1.376956799e-05,,Pluvial flooding,port561,Khawr Fakkan,RCP8.5
+India,IND,9.969351911,76.25922208,0.031515126,,Pluvial flooding,port583,Kochi (Chochin),Present
+Bahrain,BHR,26.18935646,50.66794163,1.219480885,,Coastal flooding,port1203,Sitrah,RCP2.6
+United Arab Emirates,ARE,25.41978684,55.45367849,0.107287077,0.317753005,All hazards total,port13,Ajman,RCP4.5
+United Arab Emirates,ARE,25.41978684,55.45367849,0.172834271,2.364724679,Fluvial flooding,port13,Ajman,RCP8.5
+Iran,IRN,27.14750008,56.20294512,0.287395345,0.149028458,All hazards total,port107,Bandar Abbas,Present
+Yemen,YEM,12.78186553,44.95494325,0.077158383,,Earthquake,port9,Aden,RCP2.6
+United States,USA,33.75569193,-118.2437881,3.844878209,0.053183901,Fluvial flooding,port664,Los Angeles,RCP8.5
+Spain,ESP,36.16592191,-5.414266528,,0.320056056,Exceedance of operational thresholds,port31,Algeciras,Present
+United Arab Emirates,ARE,24.99941947,55.07781687,0.234479928,0.113227513,Tropical cyclone,port744,Mina Jabal Ali,RCP2.6
+India,IND,17.29523509,73.21867272,6.114768217,0.336442722,All hazards total,port511,JSW Jaigad Port Limited,RCP2.6
+India,IND,22.36483725,69.80786454,3.002753578,,Pluvial flooding,port1199,Sikka,RCP2.6
+India,IND,12.93776393,74.81887955,4.230585145,0.448612889,Fluvial flooding,port811,New Mangalore,RCP2.6
+Saudi Arabia,SAU,27.05573014,49.6603903,0.042868398,,Pluvial flooding,port24,Al Jubayl,RCP4.5
+Brazil,BRA,-23.91706787,-46.33656353,0.426413284,,Pluvial flooding,port1160,Santos,Present
+Saudi Arabia,SAU,26.80319051,49.97698013,,0.128513514,Exceedance of operational thresholds,port526,Juaymah,RCP8.5
+Egypt,EGY,29.64742882,32.35392159,0.058474029,4.597552017,All hazards total,port828,North Ain Sukhna Port,RCP2.6
+Malaysia,MYS,2.972594826,101.3403063,0.880436140,,Pluvial flooding,port960,Port Klang,RCP4.5
+Pakistan,PAK,24.80838458,67.32181857,28.592239160,0.751975331,All hazards total,port775,Muhamamad Bin Qasim,RCP8.5
+United Arab Emirates,ARE,24.12697586,52.71021364,1.564909082,,Pluvial flooding,port512,Jabal Az Zannah-Ruways,RCP4.5
+India,IND,21.13429214,72.67743533,12.574676944,0.683774225,Tropical cyclone,port679,Magdalla,RCP8.5
+Iran,IRN,28.99153747,50.83467263,0.001670496,,Fluvial flooding,port196,Bushehr,Present
+United Arab Emirates,ARE,24.99941947,55.07781687,2.077780961,0.113227513,All hazards total,port744,Mina Jabal Ali,RCP2.6
+Iran,IRN,27.13960482,56.06282679,0.066180712,0.149494057,Tropical cyclone,port106,Bamdar-E Shahid Reajie,RCP8.5
+United Arab Emirates,ARE,25.20017278,56.35942059,29.569577798,0.169881096,All hazards total,port362,Fujayrah Harbor,RCP2.6
+Qatar,QAT,25.90850676,51.59049926,0.225153399,,Pluvial flooding,port1090,Ras Laffan,RCP4.5
+Iran,IRN,27.13960482,56.06282679,42.225994207,0.149494057,All hazards total,port106,Bamdar-E Shahid Reajie,RCP8.5
+Iraq,IRQ,30.1137845,47.90182168,,0.000495888,Tropical cyclone,port1341,Umm Qasr,RCP2.6
+Saudi Arabia,SAU,26.67168923,50.12291543,,0.014532116,Tropical cyclone,port1091,Ras Tannurah,RCP4.5
+Iran,IRN,27.14750008,56.20294512,6.544373370,,Coastal flooding,port107,Bandar Abbas,RCP8.5
+Morocco,MAR,35.87985242,-5.511023901,2.545905901,0.156267349,All hazards total,port1265,Tangier-Mediterranean,RCP2.6
+Kuwait,KWT,29.35210588,47.92389677,0.014174239,,Pluvial flooding,port25,Kuwait port,RCP8.5
+Yemen,YEM,14.8331155,42.94343741,0.006070200,0.030855045,Tropical cyclone,port18,Al Ahmadi,RCP4.5
+South Africa,ZAF,-29.88212961,31.02302243,4.294429925,,Pluvial flooding,port311,Durban,Present
+Kuwait,KWT,29.0455478,48.14514574,1.370180021,,Pluvial flooding,port743,Mina Al Ahmadi,RCP8.5
+United Arab Emirates,ARE,25.96728647,56.06305892,0.628374815,,Coastal flooding,port747,Mina Saqr,RCP2.6
+Saudi Arabia,SAU,22.63873353,39.05376029,0.789179011,0.017914651,Fluvial flooding,port1081,Rabigh,RCP4.5
+Hong Kong SAR,HKG,22.33510926,114.0966519,0.804646304,0.027724615,Fluvial flooding,port474,Hong Kong,RCP2.6
+Saudi Arabia,SAU,22.63873353,39.05376029,0.018204366,0.015004698,Coastal flooding,port1081,Rabigh,Present
+Saudi Arabia,SAU,26.67168923,50.12291543,0.049181980,,Pluvial flooding,port1091,Ras Tannurah,RCP2.6
+United Arab Emirates,ARE,25.36312735,55.37623329,0.010699805,,Fluvial flooding,port72,Ash Shariqah,Present
+Saudi Arabia,SAU,26.67168923,50.12291543,,0.094864865,Exceedance of operational thresholds,port1091,Ras Tannurah,RCP2.6
+United Arab Emirates,ARE,25.20017278,56.35942059,0.109182142,,Earthquake,port362,Fujayrah Harbor,RCP8.5
+Egypt,EGY,29.90416291,32.46211563,0.023287879,11.647710210,All hazards total,port321,El-Adabiya,RCP8.5
+Kuwait,KWT,29.35210588,47.92389677,0.014174239,,Pluvial flooding,port25,Kuwait port,RCP2.6
+India,IND,15.40731887,73.80153102,0.220160673,0.201414485,Pluvial flooding,port709,Mormugao,Present
+United Arab Emirates,ARE,25.46752849,55.49501172,0.049124774,,Earthquake,port22,Al Hamriyah LPG Terminal,RCP8.5
+Pakistan,PAK,24.80838458,67.32181857,8.550841868,0.137120402,Fluvial flooding,port775,Muhamamad Bin Qasim,RCP8.5
+Spain,ESP,41.33797839,2.146489899,5.136845447,0.056539844,Fluvial flooding,port118,Barcelona,RCP8.5
+India,IND,17.29523509,73.21867272,0.004219509,,Pluvial flooding,port511,JSW Jaigad Port Limited,RCP2.6
+Saudi Arabia,SAU,21.46079659,39.16640594,0.576189057,0.039026800,Fluvial flooding,port518,Jiddah,Present
+India,IND,12.93776393,74.81887955,0.282040290,0.348583168,Tropical cyclone,port811,New Mangalore,RCP8.5
+Iran,IRN,30.4356647,49.06761425,,0.000360360,Exceedance of operational thresholds,port108,Bandar Khomeyni,Present
+Oman,OMN,24.51168743,56.6127179,0.054178343,0.186481004,Tropical cyclone,port988,Port of Sohar,RCP2.6
+India,IND,23.0091192,70.21565487,0.217154799,0.013331533,Fluvial flooding,port540,Kandla,RCP4.5
+United States,USA,40.63298387,-74.17942126,18.412279240,1.158315808,Tropical cyclone,port815,New York-New Jersey,RCP4.5
+Yemen,YEM,14.8331155,42.94343741,0.490547363,0.230873191,Fluvial flooding,port18,Al Ahmadi,RCP2.6
+Jordan,JOR,29.45171189,34.95864074,0.426976556,0.016972656,All hazards total,port19,Al Aqabah,RCP8.5
+Iran,IRN,27.14750008,56.20294512,0.008081286,,Fluvial flooding,port107,Bandar Abbas,RCP2.6
+Iran,IRN,27.14750008,56.20294512,5.588299957,,Coastal flooding,port107,Bandar Abbas,RCP2.6
+India,IND,21.70299817,72.57511466,3.603453561,0.545631986,Tropical cyclone,port271,Dahej,RCP2.6
+India,IND,21.13429214,72.67743533,6.152455268,0.552725410,Tropical cyclone,port679,Magdalla,Present
+Sudan,SDN,19.603933,37.23334445,0.064806378,,Fluvial flooding,port977,Port Sudan,RCP8.5
+India,IND,9.969351911,76.25922208,0.031515126,,Pluvial flooding,port583,Kochi (Chochin),RCP2.6
+United States,USA,40.63298387,-74.17942126,7.919827448,,Pluvial flooding,port815,New York-New Jersey,RCP8.5
+India,IND,21.13429214,72.67743533,3.997369716,0.223541636,Coastal flooding,port679,Magdalla,RCP4.5
+United States,USA,33.75569193,-118.2437881,7.740369029,0.047508426,Earthquake,port664,Los Angeles,Present
+Iran,IRN,30.4356647,49.06761425,3.431149381,,Fluvial flooding,port108,Bandar Khomeyni,RCP8.5
+India,IND,17.29523509,73.21867272,0.948472822,0.185403429,Fluvial flooding,port511,JSW Jaigad Port Limited,RCP2.6
+Oman,OMN,24.51168743,56.6127179,18.366218862,,Coastal flooding,port988,Port of Sohar,RCP4.5
+United Arab Emirates,ARE,25.20017278,56.35942059,29.809755073,0.166843235,All hazards total,port362,Fujayrah Harbor,RCP4.5
+Egypt,EGY,29.90416291,32.46211563,,11.647710210,Exceedance of operational thresholds,port321,El-Adabiya,RCP2.6
+The Netherlands,NLD,51.92228121,4.215144967,15.440479499,0.003985716,Pluvial flooding,port1114,Rotterdam,RCP2.6
+Egypt,EGY,29.90416291,32.46211563,0.017517578,11.647710210,All hazards total,port321,El-Adabiya,RCP2.6
+Belgium,BEL,51.27935494,4.317802311,,0.018055556,Exceedance of operational thresholds,port57,Antwerp,RCP4.5
+Kuwait,KWT,29.35210588,47.92389677,0.239482759,0.017471669,All hazards total,port25,Kuwait port,RCP4.5
+United Arab Emirates,ARE,25.35368858,56.36875484,0.075265764,0.164760460,All hazards total,port561,Khawr Fakkan,RCP2.6
+Iran,IRN,30.4356647,49.06761425,0.029485984,,Pluvial flooding,port108,Bandar Khomeyni,Present
+Belgium,BEL,51.27935494,4.317802311,15.666165901,,Pluvial flooding,port57,Antwerp,RCP4.5
+United Arab Emirates,ARE,24.61243288,54.563683,24.904817622,3.648881305,Coastal flooding,port5,Abu Zaby,RCP2.6
+United Arab Emirates,ARE,24.12697586,52.71021364,0.000804937,0.061278220,Tropical cyclone,port512,Jabal Az Zannah-Ruways,RCP2.6
+United Arab Emirates,ARE,24.99941947,55.07781687,2.457507238,0.111989473,All hazards total,port744,Mina Jabal Ali,RCP4.5
+Bahrain,BHR,26.18935646,50.66794163,,0.010225225,Exceedance of operational thresholds,port1203,Sitrah,Present
+United States,USA,33.75569193,-118.2437881,,0.067162162,Exceedance of operational thresholds,port664,Los Angeles,RCP4.5
+Qatar,QAT,25.90850676,51.59049926,0.157581242,,Fluvial flooding,port1090,Ras Laffan,Present
+Somalia,SOM,10.4329427,44.9969791,3.892979060,,Coastal flooding,port146,Berbera,RCP2.6
+India,IND,21.13429214,72.67743533,30.035918820,0.770125948,Fluvial flooding,port679,Magdalla,RCP2.6
+United Arab Emirates,ARE,25.35368858,56.36875484,0.074168582,,Coastal flooding,port561,Khawr Fakkan,RCP4.5
+United Arab Emirates,ARE,24.12697586,52.71021364,3.589139528,0.060600775,All hazards total,port512,Jabal Az Zannah-Ruways,Present
+India,IND,12.93776393,74.81887955,0.214722313,0.346542044,Tropical cyclone,port811,New Mangalore,RCP4.5
+Hong Kong SAR,HKG,22.33510926,114.0966519,,0.009594595,Exceedance of operational thresholds,port474,Hong Kong,RCP2.6
+India,IND,20.90789389,71.46568355,0.145653677,,Pluvial flooding,port907,Pipavav,RCP4.5
+Belgium,BEL,51.27935494,4.317802311,28.565630280,0.096678953,Coastal flooding,port57,Antwerp,Present
+Somalia,SOM,10.4329427,44.9969791,4.107473047,0.063626785,All hazards total,port146,Berbera,RCP4.5
+Jordan,JOR,29.45171189,34.95864074,0.426976556,0.016972656,Earthquake,port19,Al Aqabah,RCP2.6
+Pakistan,PAK,24.82327471,66.98321718,0.480441809,0.073361843,Fluvial flooding,port543,Karachi,Present
+South Africa,ZAF,-29.88212961,31.02302243,4.294429925,,Pluvial flooding,port311,Durban,RCP4.5
+Colombia,COL,10.33500602,-75.51291158,,0.863018018,Exceedance of operational thresholds,port218,Cartagena,RCP2.6
+Yemen,YEM,12.78186553,44.95494325,9.867070553,,Coastal flooding,port9,Aden,RCP8.5
+United Arab Emirates,ARE,24.61243288,54.563683,0.015169478,0.093206345,Tropical cyclone,port5,Abu Zaby,RCP2.6
+United Arab Emirates,ARE,25.41978684,55.45367849,,0.050315315,Exceedance of operational thresholds,port13,Ajman,RCP4.5
+Kuwait,KWT,29.0455478,48.14514574,2.412192208,0.013119648,Fluvial flooding,port743,Mina Al Ahmadi,Present
+Kuwait,KWT,29.0455478,48.14514574,0.638194478,0.005436613,Fluvial flooding,port743,Mina Al Ahmadi,RCP4.5
+Iraq,IRQ,30.1137845,47.90182168,0.004040362,,Pluvial flooding,port1341,Umm Qasr,RCP2.6
+Qatar,QAT,25.90850676,51.59049926,0.519709375,,Fluvial flooding,port1090,Ras Laffan,RCP8.5
+Iran,IRN,27.13960482,56.06282679,1.281373994,,Pluvial flooding,port106,Bamdar-E Shahid Reajie,RCP4.5
+India,IND,18.91732276,72.93965039,3.324294102,0.200062641,Coastal flooding,port776,Mumbai,Present
+Kuwait,KWT,29.0455478,48.14514574,0.073094311,,Coastal flooding,port743,Mina Al Ahmadi,Present
+Yemen,YEM,14.8331155,42.94343741,0.029527750,0.012843699,Fluvial flooding,port18,Al Ahmadi,RCP4.5
+Saudi Arabia,SAU,26.47626701,50.19439715,,0.000180180,Exceedance of operational thresholds,port275,Damman,RCP2.6
+Spain,ESP,36.16592191,-5.414266528,0.306674681,,Coastal flooding,port31,Algeciras,RCP2.6
+United Arab Emirates,ARE,25.35368858,56.36875484,0.002778361,,Fluvial flooding,port561,Khawr Fakkan,RCP8.5
+Iraq,IRQ,30.1137845,47.90182168,3.423951942,,Coastal flooding,port1341,Umm Qasr,RCP8.5
+United Arab Emirates,ARE,25.96728647,56.06305892,0.038519588,0.160465846,Tropical cyclone,port747,Mina Saqr,Present
+India,IND,23.0091192,70.21565487,0.294852013,,Earthquake,port540,Kandla,RCP2.6
+India,IND,21.13429214,72.67743533,,0.002162162,Exceedance of operational thresholds,port679,Magdalla,RCP4.5
+Brazil,BRA,-23.91706787,-46.33656353,21.112634674,0.307202290,All hazards total,port1160,Santos,RCP4.5
+India,IND,21.13429214,72.67743533,,0.002162162,Exceedance of operational thresholds,port679,Magdalla,RCP8.5
+India,IND,9.969351911,76.25922208,4.466903442,0.936618393,All hazards total,port583,Kochi (Chochin),RCP4.5
+India,IND,21.13429214,72.67743533,,0.002162162,Exceedance of operational thresholds,port679,Magdalla,Present
+Djibouti,DJI,11.59746443,43.10371866,15.045948747,0.114455652,All hazards total,port294,Djibouti,RCP2.6
+Saudi Arabia,SAU,23.95087468,38.27170365,1.241286873,,Pluvial flooding,port570,King Fahd Port,RCP4.5
+Iran,IRN,28.99153747,50.83467263,,0.013481271,Tropical cyclone,port196,Bushehr,Present
+Iran,IRN,28.99153747,50.83467263,0.003119284,,Fluvial flooding,port196,Bushehr,RCP2.6
+Iran,IRN,27.14750008,56.20294512,6.585048828,0.154431397,All hazards total,port107,Bandar Abbas,RCP8.5
+Pakistan,PAK,24.80838458,67.32181857,1.316196939,0.010621457,Fluvial flooding,port775,Muhamamad Bin Qasim,Present
+United Arab Emirates,ARE,25.35368858,56.36875484,1.376956799e-05,,Pluvial flooding,port561,Khawr Fakkan,RCP4.5
+Saudi Arabia,SAU,23.95087468,38.27170365,1.241286873,,Pluvial flooding,port570,King Fahd Port,RCP8.5
+Saudi Arabia,SAU,26.67168923,50.12291543,,0.094864865,Exceedance of operational thresholds,port1091,Ras Tannurah,RCP8.5
+India,IND,23.0091192,70.21565487,3.141133801,0.541022079,All hazards total,port540,Kandla,Present
+Saudi Arabia,SAU,22.63873353,39.05376029,,0.000359690,Tropical cyclone,port1081,Rabigh,RCP2.6
+United States,USA,33.75569193,-118.2437881,,0.067162162,Exceedance of operational thresholds,port664,Los Angeles,Present
+Iran,IRN,30.4356647,49.06761425,0.029485984,,Pluvial flooding,port108,Bandar Khomeyni,RCP2.6
+United Arab Emirates,ARE,25.96728647,56.06305892,1.204550893,,Coastal flooding,port747,Mina Saqr,RCP8.5
+India,IND,23.0091192,70.21565487,0.294852013,,Earthquake,port540,Kandla,RCP4.5
+United Arab Emirates,ARE,25.27337362,55.290821,,0.000270270,Exceedance of operational thresholds,port306,Dubayy,RCP8.5
+Brazil,BRA,-23.91706787,-46.33656353,17.763035599,0.267715853,Fluvial flooding,port1160,Santos,RCP8.5
+United Arab Emirates,ARE,25.41978684,55.45367849,0.000170799,,Pluvial flooding,port13,Ajman,Present
+India,IND,23.0091192,70.21565487,0.167171043,0.483954202,Tropical cyclone,port540,Kandla,Present
+Hong Kong SAR,HKG,22.33510926,114.0966519,1.457474246,,Pluvial flooding,port474,Hong Kong,Present
+Qatar,QAT,25.90850676,51.59049926,,0.001171171,Exceedance of operational thresholds,port1090,Ras Laffan,Present
+India,IND,22.76296998,69.6220188,0.348811942,,Pluvial flooding,port777,Mundra,RCP8.5
+Saudi Arabia,SAU,22.63873353,39.05376029,1.982184415,,Pluvial flooding,port1081,Rabigh,Present
+Saudi Arabia,SAU,26.47626701,50.19439715,,0.026137380,Tropical cyclone,port275,Damman,Present
+Yemen,YEM,12.78186553,44.95494325,8.215440917,,Coastal flooding,port9,Aden,RCP4.5
+United Arab Emirates,ARE,24.61243288,54.563683,0.465370168,,Pluvial flooding,port5,Abu Zaby,Present
+United States,USA,40.63298387,-74.17942126,18.412279240,1.127416250,Tropical cyclone,port815,New York-New Jersey,RCP8.5
+India,IND,12.93776393,74.81887955,0.859008725,,Pluvial flooding,port811,New Mangalore,RCP8.5
+Qatar,QAT,25.90850676,51.59049926,0.296881588,0.017617050,All hazards total,port1090,Ras Laffan,RCP4.5
+Egypt,EGY,29.64742882,32.35392159,0.052483610,,Coastal flooding,port828,North Ain Sukhna Port,RCP4.5
+United Arab Emirates,ARE,25.96728647,56.06305892,0.016894883,0.003586034,Fluvial flooding,port747,Mina Saqr,RCP2.6
+Iran,IRN,28.99153747,50.83467263,,0.013691222,Tropical cyclone,port196,Bushehr,RCP4.5
+Brazil,BRA,-23.91706787,-46.33656353,6.780348214,0.102300039,Fluvial flooding,port1160,Santos,Present
+United Arab Emirates,ARE,25.20017278,56.35942059,0.019709567,0.165762153,Tropical cyclone,port362,Fujayrah Harbor,RCP4.5
+United Arab Emirates,ARE,25.46752849,55.49501172,0.098328542,,Pluvial flooding,port22,Al Hamriyah LPG Terminal,RCP8.5
+Pakistan,PAK,24.82327471,66.98321718,12.302312688,2.311469245,Fluvial flooding,port543,Karachi,RCP8.5
+United Arab Emirates,ARE,25.36312735,55.37623329,0.000630080,,Pluvial flooding,port72,Ash Shariqah,RCP8.5
+Hong Kong SAR,HKG,22.33510926,114.0966519,1.292574794,0.045779668,Fluvial flooding,port474,Hong Kong,RCP8.5
+United Arab Emirates,ARE,24.12697586,52.71021364,101.130912604,,Fluvial flooding,port512,Jabal Az Zannah-Ruways,RCP8.5
+Spain,ESP,41.33797839,2.146489899,5.693057595,0.090018854,All hazards total,port118,Barcelona,Present
+United Arab Emirates,ARE,25.20017278,56.35942059,0.019709567,0.163229957,Tropical cyclone,port362,Fujayrah Harbor,Present
+Qatar,QAT,25.90850676,51.59049926,0.294018512,0.017486090,All hazards total,port1090,Ras Laffan,RCP2.6
+Qatar,QAT,25.90850676,51.59049926,0.000375637,0.016445879,Tropical cyclone,port1090,Ras Laffan,RCP4.5
+Saudi Arabia,SAU,26.47626701,50.19439715,1.272695731,0.366472630,All hazards total,port275,Damman,RCP2.6
+United Arab Emirates,ARE,25.36312735,55.37623329,0.027394912,0.158505013,Tropical cyclone,port72,Ash Shariqah,Present
+Brazil,BRA,-23.91706787,-46.33656353,20.480849764,0.289405042,All hazards total,port1160,Santos,RCP8.5
+India,IND,21.70299817,72.57511466,0.036990985,,Coastal flooding,port271,Dahej,Present
+Saudi Arabia,SAU,26.67168923,50.12291543,7.989169213,0.109396981,All hazards total,port1091,Ras Tannurah,RCP4.5
+India,IND,17.29523509,73.21867272,,0.001531532,Exceedance of operational thresholds,port511,JSW Jaigad Port Limited,RCP4.5
+Qatar,QAT,24.96358831,51.56713164,90.867780040,1.300209839,All hazards total,port1342,Umm Said,RCP8.5
+United Arab Emirates,ARE,25.35368858,56.36875484,0.080631104,0.169020095,All hazards total,port561,Khawr Fakkan,RCP4.5
+Kuwait,KWT,29.35210588,47.92389677,0.032014476,0.094446278,Fluvial flooding,port25,Kuwait port,RCP2.6
+Djibouti,DJI,11.59746443,43.10371866,0.043854980,0.011910593,Tropical cyclone,port294,Djibouti,RCP2.6
+Pakistan,PAK,24.82327471,66.98321718,1.165446365,,Coastal flooding,port543,Karachi,Present
+United Arab Emirates,ARE,25.96728647,56.06305892,0.047804758,0.160260930,Tropical cyclone,port747,Mina Saqr,RCP4.5
+United Arab Emirates,ARE,25.41978684,55.45367849,0.014976078,0.161895303,Tropical cyclone,port13,Ajman,Present
+Somalia,SOM,10.4329427,44.9969791,0.000473298,,Pluvial flooding,port146,Berbera,RCP2.6
+United Arab Emirates,ARE,24.12697586,52.71021364,3.134246126,,Coastal flooding,port512,Jabal Az Zannah-Ruways,RCP8.5
+India,IND,21.13429214,72.67743533,1.658272612,,Pluvial flooding,port679,Magdalla,Present
+United Arab Emirates,ARE,25.41978684,55.45367849,0.309815182,2.577386588,All hazards total,port13,Ajman,RCP8.5
+India,IND,12.93776393,74.81887955,,0.031036036,Exceedance of operational thresholds,port811,New Mangalore,RCP2.6
+Sudan,SDN,19.603933,37.23334445,,0.000394420,Tropical cyclone,port977,Port Sudan,RCP8.5
+India,IND,22.36483725,69.80786454,0.427560122,,Fluvial flooding,port1199,Sikka,Present
+The Netherlands,NLD,51.92228121,4.215144967,15.440479499,0.003985716,Pluvial flooding,port1114,Rotterdam,RCP8.5
+United Arab Emirates,ARE,25.35368858,56.36875484,,0.001081081,Exceedance of operational thresholds,port561,Khawr Fakkan,RCP4.5
+United Arab Emirates,ARE,25.96728647,56.06305892,0.047804758,0.159583822,Tropical cyclone,port747,Mina Saqr,RCP2.6
+India,IND,20.90789389,71.46568355,1.480125884,0.722413483,All hazards total,port907,Pipavav,Present
+Australia,AUS,-27.40850097,153.1455832,38.654078662,0.968441246,All hazards total,port174,Brisbane,RCP2.6
+Kuwait,KWT,29.35210588,47.92389677,0.254019219,0.830856287,Fluvial flooding,port25,Kuwait port,RCP8.5
+United Arab Emirates,ARE,24.99941947,55.07781687,0.970872721,,Coastal flooding,port744,Mina Jabal Ali,RCP8.5
+Yemen,YEM,12.78186553,44.95494325,0.009572571,,Fluvial flooding,port9,Aden,RCP4.5
+Spain,ESP,36.16592191,-5.414266528,0.571206878,0.362079462,Tropical cyclone,port31,Algeciras,Present
+Iraq,IRQ,30.1137845,47.90182168,0.340014410,0.026553643,Fluvial flooding,port1341,Umm Qasr,Present
+Saudi Arabia,SAU,27.05573014,49.6603903,,0.013103023,Tropical cyclone,port24,Al Jubayl,Present
+India,IND,20.90789389,71.46568355,,0.067162162,Exceedance of operational thresholds,port907,Pipavav,Present
+India,IND,23.0091192,70.21565487,1.436599795,0.039830465,Coastal flooding,port540,Kandla,Present
+Iran,IRN,28.99153747,50.83467263,1.080685103,,Coastal flooding,port196,Bushehr,RCP2.6
+Brazil,BRA,-23.91706787,-46.33656353,0.426413284,,Pluvial flooding,port1160,Santos,RCP2.6
+Australia,AUS,-27.40850097,153.1455832,36.255097414,,Coastal flooding,port174,Brisbane,RCP2.6
+India,IND,23.0091192,70.21565487,2.689878030,0.071744680,Coastal flooding,port540,Kandla,RCP4.5
+Kuwait,KWT,29.0455478,48.14514574,,0.001266207,Tropical cyclone,port743,Mina Al Ahmadi,RCP4.5
+Hong Kong SAR,HKG,22.33510926,114.0966519,15.372577151,2.527781461,Tropical cyclone,port474,Hong Kong,RCP4.5
+India,IND,17.29523509,73.21867272,,0.001531532,Exceedance of operational thresholds,port511,JSW Jaigad Port Limited,RCP8.5
+Kuwait,KWT,29.0455478,48.14514574,,0.001260872,Tropical cyclone,port743,Mina Al Ahmadi,RCP2.6
+United Arab Emirates,ARE,25.96728647,56.06305892,0.023019324,,Coastal flooding,port747,Mina Saqr,Present
+India,IND,22.36483725,69.80786454,0.270643087,,Coastal flooding,port1199,Sikka,RCP4.5
+Yemen,YEM,12.78186553,44.95494325,0.016584593,,Pluvial flooding,port9,Aden,RCP4.5
+Brazil,BRA,-23.91706787,-46.33656353,,0.021689189,Exceedance of operational thresholds,port1160,Santos,RCP4.5
+United Arab Emirates,ARE,24.61243288,54.563683,0.030879717,,Fluvial flooding,port5,Abu Zaby,RCP4.5
+United Arab Emirates,ARE,25.36312735,55.37623329,0.003083631,,Earthquake,port72,Ash Shariqah,Present
+India,IND,17.29523509,73.21867272,0.285315672,0.173812360,Tropical cyclone,port511,JSW Jaigad Port Limited,RCP4.5
+Sudan,SDN,19.603933,37.23334445,0.001419661,,Pluvial flooding,port977,Port Sudan,RCP4.5
+South Africa,ZAF,-29.88212961,31.02302243,0.361252194,,Coastal flooding,port311,Durban,Present
+Kuwait,KWT,29.0455478,48.14514574,2.523976979,0.006702820,All hazards total,port743,Mina Al Ahmadi,RCP4.5
+Iran,IRN,27.14750008,56.20294512,0.001385290,,Fluvial flooding,port107,Bandar Abbas,RCP4.5
+United States,USA,40.63298387,-74.17942126,,0.320442943,Exceedance of operational thresholds,port815,New York-New Jersey,RCP8.5
+Saudi Arabia,SAU,22.63873353,39.05376029,24.912945201,0.540964308,Fluvial flooding,port1081,Rabigh,RCP8.5
+United Arab Emirates,ARE,25.41978684,55.45367849,0.095244286,0.232634398,All hazards total,port13,Ajman,RCP2.6
+India,IND,18.91732276,72.93965039,1.168760077,,Pluvial flooding,port776,Mumbai,RCP8.5
+United Arab Emirates,ARE,25.20017278,56.35942059,0.019709567,0.168800015,Tropical cyclone,port362,Fujayrah Harbor,RCP2.6
+Somalia,SOM,10.4329427,44.9969791,,0.028468468,Exceedance of operational thresholds,port146,Berbera,RCP2.6
+Yemen,YEM,14.8331155,42.94343741,0.044117724,0.010621457,Pluvial flooding,port18,Al Ahmadi,RCP2.6
+The Netherlands,NLD,51.92228121,4.215144967,0.047006080,0.155796966,Tropical cyclone,port1114,Rotterdam,RCP8.5
+United Arab Emirates,ARE,24.99941947,55.07781687,0.526255801,,Coastal flooding,port744,Mina Jabal Ali,RCP4.5
+Saudi Arabia,SAU,26.47626701,50.19439715,0.000762453,,Pluvial flooding,port275,Damman,RCP2.6
+Belgium,BEL,51.27935494,4.317802311,15.666165901,,Pluvial flooding,port57,Antwerp,Present
+Yemen,YEM,14.8331155,42.94343741,0.044117724,0.010621457,Pluvial flooding,port18,Al Ahmadi,Present
+United Arab Emirates,ARE,25.35368858,56.36875484,,0.001081081,Exceedance of operational thresholds,port561,Khawr Fakkan,Present
+Djibouti,DJI,11.59746443,43.10371866,0.007106884,,Fluvial flooding,port294,Djibouti,RCP2.6
+Sudan,SDN,19.603933,37.23334445,0.120238526,0.000387577,All hazards total,port977,Port Sudan,RCP2.6
+India,IND,21.13429214,72.67743533,6.209329808,0.561576619,Tropical cyclone,port679,Magdalla,RCP2.6
+Iran,IRN,27.14750008,56.20294512,0.004289251,0.145042742,Tropical cyclone,port107,Bandar Abbas,Present
+Australia,AUS,-27.40850097,153.1455832,5.235874856,0.370115885,Fluvial flooding,port174,Brisbane,Present
+Hong Kong SAR,HKG,22.33510926,114.0966519,0.718838039,0.015807640,Coastal flooding,port474,Hong Kong,RCP2.6
+Belgium,BEL,51.27935494,4.317802311,,0.018055556,Exceedance of operational thresholds,port57,Antwerp,RCP8.5
+India,IND,20.90789389,71.46568355,0.145653677,,Pluvial flooding,port907,Pipavav,RCP8.5
+South Africa,ZAF,-29.88212961,31.02302243,11.117626176,,Coastal flooding,port311,Durban,RCP4.5
+United Arab Emirates,ARE,25.41978684,55.45367849,0.018840935,0.162346594,Tropical cyclone,port13,Ajman,RCP8.5
+India,IND,17.29523509,73.21867272,0.195410755,0.141403279,Tropical cyclone,port511,JSW Jaigad Port Limited,RCP2.6
+Jordan,JOR,29.45171189,34.95864074,0.426976556,0.016972656,All hazards total,port19,Al Aqabah,RCP2.6
+Australia,AUS,-27.40850097,153.1455832,6.906738731,1.239727039,All hazards total,port174,Brisbane,Present
+Qatar,QAT,25.90850676,51.59049926,0.071352551,,Fluvial flooding,port1090,Ras Laffan,RCP4.5
+India,IND,17.29523509,73.21867272,1.784381775,0.384597948,Fluvial flooding,port511,JSW Jaigad Port Limited,RCP8.5
+Australia,AUS,-27.40850097,153.1455832,0.551686096,,Pluvial flooding,port174,Brisbane,Present
+India,IND,21.13429214,72.67743533,26.434432004,1.119327239,All hazards total,port679,Magdalla,RCP4.5
+Belgium,BEL,51.27935494,4.317802311,1.148089929,0.006720740,Fluvial flooding,port57,Antwerp,RCP2.6
+India,IND,9.969351911,76.25922208,0.037405716,0.242619034,Tropical cyclone,port583,Kochi (Chochin),RCP2.6
+Oman,OMN,24.51168743,56.6127179,24.368329390,,Coastal flooding,port988,Port of Sohar,RCP8.5
+Morocco,MAR,35.87985242,-5.511023901,,0.055375375,Exceedance of operational thresholds,port1265,Tangier-Mediterranean,Present
+Yemen,YEM,14.8331155,42.94343741,0.044117724,0.010621457,Pluvial flooding,port18,Al Ahmadi,RCP4.5
+United Arab Emirates,ARE,25.27337362,55.290821,0.255489505,0.010462504,Pluvial flooding,port306,Dubayy,Present
+Brazil,BRA,-23.91706787,-46.33656353,13.764873633,0.201601151,All hazards total,port1160,Santos,RCP2.6
+Iran,IRN,27.13960482,56.06282679,2.321159099,,Earthquake,port106,Bamdar-E Shahid Reajie,RCP2.6
+United Arab Emirates,ARE,24.99941947,55.07781687,1.318143422,,Pluvial flooding,port744,Mina Jabal Ali,RCP8.5
+Malaysia,MYS,2.972594826,101.3403063,1.609158187,,Fluvial flooding,port960,Port Klang,RCP8.5
+India,IND,17.29523509,73.21867272,0.730568962,0.212557218,All hazards total,port511,JSW Jaigad Port Limited,Present
+United States,USA,40.63298387,-74.17942126,13.622157112,1.230024186,Tropical cyclone,port815,New York-New Jersey,Present
+India,IND,20.90789389,71.46568355,0.530749425,,Coastal flooding,port907,Pipavav,RCP8.5
+Qatar,QAT,24.96358831,51.56713164,39.604023222,0.612488954,Coastal flooding,port1342,Umm Said,RCP2.6
+Iraq,IRQ,30.1137845,47.90182168,0.004040362,,Pluvial flooding,port1341,Umm Qasr,RCP4.5
+Qatar,QAT,24.96358831,51.56713164,78.743915097,1.243353135,Coastal flooding,port1342,Umm Said,RCP8.5
+India,IND,22.36483725,69.80786454,3.378332956,0.923401040,Tropical cyclone,port1199,Sikka,RCP4.5
+United Arab Emirates,ARE,24.99941947,55.07781687,0.053173831,,Fluvial flooding,port744,Mina Jabal Ali,RCP2.6
+Yemen,YEM,12.78186553,44.95494325,0.124148009,0.055762502,Tropical cyclone,port9,Aden,RCP4.5
+India,IND,12.93776393,74.81887955,0.209356063,0.341779422,Tropical cyclone,port811,New Mangalore,Present
+Somalia,SOM,10.4329427,44.9969791,,0.028468468,Exceedance of operational thresholds,port146,Berbera,Present
+Oman,OMN,24.51168743,56.6127179,17.130290325,,Coastal flooding,port988,Port of Sohar,RCP2.6
+Iran,IRN,27.14750008,56.20294512,0.009025468,,Earthquake,port107,Bandar Abbas,RCP4.5
+Saudi Arabia,SAU,22.63873353,39.05376029,1.982184415,,Pluvial flooding,port1081,Rabigh,RCP2.6
+United Arab Emirates,ARE,24.61243288,54.563683,41.753273307,6.129089247,Coastal flooding,port5,Abu Zaby,RCP8.5
+Kuwait,KWT,29.0455478,48.14514574,,0.001247534,Tropical cyclone,port743,Mina Al Ahmadi,Present
+United Arab Emirates,ARE,25.41978684,55.45367849,0.000170799,,Pluvial flooding,port13,Ajman,RCP8.5
+India,IND,22.76296998,69.6220188,2.692161174,0.855917132,Tropical cyclone,port777,Mundra,RCP2.6
+India,IND,20.90789389,71.46568355,,0.067162162,Exceedance of operational thresholds,port907,Pipavav,RCP4.5
+Pakistan,PAK,24.80838458,67.32181857,10.714028872,0.583248030,Tropical cyclone,port775,Muhamamad Bin Qasim,Present
+Spain,ESP,41.33797839,2.146489899,0.002012344,0.002926256,Tropical cyclone,port118,Barcelona,Present
+India,IND,12.93776393,74.81887955,5.435517880,0.824110707,All hazards total,port811,New Mangalore,RCP2.6
+The Netherlands,NLD,51.92228121,4.215144967,,0.012852853,Exceedance of operational thresholds,port1114,Rotterdam,RCP4.5
+Iran,IRN,28.99153747,50.83467263,0.005213052,,Fluvial flooding,port196,Bushehr,RCP8.5
+Belgium,BEL,51.27935494,4.317802311,2.837052257,0.016578758,Fluvial flooding,port57,Antwerp,RCP8.5
+India,IND,22.76296998,69.6220188,0.348811942,,Pluvial flooding,port777,Mundra,RCP2.6
+The Netherlands,NLD,51.92228121,4.215144967,18.111067033,0.174981279,All hazards total,port1114,Rotterdam,RCP2.6
+United States,USA,40.63298387,-74.17942126,43.433231727,1.651067480,All hazards total,port815,New York-New Jersey,Present
+Qatar,QAT,24.96358831,51.56713164,0.329524615,,Pluvial flooding,port1342,Umm Said,Present
+Pakistan,PAK,24.80838458,67.32181857,8.743484029,,Coastal flooding,port775,Muhamamad Bin Qasim,RCP8.5
+India,IND,23.0091192,70.21565487,3.033843412,0.080181291,Coastal flooding,port540,Kandla,RCP8.5
+Saudi Arabia,SAU,26.47626701,50.19439715,0.000762453,,Pluvial flooding,port275,Damman,Present
+Saudi Arabia,SAU,26.80319051,49.97698013,0.007991763,,Fluvial flooding,port526,Juaymah,RCP4.5
+Brazil,BRA,-23.91706787,-46.33656353,2.291400881,,Coastal flooding,port1160,Santos,RCP8.5
+United Arab Emirates,ARE,25.41978684,55.45367849,0.002845351,,Earthquake,port13,Ajman,RCP8.5
+United Arab Emirates,ARE,25.20017278,56.35942059,,0.001081081,Exceedance of operational thresholds,port362,Fujayrah Harbor,Present
+Malaysia,MYS,2.972594826,101.3403063,24.945311765,,Coastal flooding,port960,Port Klang,RCP2.6
+India,IND,17.29523509,73.21867272,0.004219509,,Pluvial flooding,port511,JSW Jaigad Port Limited,RCP4.5
+India,IND,22.36483725,69.80786454,2.889807016,,Fluvial flooding,port1199,Sikka,RCP2.6
+India,IND,22.76296998,69.6220188,0.142661511,0.010738439,Earthquake,port777,Mundra,RCP8.5
+Australia,AUS,-27.40850097,153.1455832,1.276757125,0.099178937,Fluvial flooding,port174,Brisbane,RCP2.6
+Qatar,QAT,25.90850676,51.59049926,0.000375637,0.016314918,Tropical cyclone,port1090,Ras Laffan,RCP2.6
+Djibouti,DJI,11.59746443,43.10371866,1.948376702,0.102545059,Earthquake,port294,Djibouti,RCP8.5
+United Arab Emirates,ARE,25.20017278,56.35942059,2.695186657,0.164311038,All hazards total,port362,Fujayrah Harbor,Present
+Jordan,JOR,29.45171189,34.95864074,0.426976556,0.016972656,All hazards total,port19,Al Aqabah,RCP4.5
+United Arab Emirates,ARE,24.61243288,54.563683,25.417075262,3.742538101,All hazards total,port5,Abu Zaby,RCP2.6
+Djibouti,DJI,11.59746443,43.10371866,0.033302920,0.011481352,Tropical cyclone,port294,Djibouti,Present
+Hong Kong SAR,HKG,22.33510926,114.0966519,18.365382600,2.925697327,Tropical cyclone,port474,Hong Kong,RCP8.5
+United Arab Emirates,ARE,25.36312735,55.37623329,0.005740765,,Fluvial flooding,port72,Ash Shariqah,RCP2.6
+India,IND,17.29523509,73.21867272,0.285315672,0.173737551,Tropical cyclone,port511,JSW Jaigad Port Limited,RCP8.5
+United Arab Emirates,ARE,24.61243288,54.563683,,0.000450450,Exceedance of operational thresholds,port5,Abu Zaby,RCP8.5
+United Arab Emirates,ARE,25.96728647,56.06305892,0.190545199,,Pluvial flooding,port747,Mina Saqr,RCP2.6
+Qatar,QAT,24.96358831,51.56713164,0.545287712,0.007966093,Coastal flooding,port1342,Umm Said,Present
+Oman,OMN,16.94229498,54.0083198,1.297676482,0.019932441,Fluvial flooding,port746,Mina Raysut,RCP8.5
+Pakistan,PAK,24.82327471,66.98321718,0.525050240,0.298728489,Pluvial flooding,port543,Karachi,RCP2.6
+United Arab Emirates,ARE,25.41978684,55.45367849,0.002845351,,Earthquake,port13,Ajman,Present
+Australia,AUS,-27.40850097,153.1455832,0.551686096,,Pluvial flooding,port174,Brisbane,RCP8.5
+Spain,ESP,41.33797839,2.146489899,,0.043603604,Exceedance of operational thresholds,port118,Barcelona,Present
+Saudi Arabia,SAU,27.05573014,49.6603903,0.011243342,,Fluvial flooding,port24,Al Jubayl,RCP2.6
+Belgium,BEL,51.27935494,4.317802311,111.248977534,0.376750786,Coastal flooding,port57,Antwerp,RCP4.5
+United Arab Emirates,ARE,25.46752849,55.49501172,0.098328542,,Pluvial flooding,port22,Al Hamriyah LPG Terminal,Present
+India,IND,23.0091192,70.21565487,9.972199589,0.933931324,All hazards total,port540,Kandla,RCP2.6
+The Netherlands,NLD,51.92228121,4.215144967,0.012208218,0.153010079,Tropical cyclone,port1114,Rotterdam,Present
+India,IND,21.70299817,72.57511466,17.526588502,1.047653236,All hazards total,port271,Dahej,RCP8.5
+India,IND,15.40731887,73.80153102,0.528482840,0.245916260,Fluvial flooding,port709,Mormugao,Present
+Kuwait,KWT,29.35210588,47.92389677,0.247885980,0.094954509,All hazards total,port25,Kuwait port,RCP2.6
+United Arab Emirates,ARE,25.27337362,55.290821,0.255489505,0.010462504,Pluvial flooding,port306,Dubayy,RCP8.5
+Morocco,MAR,35.87985242,-5.511023901,0.000215819,,Fluvial flooding,port1265,Tangier-Mediterranean,RCP8.5
+Saudi Arabia,SAU,26.80319051,49.97698013,2.281377779,,Coastal flooding,port526,Juaymah,RCP2.6
+United States,USA,40.63298387,-74.17942126,35.554608366,0.132601905,Coastal flooding,port815,New York-New Jersey,RCP2.6
+Iran,IRN,27.14750008,56.20294512,0.009025468,,Earthquake,port107,Bandar Abbas,RCP2.6
+Australia,AUS,-27.40850097,153.1455832,,0.440135135,Exceedance of operational thresholds,port174,Brisbane,RCP8.5
+Pakistan,PAK,24.80838458,67.32181857,8.563075291,,Coastal flooding,port775,Muhamamad Bin Qasim,RCP4.5
+Bahrain,BHR,26.18935646,50.66794163,1.359123298,,Coastal flooding,port1203,Sitrah,RCP4.5
+Hong Kong SAR,HKG,22.33510926,114.0966519,1.141353276,0.025292859,Coastal flooding,port474,Hong Kong,RCP8.5
+Hong Kong SAR,HKG,22.33510926,114.0966519,,0.009594595,Exceedance of operational thresholds,port474,Hong Kong,Present
+Saudi Arabia,SAU,22.63873353,39.05376029,,0.000361186,Tropical cyclone,port1081,Rabigh,RCP4.5
+Saudi Arabia,SAU,21.46079659,39.16640594,0.217640415,,Pluvial flooding,port518,Jiddah,RCP4.5
+Spain,ESP,36.16592191,-5.414266528,,0.320056056,Exceedance of operational thresholds,port31,Algeciras,RCP2.6
+Belgium,BEL,51.27935494,4.317802311,159.447205804,0.524530163,All hazards total,port57,Antwerp,RCP8.5
+Spain,ESP,41.33797839,2.146489899,1.745100307,,Pluvial flooding,port118,Barcelona,Present
+India,IND,17.29523509,73.21867272,0.013871362,0.008104482,Earthquake,port511,JSW Jaigad Port Limited,Present
+Morocco,MAR,35.87985242,-5.511023901,1.000875541,0.092796448,Tropical cyclone,port1265,Tangier-Mediterranean,Present
+Iran,IRN,30.4356647,49.06761425,9.356432744,0.000964135,All hazards total,port108,Bandar Khomeyni,RCP8.5
+Spain,ESP,36.16592191,-5.414266528,0.851858013,0.372872787,Tropical cyclone,port31,Algeciras,RCP8.5
+India,IND,18.91732276,72.93965039,1.168760077,,Pluvial flooding,port776,Mumbai,RCP2.6
+United Arab Emirates,ARE,24.61243288,54.563683,0.465370168,,Pluvial flooding,port5,Abu Zaby,RCP8.5
+Brazil,BRA,-23.91706787,-46.33656353,0.426413284,,Pluvial flooding,port1160,Santos,RCP4.5
+Saudi Arabia,SAU,26.80319051,49.97698013,,0.013972278,Tropical cyclone,port526,Juaymah,RCP8.5
+Brazil,BRA,-23.91706787,-46.33656353,7.259592315,0.123989228,All hazards total,port1160,Santos,Present
+Australia,AUS,-27.40850097,153.1455832,0.665980600,,Coastal flooding,port174,Brisbane,Present
+United Arab Emirates,ARE,24.12697586,52.71021364,0.000804937,0.061549198,Tropical cyclone,port512,Jabal Az Zannah-Ruways,RCP4.5
+Saudi Arabia,SAU,26.47626701,50.19439715,1.396166224,0.401521315,All hazards total,port275,Damman,RCP4.5
+Iran,IRN,27.14750008,56.20294512,5.817114671,0.159142714,All hazards total,port107,Bandar Abbas,RCP4.5
+Iraq,IRQ,30.1137845,47.90182168,,0.000490647,Tropical cyclone,port1341,Umm Qasr,Present
+United Arab Emirates,ARE,25.41978684,55.45367849,0.003513501,0.043813512,Fluvial flooding,port13,Ajman,Present
+Yemen,YEM,12.78186553,44.95494325,0.016584593,,Pluvial flooding,port9,Aden,RCP8.5
+Egypt,EGY,29.64742882,32.35392159,0.009736496,0.007720889,Fluvial flooding,port828,North Ain Sukhna Port,Present
+Sudan,SDN,19.603933,37.23334445,,0.000390314,Tropical cyclone,port977,Port Sudan,RCP4.5
+United Arab Emirates,ARE,24.12697586,52.71021364,1.564909082,,Pluvial flooding,port512,Jabal Az Zannah-Ruways,RCP2.6
+Iran,IRN,27.14750008,56.20294512,0.017721291,0.003985716,Pluvial flooding,port107,Bandar Abbas,RCP2.6
+Saudi Arabia,SAU,23.95087468,38.27170365,,0.000274217,Tropical cyclone,port570,King Fahd Port,RCP8.5
+United States,USA,33.75569193,-118.2437881,,0.067162162,Exceedance of operational thresholds,port664,Los Angeles,RCP8.5
+India,IND,21.70299817,72.57511466,0.959779741,,Pluvial flooding,port271,Dahej,RCP2.6
+Spain,ESP,36.16592191,-5.414266528,1.917701774,0.115008204,Fluvial flooding,port31,Algeciras,RCP4.5
+Iran,IRN,27.14750008,56.20294512,5.627753772,0.151730186,All hazards total,port107,Bandar Abbas,RCP2.6
+Iran,IRN,27.14750008,56.20294512,0.005438656,0.150445682,Tropical cyclone,port107,Bandar Abbas,RCP8.5
+United States,USA,33.75569193,-118.2437881,,0.067162162,Exceedance of operational thresholds,port664,Los Angeles,RCP2.6
+Belgium,BEL,51.27935494,4.317802311,0.064434747,0.012398773,Tropical cyclone,port57,Antwerp,RCP2.6
+India,IND,21.70299817,72.57511466,0.959779741,,Pluvial flooding,port271,Dahej,RCP8.5
+Malaysia,MYS,2.972594826,101.3403063,59.152517250,0.002562556,All hazards total,port960,Port Klang,RCP8.5
+United Arab Emirates,ARE,25.41978684,55.45367849,0.000170799,,Pluvial flooding,port13,Ajman,RCP2.6
+United Arab Emirates,ARE,24.12697586,52.71021364,2.420399861,,Fluvial flooding,port512,Jabal Az Zannah-Ruways,RCP2.6
+India,IND,15.40731887,73.80153102,0.800256112,,Coastal flooding,port709,Mormugao,RCP2.6
+Belgium,BEL,51.27935494,4.317802311,15.666165901,,Pluvial flooding,port57,Antwerp,RCP2.6
+United States,USA,40.63298387,-74.17942126,,0.320442943,Exceedance of operational thresholds,port815,New York-New Jersey,Present
+India,IND,22.36483725,69.80786454,5.386869775,,Fluvial flooding,port1199,Sikka,RCP8.5
+Colombia,COL,10.33500602,-75.51291158,4.969943309,2.448229514,All hazards total,port218,Cartagena,Present
+India,IND,23.0091192,70.21565487,0.998585623,,Pluvial flooding,port540,Kandla,Present
+Pakistan,PAK,24.80838458,67.32181857,3.710814064,0.044458462,Fluvial flooding,port775,Muhamamad Bin Qasim,RCP2.6
+South Africa,ZAF,-29.88212961,31.02302243,41.703868846,0.535051188,All hazards total,port311,Durban,RCP8.5
+United Arab Emirates,ARE,25.35368858,56.36875484,0.006359006,0.168381913,Tropical cyclone,port561,Khawr Fakkan,RCP8.5
+Iran,IRN,30.4356647,49.06761425,,0.000576786,Tropical cyclone,port108,Bandar Khomeyni,Present
+Iraq,IRQ,30.1137845,47.90182168,0.004040362,,Pluvial flooding,port1341,Umm Qasr,RCP8.5
+Iran,IRN,27.13960482,56.06282679,35.521466414,,Coastal flooding,port106,Bamdar-E Shahid Reajie,RCP8.5
+Yemen,YEM,12.78186553,44.95494325,0.016584593,,Pluvial flooding,port9,Aden,RCP2.6
+Belgium,BEL,51.27935494,4.317802311,,0.018055556,Exceedance of operational thresholds,port57,Antwerp,RCP2.6
+Yemen,YEM,12.78186553,44.95494325,0.229078586,,Fluvial flooding,port9,Aden,RCP2.6
+Djibouti,DJI,11.59746443,43.10371866,2.446039373,0.114026411,All hazards total,port294,Djibouti,Present
+United Arab Emirates,ARE,25.36312735,55.37623329,0.414245631,0.161796876,All hazards total,port72,Ash Shariqah,RCP8.5
+India,IND,21.70299817,72.57511466,0.148787202,,Coastal flooding,port271,Dahej,RCP2.6
+Brazil,BRA,-23.91706787,-46.33656353,0.052830816,,Coastal flooding,port1160,Santos,Present
+Bahrain,BHR,26.18935646,50.66794163,0.018977684,,Coastal flooding,port1203,Sitrah,Present
+United States,USA,40.63298387,-74.17942126,14.594287938,0.088086756,Fluvial flooding,port815,New York-New Jersey,RCP8.5
+Qatar,QAT,24.96358831,51.56713164,44.836447286,0.740411200,All hazards total,port1342,Umm Said,RCP4.5
+South Africa,ZAF,-29.88212961,31.02302243,4.294429925,,Pluvial flooding,port311,Durban,RCP8.5
+Oman,OMN,16.94229498,54.0083198,0.007781993,,Pluvial flooding,port746,Mina Raysut,RCP4.5
+India,IND,21.13429214,72.67743533,1.658272612,,Pluvial flooding,port679,Magdalla,RCP4.5
+Spain,ESP,36.16592191,-5.414266528,1.895941032,0.745814647,All hazards total,port31,Algeciras,RCP2.6
+India,IND,21.70299817,72.57511466,2.777742860,0.105032886,Fluvial flooding,port271,Dahej,Present
+United Arab Emirates,ARE,25.20017278,56.35942059,0.109182142,,Earthquake,port362,Fujayrah Harbor,RCP2.6
+Belgium,BEL,51.27935494,4.317802311,47.022344721,0.137616067,All hazards total,port57,Antwerp,Present
+Colombia,COL,10.33500602,-75.51291158,,0.863018018,Exceedance of operational thresholds,port218,Cartagena,RCP4.5
+India,IND,21.13429214,72.67743533,,0.002162162,Exceedance of operational thresholds,port679,Magdalla,RCP2.6
+India,IND,21.13429214,72.67743533,17.385459910,0.840989837,All hazards total,port679,Magdalla,Present
+Spain,ESP,36.16592191,-5.414266528,0.955070477,0.058089250,Fluvial flooding,port31,Algeciras,Present
+United Arab Emirates,ARE,25.96728647,56.06305892,0.190545199,,Pluvial flooding,port747,Mina Saqr,Present
+India,IND,20.90789389,71.46568355,0.823462149,0.842971235,Fluvial flooding,port907,Pipavav,RCP4.5
+Spain,ESP,41.33797839,2.146489899,,0.043603604,Exceedance of operational thresholds,port118,Barcelona,RCP8.5
+Iran,IRN,30.4356647,49.06761425,2.316564046,0.000937146,All hazards total,port108,Bandar Khomeyni,Present
+India,IND,20.90789389,71.46568355,1.043977109,0.396495824,Tropical cyclone,port907,Pipavav,RCP8.5
+Saudi Arabia,SAU,27.05573014,49.6603903,0.054111741,0.017939478,All hazards total,port24,Al Jubayl,RCP2.6
+Qatar,QAT,25.90850676,51.59049926,0.225153399,,Pluvial flooding,port1090,Ras Laffan,Present
+The Netherlands,NLD,51.92228121,4.215144967,0.047006080,0.148882047,Tropical cyclone,port1114,Rotterdam,RCP2.6
+United Arab Emirates,ARE,25.20017278,56.35942059,,0.001081081,Exceedance of operational thresholds,port362,Fujayrah Harbor,RCP2.6
+India,IND,22.36483725,69.80786454,4.012833216,1.005364871,Tropical cyclone,port1199,Sikka,RCP8.5
+United Arab Emirates,ARE,25.20017278,56.35942059,0.342945302,,Pluvial flooding,port362,Fujayrah Harbor,RCP8.5
+Djibouti,DJI,11.59746443,43.10371866,0.001955833,,Pluvial flooding,port294,Djibouti,RCP8.5
+United Arab Emirates,ARE,25.27337362,55.290821,0.039730113,0.092595533,Tropical cyclone,port306,Dubayy,RCP4.5
+Egypt,EGY,29.90416291,32.46211563,0.017517578,,Coastal flooding,port321,El-Adabiya,RCP2.6
+Kuwait,KWT,29.35210588,47.92389677,0.007672837,,Coastal flooding,port25,Kuwait port,Present
+Morocco,MAR,35.87985242,-5.511023901,4.056653650,0.155912519,All hazards total,port1265,Tangier-Mediterranean,RCP8.5
+Sudan,SDN,19.603933,37.23334445,0.118818865,,Fluvial flooding,port977,Port Sudan,RCP2.6
+Oman,OMN,24.51168743,56.6127179,2.328198157,3.736558324,Fluvial flooding,port988,Port of Sohar,RCP4.5
+Iraq,IRQ,30.1137845,47.90182168,0.620124699,0.027044291,All hazards total,port1341,Umm Qasr,Present
+South Africa,ZAF,-29.88212961,31.02302243,,0.012582583,Exceedance of operational thresholds,port311,Durban,RCP4.5
+United States,USA,33.75569193,-118.2437881,0.021788499,0.035401159,Tropical cyclone,port664,Los Angeles,RCP4.5
+Somalia,SOM,10.4329427,44.9969791,4.762548852,0.063834594,All hazards total,port146,Berbera,RCP8.5
+India,IND,20.90789389,71.46568355,2.385069663,1.291626075,All hazards total,port907,Pipavav,RCP4.5
+India,IND,12.93776393,74.81887955,0.214722313,0.344461782,Tropical cyclone,port811,New Mangalore,RCP2.6
+United States,USA,33.75569193,-118.2437881,0.021788499,0.034438495,Tropical cyclone,port664,Los Angeles,RCP2.6
+Somalia,SOM,10.4329427,44.9969791,,0.028468468,Exceedance of operational thresholds,port146,Berbera,RCP4.5
+Iran,IRN,27.14750008,56.20294512,0.004625771,0.155156998,Tropical cyclone,port107,Bandar Abbas,RCP4.5
+Egypt,EGY,29.64742882,32.35392159,0.019131182,0.015170727,Fluvial flooding,port828,North Ain Sukhna Port,RCP8.5
+Morocco,MAR,35.87985242,-5.511023901,1.436335043,0.100537144,Tropical cyclone,port1265,Tangier-Mediterranean,RCP8.5
+Belgium,BEL,51.27935494,4.317802311,15.666165901,,Pluvial flooding,port57,Antwerp,RCP8.5
+Belgium,BEL,51.27935494,4.317802311,106.758847405,0.361523813,Coastal flooding,port57,Antwerp,RCP2.6
+Morocco,MAR,35.87985242,-5.511023901,0.000504525,,Fluvial flooding,port1265,Tangier-Mediterranean,Present
+Saudi Arabia,SAU,27.05573014,49.6603903,0.101129764,0.018091248,All hazards total,port24,Al Jubayl,RCP8.5
+Pakistan,PAK,24.82327471,66.98321718,21.150713390,0.823334334,All hazards total,port543,Karachi,RCP4.5
+India,IND,22.36483725,69.80786454,14.105653908,1.008968474,All hazards total,port1199,Sikka,RCP8.5
+Iran,IRN,27.13960482,56.06282679,5.951660328,0.153975913,All hazards total,port106,Bamdar-E Shahid Reajie,Present
+The Netherlands,NLD,51.92228121,4.215144967,18.865296554,0.184558462,All hazards total,port1114,Rotterdam,RCP8.5
+United Arab Emirates,ARE,25.36312735,55.37623329,0.378685436,,Fluvial flooding,port72,Ash Shariqah,RCP8.5
+Djibouti,DJI,11.59746443,43.10371866,13.044654348,,Coastal flooding,port294,Djibouti,RCP2.6
+Sudan,SDN,19.603933,37.23334445,,0.000387577,Tropical cyclone,port977,Port Sudan,RCP2.6
+United Arab Emirates,ARE,25.46752849,55.49501172,0.098328542,,Pluvial flooding,port22,Al Hamriyah LPG Terminal,RCP2.6
+Saudi Arabia,SAU,27.05573014,49.6603903,0.049639245,0.018000186,All hazards total,port24,Al Jubayl,RCP4.5
+Pakistan,PAK,24.82327471,66.98321718,19.820938663,,Coastal flooding,port543,Karachi,RCP2.6
+United Arab Emirates,ARE,25.96728647,56.06305892,0.629438224,0.199487292,Fluvial flooding,port747,Mina Saqr,RCP8.5
+Iran,IRN,28.99153747,50.83467263,0.031338221,0.013481271,All hazards total,port196,Bushehr,Present
+Saudi Arabia,SAU,23.95087468,38.27170365,1.991034763,0.014031534,All hazards total,port570,King Fahd Port,RCP4.5
+Iraq,IRQ,30.1137845,47.90182168,0.004040362,,Pluvial flooding,port1341,Umm Qasr,Present
+Somalia,SOM,10.4329427,44.9969791,,0.028468468,Exceedance of operational thresholds,port146,Berbera,RCP8.5
+United Arab Emirates,ARE,25.35368858,56.36875484,0.006037031,0.163679379,Tropical cyclone,port561,Khawr Fakkan,RCP2.6
+United States,USA,40.63298387,-74.17942126,7.919827448,,Pluvial flooding,port815,New York-New Jersey,RCP4.5
+Spain,ESP,36.16592191,-5.414266528,0.751240829,0.373122516,Tropical cyclone,port31,Algeciras,RCP4.5
+India,IND,15.40731887,73.80153102,1.638107584,0.686310331,All hazards total,port709,Mormugao,RCP4.5
+India,IND,22.76296998,69.6220188,0.142661511,0.010738439,Earthquake,port777,Mundra,RCP2.6
+India,IND,23.0091192,70.21565487,18.992203207,1.269131803,Fluvial flooding,port540,Kandla,RCP8.5
+Iran,IRN,27.14750008,56.20294512,0.017721291,0.003985716,Pluvial flooding,port107,Bandar Abbas,Present
+Pakistan,PAK,24.82327471,66.98321718,0.423780155,0.083000644,Fluvial flooding,port543,Karachi,RCP4.5
+Qatar,QAT,24.96358831,51.56713164,40.686059292,0.668729758,All hazards total,port1342,Umm Said,RCP2.6
+Spain,ESP,41.33797839,2.146489899,1.745100307,,Pluvial flooding,port118,Barcelona,RCP8.5
+United Arab Emirates,ARE,25.96728647,56.06305892,0.052078151,,Earthquake,port747,Mina Saqr,Present
+Oman,OMN,24.51168743,56.6127179,0.101203161,,Coastal flooding,port988,Port of Sohar,Present
+India,IND,15.40731887,73.80153102,0.696873987,0.319303653,Fluvial flooding,port709,Mormugao,RCP2.6
+Kuwait,KWT,29.35210588,47.92389677,0.014174239,,Pluvial flooding,port25,Kuwait port,RCP4.5
+Iraq,IRQ,30.1137845,47.90182168,0.059836781,0.004281363,Fluvial flooding,port1341,Umm Qasr,RCP4.5
+India,IND,18.91732276,72.93965039,99.667302488,5.123533527,All hazards total,port776,Mumbai,RCP2.6
+Pakistan,PAK,24.82327471,66.98321718,35.140702350,3.054563611,All hazards total,port543,Karachi,RCP8.5
+Iran,IRN,30.4356647,49.06761425,5.895797379,,Coastal flooding,port108,Bandar Khomeyni,RCP8.5
+Somalia,SOM,10.4329427,44.9969791,0.052522226,,Fluvial flooding,port146,Berbera,RCP8.5
+Egypt,EGY,29.64742882,32.35392159,0.004567837,0.003622223,Fluvial flooding,port828,North Ain Sukhna Port,RCP4.5
+United States,USA,40.63298387,-74.17942126,18.412279240,1.109887366,Tropical cyclone,port815,New York-New Jersey,RCP2.6
+Iran,IRN,27.13960482,56.06282679,1.281373994,,Pluvial flooding,port106,Bamdar-E Shahid Reajie,RCP2.6
+Yemen,YEM,14.8331155,42.94343741,0.025219027,,Earthquake,port18,Al Ahmadi,RCP4.5
+United Arab Emirates,ARE,25.27337362,55.290821,,0.000270270,Exceedance of operational thresholds,port306,Dubayy,RCP2.6
+United Arab Emirates,ARE,24.12697586,52.71021364,1.564909082,,Pluvial flooding,port512,Jabal Az Zannah-Ruways,RCP8.5
+India,IND,9.969351911,76.25922208,2.244704253,0.356402479,Fluvial flooding,port583,Kochi (Chochin),RCP8.5
+United Arab Emirates,ARE,25.27337362,55.290821,0.345479448,0.103328307,All hazards total,port306,Dubayy,RCP4.5
+India,IND,9.969351911,76.25922208,0.031515126,,Pluvial flooding,port583,Kochi (Chochin),RCP8.5
+India,IND,22.36483725,69.80786454,0.260095012,,Fluvial flooding,port1199,Sikka,RCP4.5
+Saudi Arabia,SAU,23.95087468,38.27170365,1.241286873,,Pluvial flooding,port570,King Fahd Port,Present
+United Arab Emirates,ARE,25.20017278,56.35942059,30.142183553,,Coastal flooding,port362,Fujayrah Harbor,RCP8.5
+Kuwait,KWT,29.0455478,48.14514574,,0.001274209,Tropical cyclone,port743,Mina Al Ahmadi,RCP8.5
+Egypt,EGY,29.64742882,32.35392159,0.094654327,4.611604661,All hazards total,port828,North Ain Sukhna Port,RCP8.5
+Saudi Arabia,SAU,27.05573014,49.6603903,,0.004684685,Exceedance of operational thresholds,port24,Al Jubayl,RCP4.5
+India,IND,17.29523509,73.21867272,0.013871362,0.008104482,Earthquake,port511,JSW Jaigad Port Limited,RCP4.5
+Hong Kong SAR,HKG,22.33510926,114.0966519,,0.009594595,Exceedance of operational thresholds,port474,Hong Kong,RCP8.5
+Bahrain,BHR,26.18935646,50.66794163,,0.027337804,Tropical cyclone,port1203,Sitrah,Present
+Saudi Arabia,SAU,26.80319051,49.97698013,,0.128513514,Exceedance of operational thresholds,port526,Juaymah,Present
+Iraq,IRQ,30.1137845,47.90182168,0.276069928,,Coastal flooding,port1341,Umm Qasr,Present
+Colombia,COL,10.33500602,-75.51291158,,0.863018018,Exceedance of operational thresholds,port218,Cartagena,Present
+India,IND,20.90789389,71.46568355,0.373084648,,Coastal flooding,port907,Pipavav,RCP4.5
+Malaysia,MYS,2.972594826,101.3403063,,0.001348288,Tropical cyclone,port960,Port Klang,RCP4.5
+India,IND,23.0091192,70.21565487,0.171405195,0.495516094,Tropical cyclone,port540,Kandla,RCP8.5
+Kuwait,KWT,29.35210588,47.92389677,,0.000510368,Tropical cyclone,port25,Kuwait port,RCP4.5
+Yemen,YEM,12.78186553,44.95494325,0.600318732,0.053013901,All hazards total,port9,Aden,Present
+Oman,OMN,24.51168743,56.6127179,1.066528313,1.750548107,Fluvial flooding,port988,Port of Sohar,Present
+United Arab Emirates,ARE,25.46752849,55.49501172,0.169117819,0.097829547,All hazards total,port22,Al Hamriyah LPG Terminal,Present
+Australia,AUS,-27.40850097,153.1455832,40.248299327,,Coastal flooding,port174,Brisbane,RCP4.5
+Somalia,SOM,10.4329427,44.9969791,0.001967625,0.035366126,Tropical cyclone,port146,Berbera,RCP8.5
+Djibouti,DJI,11.59746443,43.10371866,0.460990082,,Coastal flooding,port294,Djibouti,Present
+India,IND,17.29523509,73.21867272,0.004219509,,Pluvial flooding,port511,JSW Jaigad Port Limited,Present
+United States,USA,33.75569193,-118.2437881,3.945470842,,Pluvial flooding,port664,Los Angeles,RCP4.5
+Pakistan,PAK,24.80838458,67.32181857,20.620365696,0.652244643,All hazards total,port775,Muhamamad Bin Qasim,RCP4.5
+Pakistan,PAK,24.82327471,66.98321718,19.433896320,,Coastal flooding,port543,Karachi,RCP4.5
+Saudi Arabia,SAU,22.63873353,39.05376029,0.134164076,0.114521597,Coastal flooding,port1081,Rabigh,RCP2.6
+India,IND,21.70299817,72.57511466,3.953948221,0.149005402,Fluvial flooding,port271,Dahej,RCP4.5
+Yemen,YEM,14.8331155,42.94343741,1.950452437,0.927624951,Fluvial flooding,port18,Al Ahmadi,RCP8.5
+South Africa,ZAF,-29.88212961,31.02302243,0.048150157,0.107531038,Tropical cyclone,port311,Durban,Present
+Saudi Arabia,SAU,26.67168923,50.12291543,,0.094864865,Exceedance of operational thresholds,port1091,Ras Tannurah,Present
+Saudi Arabia,SAU,26.80319051,49.97698013,,0.013817333,Tropical cyclone,port526,Juaymah,RCP2.6
+United Arab Emirates,ARE,25.46752849,55.49501172,0.098328542,,Pluvial flooding,port22,Al Hamriyah LPG Terminal,RCP4.5
+United Arab Emirates,ARE,25.35368858,56.36875484,0.004604492,,Coastal flooding,port561,Khawr Fakkan,Present
+Saudi Arabia,SAU,26.67168923,50.12291543,11.400260199,,Coastal flooding,port1091,Ras Tannurah,RCP8.5
+United Arab Emirates,ARE,24.61243288,54.563683,0.015169478,0.093850975,Tropical cyclone,port5,Abu Zaby,RCP4.5
+India,IND,12.93776393,74.81887955,0.150451686,,Coastal flooding,port811,New Mangalore,RCP4.5
+Djibouti,DJI,11.59746443,43.10371866,13.533673609,,Coastal flooding,port294,Djibouti,RCP4.5
+Saudi Arabia,SAU,26.80319051,49.97698013,,0.013879311,Tropical cyclone,port526,Juaymah,RCP4.5
+United States,USA,33.75569193,-118.2437881,7.740369029,0.047508426,Earthquake,port664,Los Angeles,RCP8.5
+India,IND,21.70299817,72.57511466,0.959779741,,Pluvial flooding,port271,Dahej,RCP4.5
+India,IND,15.40731887,73.80153102,0.015602363,0.230622078,Tropical cyclone,port709,Mormugao,RCP4.5
+India,IND,23.0091192,70.21565487,0.243925326,0.015525700,Fluvial flooding,port540,Kandla,Present
+India,IND,21.70299817,72.57511466,8.330878799,0.330040176,Fluvial flooding,port271,Dahej,RCP2.6
+Hong Kong SAR,HKG,22.33510926,114.0966519,15.629708708,2.684258715,All hazards total,port474,Hong Kong,Present
+Spain,ESP,36.16592191,-5.414266528,1.169768109,0.070929539,Fluvial flooding,port31,Algeciras,RCP8.5
+United Arab Emirates,ARE,25.46752849,55.49501172,,0.000270270,Exceedance of operational thresholds,port22,Al Hamriyah LPG Terminal,RCP8.5
+United Arab Emirates,ARE,25.96728647,56.06305892,1.024599205,0.170432137,All hazards total,port747,Mina Saqr,RCP4.5
+United Arab Emirates,ARE,25.36312735,55.37623329,0.003083631,,Earthquake,port72,Ash Shariqah,RCP2.6
+Saudi Arabia,SAU,26.67168923,50.12291543,0.850185923,0.109611324,All hazards total,port1091,Ras Tannurah,Present
+Saudi Arabia,SAU,21.46079659,39.16640594,0.000845184,0.000544247,Tropical cyclone,port518,Jiddah,RCP4.5
+Iran,IRN,28.99153747,50.83467263,1.531310170,,Coastal flooding,port196,Bushehr,RCP8.5
+Saudi Arabia,SAU,26.47626701,50.19439715,0.022094669,0.031352922,All hazards total,port275,Damman,Present
+The Netherlands,NLD,51.92228121,4.215144967,15.440479499,0.003985716,Pluvial flooding,port1114,Rotterdam,Present
+Qatar,QAT,24.96358831,51.56713164,0.329524615,,Pluvial flooding,port1342,Umm Said,RCP4.5
+Iran,IRN,27.14750008,56.20294512,5.784356852,,Coastal flooding,port107,Bandar Abbas,RCP4.5
+United Arab Emirates,ARE,25.20017278,56.35942059,,0.001081081,Exceedance of operational thresholds,port362,Fujayrah Harbor,RCP8.5
+India,IND,18.91732276,72.93965039,1.168760077,,Pluvial flooding,port776,Mumbai,RCP4.5
+Iran,IRN,27.13960482,56.06282679,0.066180712,0.150081250,Tropical cyclone,port106,Bamdar-E Shahid Reajie,RCP2.6
+India,IND,15.40731887,73.80153102,0.525400184,0.254273767,Fluvial flooding,port709,Mormugao,RCP4.5
+Iran,IRN,28.99153747,50.83467263,0.028136157,,Coastal flooding,port196,Bushehr,Present
+Saudi Arabia,SAU,26.67168923,50.12291543,7.939987233,,Coastal flooding,port1091,Ras Tannurah,RCP4.5
+United Arab Emirates,ARE,25.41978684,55.45367849,0.000170799,,Pluvial flooding,port13,Ajman,RCP4.5
+Saudi Arabia,SAU,26.67168923,50.12291543,,0.014626952,Tropical cyclone,port1091,Ras Tannurah,RCP8.5
+India,IND,21.13429214,72.67743533,8.130134791,0.206441334,Fluvial flooding,port679,Magdalla,Present
+India,IND,12.93776393,74.81887955,5.846406421,0.617230338,Fluvial flooding,port811,New Mangalore,RCP8.5
+India,IND,18.91732276,72.93965039,44.697614392,0.974491322,Fluvial flooding,port776,Mumbai,RCP8.5
+India,IND,20.90789389,71.46568355,2.700466470,2.162756095,Fluvial flooding,port907,Pipavav,RCP2.6
+India,IND,18.91732276,72.93965039,1.168760077,,Pluvial flooding,port776,Mumbai,Present
+Yemen,YEM,14.8331155,42.94343741,2.026834869,0.969293293,All hazards total,port18,Al Ahmadi,RCP8.5
+United States,USA,40.63298387,-74.17942126,13.639477379,0.050584691,Coastal flooding,port815,New York-New Jersey,Present
+Qatar,QAT,24.96358831,51.56713164,0.751384542,,Fluvial flooding,port1342,Umm Said,RCP2.6
+Egypt,EGY,29.90416291,32.46211563,0.000705805,11.647710210,All hazards total,port321,El-Adabiya,Present
+Saudi Arabia,SAU,26.47626701,50.19439715,2.279175732,0.662947779,All hazards total,port275,Damman,RCP8.5
+Australia,AUS,-27.40850097,153.1455832,,0.440135135,Exceedance of operational thresholds,port174,Brisbane,RCP2.6
+Yemen,YEM,14.8331155,42.94343741,0.006070200,0.030727151,Tropical cyclone,port18,Al Ahmadi,RCP2.6
+India,IND,21.70299817,72.57511466,10.257605434,0.756162555,All hazards total,port271,Dahej,RCP4.5
+South Africa,ZAF,-29.88212961,31.02302243,20.806278458,0.346713105,Fluvial flooding,port311,Durban,RCP8.5
+Saudi Arabia,SAU,26.67168923,50.12291543,0.801003943,,Coastal flooding,port1091,Ras Tannurah,Present
+Spain,ESP,36.16592191,-5.414266528,0.115783970,0.010621457,Pluvial flooding,port31,Algeciras,RCP2.6
+Iran,IRN,27.14750008,56.20294512,0.008490043,,Fluvial flooding,port107,Bandar Abbas,RCP8.5
+India,IND,12.93776393,74.81887955,3.281057518,0.349318248,Fluvial flooding,port811,New Mangalore,Present
+United States,USA,33.75569193,-118.2437881,16.830720063,0.219205399,All hazards total,port664,Los Angeles,Present
+United Arab Emirates,ARE,25.27337362,55.290821,0.308315230,0.102662078,All hazards total,port306,Dubayy,RCP2.6
+Bahrain,BHR,26.18935646,50.66794163,1.363471906,0.037993414,All hazards total,port1203,Sitrah,RCP4.5
+India,IND,17.29523509,73.21867272,4.952793769,,Coastal flooding,port511,JSW Jaigad Port Limited,RCP2.6
+India,IND,22.36483725,69.80786454,,0.003603604,Exceedance of operational thresholds,port1199,Sikka,RCP8.5
+United Arab Emirates,ARE,25.46752849,55.49501172,0.049124774,,Earthquake,port22,Al Hamriyah LPG Terminal,Present
+India,IND,12.93776393,74.81887955,10.256198008,1.319478641,All hazards total,port811,New Mangalore,RCP4.5
+Kuwait,KWT,29.35210588,47.92389677,0.044769180,0.067190433,All hazards total,port25,Kuwait port,Present
+Iran,IRN,27.13960482,56.06282679,2.321159099,,Earthquake,port106,Bamdar-E Shahid Reajie,RCP4.5
+Iran,IRN,27.13960482,56.06282679,1.281373994,,Pluvial flooding,port106,Bamdar-E Shahid Reajie,Present
+Iran,IRN,30.4356647,49.06761425,1.538596653,,Fluvial flooding,port108,Bandar Khomeyni,Present
+India,IND,15.40731887,73.80153102,0.013605507,,Coastal flooding,port709,Mormugao,Present
+United States,USA,40.63298387,-74.17942126,81.895475337,1.688954138,All hazards total,port815,New York-New Jersey,RCP8.5
+United Arab Emirates,ARE,25.96728647,56.06305892,0.018547764,0.003985716,Fluvial flooding,port747,Mina Saqr,Present
+United Arab Emirates,ARE,25.27337362,55.290821,0.589156471,,Fluvial flooding,port306,Dubayy,RCP8.5
+India,IND,17.29523509,73.21867272,7.399937581,0.313731704,All hazards total,port511,JSW Jaigad Port Limited,RCP4.5
+United Arab Emirates,ARE,25.46752849,55.49501172,0.636544132,0.102772933,All hazards total,port22,Al Hamriyah LPG Terminal,RCP8.5
+The Netherlands,NLD,51.92228121,4.215144967,,0.012852853,Exceedance of operational thresholds,port1114,Rotterdam,Present
+India,IND,23.0091192,70.21565487,,0.001711712,Exceedance of operational thresholds,port540,Kandla,RCP8.5
+Saudi Arabia,SAU,23.95087468,38.27170365,1.241286873,,Pluvial flooding,port570,King Fahd Port,RCP2.6
+United States,USA,33.75569193,-118.2437881,3.097158660,0.042202221,Fluvial flooding,port664,Los Angeles,RCP4.5
+Kuwait,KWT,29.0455478,48.14514574,10.374164929,0.077602194,Fluvial flooding,port743,Mina Al Ahmadi,RCP8.5
+Colombia,COL,10.33500602,-75.51291158,0.245682817,1.574590039,Tropical cyclone,port218,Cartagena,Present
+United Arab Emirates,ARE,25.20017278,56.35942059,0.109182142,,Earthquake,port362,Fujayrah Harbor,RCP4.5
+United Arab Emirates,ARE,25.35368858,56.36875484,,0.001081081,Exceedance of operational thresholds,port561,Khawr Fakkan,RCP2.6
+Kuwait,KWT,29.0455478,48.14514574,4.919793912,0.018769181,All hazards total,port743,Mina Al Ahmadi,RCP2.6
+Iran,IRN,30.4356647,49.06761425,,0.000590280,Tropical cyclone,port108,Bandar Khomeyni,RCP2.6
+United States,USA,33.75569193,-118.2437881,2.549428133,,Coastal flooding,port664,Los Angeles,RCP2.6
+Kuwait,KWT,29.35210588,47.92389677,,0.000513574,Tropical cyclone,port25,Kuwait port,RCP8.5
+Iran,IRN,30.4356647,49.06761425,5.968933219,0.000950641,All hazards total,port108,Bandar Khomeyni,RCP2.6
+India,IND,15.40731887,73.80153102,0.774625443,0.672010231,All hazards total,port709,Mormugao,Present
+Malaysia,MYS,2.972594826,101.3403063,56.662922924,,Coastal flooding,port960,Port Klang,RCP8.5
+Brazil,BRA,-23.91706787,-46.33656353,1.725927375,,Coastal flooding,port1160,Santos,RCP4.5
+Iran,IRN,27.13960482,56.06282679,0.050743192,0.153975913,Tropical cyclone,port106,Bamdar-E Shahid Reajie,Present
+United Arab Emirates,ARE,25.20017278,56.35942059,29.093337634,,Coastal flooding,port362,Fujayrah Harbor,RCP2.6
+Australia,AUS,-27.40850097,153.1455832,0.652262145,0.440448223,Tropical cyclone,port174,Brisbane,RCP8.5
+India,IND,22.36483725,69.80786454,1.378221747,,Earthquake,port1199,Sikka,RCP8.5
+Saudi Arabia,SAU,23.95087468,38.27170365,25.506776632,0.446292625,All hazards total,port570,King Fahd Port,RCP8.5
+Kuwait,KWT,29.0455478,48.14514574,1.370180021,,Pluvial flooding,port743,Mina Al Ahmadi,RCP2.6
+Spain,ESP,36.16592191,-5.414266528,2.719228095,0.774479839,All hazards total,port31,Algeciras,RCP8.5
+Oman,OMN,24.51168743,56.6127179,,0.000270270,Exceedance of operational thresholds,port988,Port of Sohar,RCP2.6
+Qatar,QAT,24.96358831,51.56713164,0.001126912,0.056240804,Tropical cyclone,port1342,Umm Said,RCP2.6
+United Arab Emirates,ARE,25.41978684,55.45367849,0.027259057,0.256024130,All hazards total,port13,Ajman,Present
+Egypt,EGY,29.90416291,32.46211563,0.000705805,,Coastal flooding,port321,El-Adabiya,Present
+India,IND,22.36483725,69.80786454,1.378221747,,Earthquake,port1199,Sikka,Present
+Oman,OMN,24.51168743,56.6127179,0.074067609,0.195539167,Tropical cyclone,port988,Port of Sohar,RCP8.5
+Egypt,EGY,29.90416291,32.46211563,,11.647710210,Exceedance of operational thresholds,port321,El-Adabiya,Present
+The Netherlands,NLD,51.92228121,4.215144967,2.623581454,0.009260664,Coastal flooding,port1114,Rotterdam,RCP2.6
+United Arab Emirates,ARE,24.12697586,52.71021364,1.564909082,,Pluvial flooding,port512,Jabal Az Zannah-Ruways,Present
+United Arab Emirates,ARE,25.96728647,56.06305892,0.061598378,0.161276592,Tropical cyclone,port747,Mina Saqr,RCP8.5
+Yemen,YEM,12.78186553,44.95494325,0.077158383,,Earthquake,port9,Aden,RCP8.5
+United Arab Emirates,ARE,25.27337362,55.290821,0.255489505,0.010462504,Pluvial flooding,port306,Dubayy,RCP2.6
+India,IND,12.93776393,74.81887955,,0.031036036,Exceedance of operational thresholds,port811,New Mangalore,Present
+United Arab Emirates,ARE,24.99941947,55.07781687,0.234479928,0.111989473,Tropical cyclone,port744,Mina Jabal Ali,RCP4.5
+Somalia,SOM,10.4329427,44.9969791,0.000473298,,Pluvial flooding,port146,Berbera,RCP8.5
+Saudi Arabia,SAU,23.95087468,38.27170365,,0.000268946,Tropical cyclone,port570,King Fahd Port,Present
+Iran,IRN,30.4356647,49.06761425,0.195980457,,Fluvial flooding,port108,Bandar Khomeyni,RCP4.5
+South Africa,ZAF,-29.88212961,31.02302243,4.294429925,,Pluvial flooding,port311,Durban,RCP2.6
+United Arab Emirates,ARE,25.46752849,55.49501172,,0.000270270,Exceedance of operational thresholds,port22,Al Hamriyah LPG Terminal,RCP4.5
+Saudi Arabia,SAU,26.47626701,50.19439715,,0.000180180,Exceedance of operational thresholds,port275,Damman,RCP4.5
+Belgium,BEL,51.27935494,4.317802311,0.064434747,0.012679014,Tropical cyclone,port57,Antwerp,RCP8.5
+Spain,ESP,36.16592191,-5.414266528,0.641000206,0.364469140,Tropical cyclone,port31,Algeciras,RCP2.6
+Saudi Arabia,SAU,26.80319051,49.97698013,0.010449313,,Pluvial flooding,port526,Juaymah,RCP2.6
+United Arab Emirates,ARE,25.36312735,55.37623329,0.024405406,,Fluvial flooding,port72,Ash Shariqah,RCP4.5
+United States,USA,40.63298387,-74.17942126,73.037000307,1.674870884,All hazards total,port815,New York-New Jersey,RCP4.5
+United Arab Emirates,ARE,25.36312735,55.37623329,0.003083631,,Earthquake,port72,Ash Shariqah,RCP8.5
+United States,USA,33.75569193,-118.2437881,3.945470842,,Pluvial flooding,port664,Los Angeles,RCP8.5
+India,IND,17.29523509,73.21867272,11.974965970,0.567971513,All hazards total,port511,JSW Jaigad Port Limited,RCP8.5
+United Arab Emirates,ARE,24.12697586,52.71021364,2.255227388,,Coastal flooding,port512,Jabal Az Zannah-Ruways,RCP2.6
+India,IND,21.70299817,72.57511466,9.883838140,0.394565997,Fluvial flooding,port271,Dahej,RCP8.5
+United Arab Emirates,ARE,24.61243288,54.563683,,0.000450450,Exceedance of operational thresholds,port5,Abu Zaby,RCP2.6
+India,IND,20.90789389,71.46568355,9.666149562,5.798055366,All hazards total,port907,Pipavav,RCP8.5
+Belgium,BEL,51.27935494,4.317802311,140.879552900,0.477216836,Coastal flooding,port57,Antwerp,RCP8.5
+Saudi Arabia,SAU,23.95087468,38.27170365,2.940693297,0.050603642,Fluvial flooding,port570,King Fahd Port,Present
+United Arab Emirates,ARE,25.41978684,55.45367849,0.002845351,,Earthquake,port13,Ajman,RCP4.5
+Djibouti,DJI,11.59746443,43.10371866,1.948376702,0.102545059,Earthquake,port294,Djibouti,Present
+India,IND,15.40731887,73.80153102,0.220160673,0.201414485,Pluvial flooding,port709,Mormugao,RCP2.6
+United Arab Emirates,ARE,24.61243288,54.563683,0.465370168,,Pluvial flooding,port5,Abu Zaby,RCP4.5
+Spain,ESP,36.16592191,-5.414266528,,0.320056056,Exceedance of operational thresholds,port31,Algeciras,RCP4.5
+Spain,ESP,41.33797839,2.146489899,6.804476021,0.074826567,Fluvial flooding,port118,Barcelona,RCP2.6
+Malaysia,MYS,2.972594826,101.3403063,1.219206363,,Fluvial flooding,port960,Port Klang,RCP2.6
+India,IND,21.70299817,72.57511466,6.480418973,0.653087240,Tropical cyclone,port271,Dahej,RCP8.5
+Iran,IRN,28.99153747,50.83467263,0.001531569,,Pluvial flooding,port196,Bushehr,RCP2.6
+Iran,IRN,28.99153747,50.83467263,0.001531569,,Pluvial flooding,port196,Bushehr,RCP8.5
+Spain,ESP,41.33797839,2.146489899,6.906974157,0.106857678,All hazards total,port118,Barcelona,RCP8.5
+India,IND,20.90789389,71.46568355,,0.067162162,Exceedance of operational thresholds,port907,Pipavav,RCP2.6
+Iran,IRN,30.4356647,49.06761425,,0.000360360,Exceedance of operational thresholds,port108,Bandar Khomeyni,RCP2.6
+Oman,OMN,24.51168743,56.6127179,32.130645465,34.733097355,Fluvial flooding,port988,Port of Sohar,RCP8.5
+India,IND,9.969351911,76.25922208,4.397982600,0.698897610,Fluvial flooding,port583,Kochi (Chochin),RCP4.5
+India,IND,23.0091192,70.21565487,0.294852013,,Earthquake,port540,Kandla,Present
+United Arab Emirates,ARE,25.35368858,56.36875484,0.006037031,0.164889490,Tropical cyclone,port561,Khawr Fakkan,Present
+India,IND,15.40731887,73.80153102,1.732350320,0.748544130,All hazards total,port709,Mormugao,RCP2.6
+Saudi Arabia,SAU,21.46079659,39.16640594,0.209517460,0.015513285,Fluvial flooding,port518,Jiddah,RCP4.5
+Djibouti,DJI,11.59746443,43.10371866,0.046834233,0.012527710,Tropical cyclone,port294,Djibouti,RCP8.5
+United Arab Emirates,ARE,25.46752849,55.49501172,0.012481971,0.097559277,Tropical cyclone,port22,Al Hamriyah LPG Terminal,Present
+Pakistan,PAK,24.80838458,67.32181857,8.606746421,,Coastal flooding,port775,Muhamamad Bin Qasim,RCP2.6
+India,IND,17.29523509,73.21867272,0.155172073,0.125531890,Tropical cyclone,port511,JSW Jaigad Port Limited,Present
+Belgium,BEL,51.27935494,4.317802311,,0.018055556,Exceedance of operational thresholds,port57,Antwerp,Present
+Spain,ESP,36.16592191,-5.414266528,0.832482175,0.050667993,Fluvial flooding,port31,Algeciras,RCP2.6
+United States,USA,33.75569193,-118.2437881,7.740369029,0.047508426,Earthquake,port664,Los Angeles,RCP4.5
+India,IND,21.13429214,72.67743533,1.444597238,0.079660930,Coastal flooding,port679,Magdalla,Present
+Brazil,BRA,-23.91706787,-46.33656353,,0.021689189,Exceedance of operational thresholds,port1160,Santos,RCP8.5
+Egypt,EGY,29.90416291,32.46211563,,11.647710210,Exceedance of operational thresholds,port321,El-Adabiya,RCP8.5
+Saudi Arabia,SAU,23.95087468,38.27170365,,0.000272636,Tropical cyclone,port570,King Fahd Port,RCP4.5
+India,IND,23.0091192,70.21565487,,0.001711712,Exceedance of operational thresholds,port540,Kandla,Present
+Djibouti,DJI,11.59746443,43.10371866,1.948376702,0.102545059,Earthquake,port294,Djibouti,RCP2.6
+Iran,IRN,28.99153747,50.83467263,1.538054791,0.013781201,All hazards total,port196,Bushehr,RCP8.5
+United Arab Emirates,ARE,25.41978684,55.45367849,0.115123826,,Coastal flooding,port13,Ajman,RCP8.5
+United Arab Emirates,ARE,25.46752849,55.49501172,,0.000270270,Exceedance of operational thresholds,port22,Al Hamriyah LPG Terminal,Present
+Morocco,MAR,35.87985242,-5.511023901,0.054400351,,Coastal flooding,port1265,Tangier-Mediterranean,Present
+India,IND,9.969351911,76.25922208,1.584229333,0.483224697,All hazards total,port583,Kochi (Chochin),RCP2.6
+Saudi Arabia,SAU,26.67168923,50.12291543,7.486646385,0.109333756,All hazards total,port1091,Ras Tannurah,RCP2.6
+Malaysia,MYS,2.972594826,101.3403063,0.880436140,,Pluvial flooding,port960,Port Klang,RCP8.5
+India,IND,9.969351911,76.25922208,0.031515126,,Pluvial flooding,port583,Kochi (Chochin),RCP4.5
+Iraq,IRQ,30.1137845,47.90182168,,0.000497984,Tropical cyclone,port1341,Umm Qasr,RCP4.5
+Pakistan,PAK,24.82327471,66.98321718,0.525050240,0.298728489,Pluvial flooding,port543,Karachi,Present
+Oman,OMN,16.94229498,54.0083198,0.327032755,0.294263824,Tropical cyclone,port746,Mina Raysut,Present
+Saudi Arabia,SAU,27.05573014,49.6603903,,0.013315502,Tropical cyclone,port24,Al Jubayl,RCP4.5
+India,IND,21.13429214,72.67743533,41.674670605,1.544569411,All hazards total,port679,Magdalla,RCP2.6
+Saudi Arabia,SAU,22.63873353,39.05376029,2.906318850,0.133475703,All hazards total,port1081,Rabigh,RCP4.5
+Hong Kong SAR,HKG,22.33510926,114.0966519,,0.009594595,Exceedance of operational thresholds,port474,Hong Kong,RCP4.5
+Egypt,EGY,29.90416291,32.46211563,,11.647710210,Exceedance of operational thresholds,port321,El-Adabiya,RCP4.5
+India,IND,21.70299817,72.57511466,0.156508002,,Coastal flooding,port271,Dahej,RCP4.5
+United Arab Emirates,ARE,25.96728647,56.06305892,0.693622491,,Coastal flooding,port747,Mina Saqr,RCP4.5
+Iran,IRN,27.13960482,56.06282679,37.625238861,0.150081250,All hazards total,port106,Bamdar-E Shahid Reajie,RCP2.6
+Saudi Arabia,SAU,26.47626701,50.19439715,,0.026433945,Tropical cyclone,port275,Damman,RCP2.6
+Saudi Arabia,SAU,27.05573014,49.6603903,0.008237548,,Fluvial flooding,port24,Al Jubayl,Present
+Saudi Arabia,SAU,21.46079659,39.16640594,0.794674657,0.039558081,All hazards total,port518,Jiddah,Present
+Jordan,JOR,29.45171189,34.95864074,0.426976556,0.016972656,Earthquake,port19,Al Aqabah,RCP8.5
+United Arab Emirates,ARE,25.27337362,55.290821,0.050259830,,Fluvial flooding,port306,Dubayy,RCP4.5
+Hong Kong SAR,HKG,22.33510926,114.0966519,15.372577151,2.567296760,Tropical cyclone,port474,Hong Kong,RCP2.6
+India,IND,12.93776393,74.81887955,0.859008725,,Pluvial flooding,port811,New Mangalore,RCP2.6
+Iran,IRN,27.14750008,56.20294512,0.002578041,,Fluvial flooding,port107,Bandar Abbas,Present
+India,IND,22.36483725,69.80786454,8.290046380,0.927004643,All hazards total,port1199,Sikka,RCP4.5
+Pakistan,PAK,24.80838458,67.32181857,11.183487873,0.610803209,Tropical cyclone,port775,Muhamamad Bin Qasim,RCP2.6
+India,IND,12.93776393,74.81887955,0.243037788,,Coastal flooding,port811,New Mangalore,RCP8.5
+United Arab Emirates,ARE,25.20017278,56.35942059,0.342945302,,Pluvial flooding,port362,Fujayrah Harbor,RCP2.6
+India,IND,22.76296998,69.6220188,2.596732872,,Coastal flooding,port777,Mundra,RCP2.6
+United Arab Emirates,ARE,24.12697586,52.71021364,0.323445363,,Coastal flooding,port512,Jabal Az Zannah-Ruways,Present
+India,IND,21.13429214,72.67743533,1.658272612,,Pluvial flooding,port679,Magdalla,RCP2.6
+South Africa,ZAF,-29.88212961,31.02302243,16.358857342,,Coastal flooding,port311,Durban,RCP8.5
+Qatar,QAT,24.96358831,51.56713164,1.401636873,0.063590997,All hazards total,port1342,Umm Said,Present
+Iran,IRN,30.4356647,49.06761425,,0.000595678,Tropical cyclone,port108,Bandar Khomeyni,RCP4.5
+Sudan,SDN,19.603933,37.23334445,0.001419661,,Pluvial flooding,port977,Port Sudan,RCP8.5
+United States,USA,33.75569193,-118.2437881,0.052653060,,Coastal flooding,port664,Los Angeles,Present
+Kuwait,KWT,29.35210588,47.92389677,0.631529879,0.831369862,All hazards total,port25,Kuwait port,RCP8.5
+Spain,ESP,41.33797839,2.146489899,3.945944944,0.043488994,Fluvial flooding,port118,Barcelona,Present
+Oman,OMN,24.51168743,56.6127179,1.213698517,1.975889300,Fluvial flooding,port988,Port of Sohar,RCP2.6
+Saudi Arabia,SAU,22.63873353,39.05376029,0.170539623,0.145436291,Coastal flooding,port1081,Rabigh,RCP8.5
+Iran,IRN,30.4356647,49.06761425,1.604329245,,Fluvial flooding,port108,Bandar Khomeyni,RCP2.6
+India,IND,22.36483725,69.80786454,1.378221747,,Earthquake,port1199,Sikka,RCP4.5
+Bahrain,BHR,26.18935646,50.66794163,0.023326292,0.037563029,All hazards total,port1203,Sitrah,Present
+Oman,OMN,24.51168743,56.6127179,0.043932484,0.184831194,Tropical cyclone,port988,Port of Sohar,Present
+United Arab Emirates,ARE,25.27337362,55.290821,,0.000270270,Exceedance of operational thresholds,port306,Dubayy,RCP4.5
+Hong Kong SAR,HKG,22.33510926,114.0966519,22.256784916,3.006364449,All hazards total,port474,Hong Kong,RCP8.5
+United Arab Emirates,ARE,25.46752849,55.49501172,0.009182532,,Fluvial flooding,port22,Al Hamriyah LPG Terminal,Present
+United Arab Emirates,ARE,24.61243288,54.563683,0.058563636,,Fluvial flooding,port5,Abu Zaby,Present
+Australia,AUS,-27.40850097,153.1455832,0.453197178,0.429476018,Tropical cyclone,port174,Brisbane,Present
+India,IND,23.0091192,70.21565487,2.736502695,0.072893258,Coastal flooding,port540,Kandla,RCP2.6
+India,IND,12.93776393,74.81887955,4.354964360,0.722133706,All hazards total,port811,New Mangalore,Present
+Saudi Arabia,SAU,22.63873353,39.05376029,,0.000363430,Tropical cyclone,port1081,Rabigh,RCP8.5
+India,IND,22.76296998,69.6220188,,0.017027027,Exceedance of operational thresholds,port777,Mundra,Present
+Yemen,YEM,14.8331155,42.94343741,0.025219027,,Earthquake,port18,Al Ahmadi,RCP2.6
+Saudi Arabia,SAU,26.47626701,50.19439715,,0.000180180,Exceedance of operational thresholds,port275,Damman,RCP8.5
+Iraq,IRQ,30.1137845,47.90182168,2.538169534,,Coastal flooding,port1341,Umm Qasr,RCP4.5
+Pakistan,PAK,24.80838458,67.32181857,23.509184076,0.655261671,All hazards total,port775,Muhamamad Bin Qasim,RCP2.6
+Egypt,EGY,29.64742882,32.35392159,0.057051447,4.600056157,All hazards total,port828,North Ain Sukhna Port,RCP4.5
+India,IND,20.90789389,71.46568355,0.245647229,0.287015641,Fluvial flooding,port907,Pipavav,Present
+India,IND,18.91732276,72.93965039,3.431909110,0.423593823,Tropical cyclone,port776,Mumbai,RCP4.5
+India,IND,22.76296998,69.6220188,0.142661511,0.010738439,Earthquake,port777,Mundra,RCP4.5
+Kuwait,KWT,29.0455478,48.14514574,1.370180021,,Pluvial flooding,port743,Mina Al Ahmadi,Present
+Oman,OMN,16.94229498,54.0083198,0.638051041,0.308676705,All hazards total,port746,Mina Raysut,RCP4.5
+Morocco,MAR,35.87985242,-5.511023901,,0.055375375,Exceedance of operational thresholds,port1265,Tangier-Mediterranean,RCP4.5
+United Arab Emirates,ARE,24.61243288,54.563683,0.031717994,,Fluvial flooding,port5,Abu Zaby,RCP2.6
+Saudi Arabia,SAU,26.47626701,50.19439715,,0.026552571,Tropical cyclone,port275,Damman,RCP4.5
+Saudi Arabia,SAU,26.80319051,49.97698013,4.289660393,0.142485791,All hazards total,port526,Juaymah,RCP8.5
+Kuwait,KWT,29.0455478,48.14514574,3.855466539,0.014367182,All hazards total,port743,Mina Al Ahmadi,Present
+Oman,OMN,16.94229498,54.0083198,0.414113984,0.320809460,Tropical cyclone,port746,Mina Raysut,RCP8.5
+Bahrain,BHR,26.18935646,50.66794163,2.479327883,0.038177865,All hazards total,port1203,Sitrah,RCP8.5
+Kuwait,KWT,29.35210588,47.92389677,,0.000508230,Tropical cyclone,port25,Kuwait port,RCP2.6
+Iran,IRN,27.13960482,56.06282679,2.906321732,,Fluvial flooding,port106,Bamdar-E Shahid Reajie,RCP2.6
+South Africa,ZAF,-29.88212961,31.02302243,19.267612307,0.320993641,Fluvial flooding,port311,Durban,RCP2.6
+Saudi Arabia,SAU,26.80319051,49.97698013,2.454243996,,Coastal flooding,port526,Juaymah,RCP4.5
+Yemen,YEM,12.78186553,44.95494325,0.077158383,,Earthquake,port9,Aden,Present
+Iran,IRN,27.13960482,56.06282679,1.043566069,,Fluvial flooding,port106,Bamdar-E Shahid Reajie,Present
+Saudi Arabia,SAU,26.80319051,49.97698013,3.681281792,,Coastal flooding,port526,Juaymah,RCP8.5
+Egypt,EGY,29.64742882,32.35392159,,4.596433934,Exceedance of operational thresholds,port828,North Ain Sukhna Port,RCP8.5
+Bahrain,BHR,26.18935646,50.66794163,2.474979274,,Coastal flooding,port1203,Sitrah,RCP8.5
+Hong Kong SAR,HKG,22.33510926,114.0966519,0.499386170,0.016044027,Fluvial flooding,port474,Hong Kong,RCP4.5
+Colombia,COL,10.33500602,-75.51291158,2.761735137,2.487647064,All hazards total,port218,Cartagena,RCP4.5
+United Arab Emirates,ARE,25.41978684,55.45367849,0.077003717,,Coastal flooding,port13,Ajman,RCP4.5
+South Africa,ZAF,-29.88212961,31.02302243,,0.012582583,Exceedance of operational thresholds,port311,Durban,RCP2.6
+United Arab Emirates,ARE,25.20017278,56.35942059,29.318660661,,Coastal flooding,port362,Fujayrah Harbor,RCP4.5
+Yemen,YEM,12.78186553,44.95494325,0.124636865,0.057816658,Tropical cyclone,port9,Aden,RCP8.5
+United Arab Emirates,ARE,24.99941947,55.07781687,0.471983780,,Coastal flooding,port744,Mina Jabal Ali,RCP2.6
+Saudi Arabia,SAU,26.80319051,49.97698013,2.472685072,0.142392824,All hazards total,port526,Juaymah,RCP4.5
+United Arab Emirates,ARE,25.96728647,56.06305892,0.052078151,,Earthquake,port747,Mina Saqr,RCP8.5
+India,IND,23.0091192,70.21565487,5.772435640,0.382169142,Fluvial flooding,port540,Kandla,RCP2.6
+Iran,IRN,27.13960482,56.06282679,1.254817974,,Coastal flooding,port106,Bamdar-E Shahid Reajie,Present
+United Arab Emirates,ARE,25.35368858,56.36875484,0.110531082,,Coastal flooding,port561,Khawr Fakkan,RCP8.5
+Pakistan,PAK,24.80838458,67.32181857,11.289777546,0.614854929,Tropical cyclone,port775,Muhamamad Bin Qasim,RCP8.5
+Saudi Arabia,SAU,26.67168923,50.12291543,0.049181980,,Pluvial flooding,port1091,Ras Tannurah,Present
+India,IND,12.93776393,74.81887955,0.005542054,,Coastal flooding,port811,New Mangalore,Present
+India,IND,22.36483725,69.80786454,1.378221747,,Earthquake,port1199,Sikka,RCP2.6
+Spain,ESP,41.33797839,2.146489899,0.025028403,0.003007880,Tropical cyclone,port118,Barcelona,RCP4.5
+Spain,ESP,36.16592191,-5.414266528,,0.320056056,Exceedance of operational thresholds,port31,Algeciras,RCP8.5
+South Africa,ZAF,-29.88212961,31.02302243,43.852487747,0.591458810,All hazards total,port311,Durban,RCP4.5
+Qatar,QAT,24.96358831,51.56713164,0.526341583,,Fluvial flooding,port1342,Umm Said,Present
+India,IND,20.90789389,71.46568355,,0.067162162,Exceedance of operational thresholds,port907,Pipavav,RCP8.5
+India,IND,22.36483725,69.80786454,3.002753578,,Pluvial flooding,port1199,Sikka,Present
+Iran,IRN,30.4356647,49.06761425,,0.000360360,Exceedance of operational thresholds,port108,Bandar Khomeyni,RCP8.5
+Somalia,SOM,10.4329427,44.9969791,0.371129516,0.063141898,All hazards total,port146,Berbera,Present
+India,IND,21.13429214,72.67743533,8.225673735,0.206877984,Fluvial flooding,port679,Magdalla,RCP4.5

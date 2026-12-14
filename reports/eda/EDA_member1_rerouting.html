@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chokepoint Rerouting Monitor</title><style>
+body{font-family:Segoe UI,system-ui,sans-serif;background:#fff;color:#191919;max-width:1100px;margin:0 auto;padding:24px 16px;line-height:1.5}
+h1{font-size:1.6rem;margin:0 0 4px} h2{font-size:1.25rem;border-bottom:2px solid #e6e6e6;padding-bottom:4px;margin-top:36px}
+h3{font-size:1.05rem} a{color:#257de0} .muted{color:#666} nav a{margin-right:14px}
+img{max-width:100%;height:auto;border:1px solid #e6e6e6;border-radius:4px}
+figure{margin:18px 0} figcaption{color:#666;font-size:.88rem}
+.wrap{overflow-x:auto} table{border-collapse:collapse;font-size:.85rem;margin:6px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:4px 10px;text-align:left;vertical-align:top}
+.finding{border-left:4px solid #257de0;background:#f5f9fe;padding:8px 12px;margin:10px 0;border-radius:0 4px 4px 0}
+.finding .num{font-weight:600} .finding .cav{color:#666;font-size:.88rem}
+details{margin:8px 0} summary{cursor:pointer;font-weight:600}
+</style></head><body><nav><a href="EDA_overview.html">Overview</a><a href="EDA_member1_rerouting.html">Member 1: Rerouting</a><a href="EDA_member2_exposure.html">Member 2: Exposure</a><a href="EDA_member3_mechanics.html">Member 3: Mechanics</a></nav><h1>Chokepoint Rerouting Monitor</h1><p class="muted">CS 366 project, Task 5 EDA, design v2. Data frozen at 27 Nov 2026. Built by scripts/X01_eda_v2.py; all numbers computed from project files.</p><p class="muted">AIS-based counts: Hormuz days after 28 Feb 2026 are flagged low_confidence (jamming, spoofing, dark ships); a low count is not proof of zero movement.</p><h2>Visual 1.1: Map of chokepoint corridors, sized by transit change</h2><p>Data: chokepoints database (28 locations, RAW PARSE of the JSON) and daily transits (4 chokepoints). Only the four project chokepoints have daily counts here; the other 24 are drawn as grey crosses.</p><figure><img src="figs/m1_11_map.png" alt="Circle area follows the size of the change. Background dots: PortWatch ports."><figcaption>Circle area follows the size of the change. Background dots: PortWatch ports.</figcaption></figure><p class="muted">Mean transits per day by period (after = 28 Feb to 27 Nov 2026).</p><div class="wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>chokepoint</th>
+      <th>mean 2019 to 27 Feb 2025</th>
+      <th>mean 12 months before</th>
+      <th>mean after 28 Feb 2026</th>
+      <th>delta ships/day</th>
+      <th>delta %</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Strait of Hormuz</td>
+      <td>83.1</td>
+      <td>84.8</td>
+      <td>6.0</td>
+      <td>-78.8</td>
+      <td>-92.9</td>
+    </tr>
+    <tr>
+      <td>Bab el-Mandeb Strait</td>
+      <td>56.1</td>
+      <td>34.0</td>
+      <td>31.9</td>
+      <td>-2.0</td>
+      <td>-6.0</td>
+    </tr>
+    <tr>
+      <td>Suez Canal</td>
+      <td>56.7</td>
+      <td>39.3</td>
+      <td>41.5</td>
+      <td>2.2</td>
+      <td>5.7</td>
+    </tr>
+    <tr>
+      <td>Cape of Good Hope</td>
+      <td>55.4</td>
+      <td>89.7</td>
+      <td>89.4</td>
+      <td>-0.3</td>
+      <td>-0.3</td>
+    </tr>
+  </tbody>
+</table></div><div class="finding"><b>F01</b> (visual 1.1). Hormuz lost 93% of daily transits after 28 Feb 2026 compared with the 12 months before.<br><span class="num">84.8 -&gt; 6.0 ships/day</span><br><span class="cav">Caveat: AIS-based counts: Hormuz days after 28 Feb 2026 are flagged low_confidence (jamming, spoofing, dark ships); a low count is not proof of zero movement.</span></div><div class="finding"><b>F02</b> (visual 1.1). The other three corridors barely moved after 28 Feb 2026: Hormuz traffic did not visibly reappear at the Cape, Suez or Bab el-Mandeb.<br><span class="num">Bab el-Mandeb Strait: -2.0/day; Suez Canal: +2.2/day; Cape of Good Hope: -0.3/day</span><br><span class="cav">Caveat: Total counts only; Gulf cargo has no sea route around Hormuz, and trips could change without changing daily totals. Do not claim &#x27;absorption&#x27; of Hormuz traffic.</span></div><h2>Visual 1.2: Daily transits with 7-day mean</h2><p>Small multiples (one panel per chokepoint, shared dates). Shading = crisis phases; dashed line = 28 Feb 2026.</p><figure><img src="figs/m1_12_series.png" alt="Faint line = daily count, strong line = 7-day mean, 2019-01-01 to 2026-11-27."><figcaption>Faint line = daily count, strong line = 7-day mean, 2019-01-01 to 2026-11-27.</figcaption></figure><figure><img src="figs/m1_12_zoom.png" alt="Zoom on October 2025 onward with phase names."><figcaption>Zoom on October 2025 onward with phase names.</figcaption></figure><p class="muted">Mean transits per day by crisis phase.</p><div class="wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>crisis_phase</th>
+      <th>chokepoint</th>
+      <th>Pre-war</th>
+      <th>Shock</th>
+      <th>Blockade</th>
+      <th>MoU window</th>
+      <th>Renewed conflict</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th></th>
+      <td>Strait of Hormuz</td>
+      <td>83.4</td>
+      <td>5.1</td>
+      <td>5.2</td>
+      <td>20.4</td>
+      <td>3.9</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Bab el-Mandeb Strait</td>
+      <td>53.0</td>
+      <td>35.6</td>
+      <td>36.4</td>
+      <td>35.9</td>
+      <td>27.8</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Suez Canal</td>
+      <td>54.2</td>
+      <td>41.5</td>
+      <td>39.6</td>
+      <td>42.0</td>
+      <td>42.3</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Cape of Good Hope</td>
+      <td>60.2</td>
+      <td>91.0</td>
+      <td>94.5</td>
+      <td>94.4</td>
+      <td>85.5</td>
+    </tr>
+  </tbody>
+</table></div><p class="muted">October 2026 averages recomputed from our own PortWatch file (design doc values shown only to compare).</p><div class="wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>chokepoint</th>
+      <th>1-25 Oct 2026 (ours)</th>
+      <th>full Oct 2026 (ours)</th>
+      <th>design doc quote</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Strait of Hormuz</td>
+      <td>3.56</td>
+      <td>3.84</td>
+      <td>3.50</td>
+    </tr>
+    <tr>
+      <td>Bab el-Mandeb Strait</td>
+      <td>28.12</td>
+      <td>27.87</td>
+      <td>28.10</td>
+    </tr>
+    <tr>
+      <td>Suez Canal</td>
+      <td>43.20</td>
+      <td>43.06</td>
+      <td>43.20</td>
+    </tr>
+    <tr>
+      <td>Cape of Good Hope</td>
+      <td>86.68</td>
+      <td>87.77</td>
+      <td>86.70</td>
+    </tr>
+  </tbody>
+</table></div><div class="finding"><b>F03</b> (visual 1.2). October 2026 averages recomputed from our own file: the Cape carries many times more ships than Hormuz.<br><span class="num">1-25 Oct: Strait of Hormuz 3.6; Bab el-Mandeb Strait 28.1; Suez Canal 43.2; Cape of Good Hope 86.7; Cape/Hormuz = 24x</span><br><span class="cav">Caveat: Matches the design quote except Hormuz (3.56 rounds to 3.6, quote says 3.5). Full-October Hormuz mean is 3.8. AIS-based counts: Hormuz days after 28 Feb 2026 are flagged low_confidence (jamming, spoofing, dark ships); a low count is not proof of zero movement.</span></div><div class="finding"><b>F04</b> (visual 1.2). The highest Hormuz day in our 2019-2026 series is 133 transits on 09 June 2025.<br><span class="num">133 on 2025-06-09</span><br><span class="cav">Caveat: Single day, not a typical level.</span></div><div class="finding"><b>F05</b> (visual 1.2). The big Cape rise and Suez / Bab el-Mandeb fall happened in 2024 (Red Sea crisis), two years before the Hormuz shock.<br><span class="num">Bab el-Mandeb Strait: 74 (2023) -&gt; 33 (2024); Suez Canal: 74 (2023) -&gt; 40 (2024); Cape of Good Hope: 49 (2023) -&gt; 87 (2024)</span><br><span class="cav">Caveat: Timing matches the PortWatch &#x27;Red Sea tensions&#x27; disruption (Dec 2023); timing alone is not proof of cause.</span></div><div class="finding"><b>F06</b> (visual 1.2). Hormuz partly recovered only in the MoU window, then fell back in the renewed-conflict phase.<br><span class="num">MoU window 20.4/day vs Shock 5.1 and renewed conflict 3.9</span><br><span class="cav">Caveat: AIS-based counts: Hormuz days after 28 Feb 2026 are flagged low_confidence (jamming, spoofing, dark ships); a low count is not proof of zero movement. Rerouting has not &#x27;stabilised back&#x27; as of 27 Nov 2026.</span></div><figure><img src="figs/m1_12_hist.png" alt="Distribution of daily transits, before and after (same x bins per chokepoint)."><figcaption>Distribution of daily transits, before and after (same x bins per chokepoint).</figcaption></figure><figure><img src="figs/m1_12_corr.png" alt="Relationship between chokepoints."><figcaption>Relationship between chokepoints.</figcaption></figure><div class="finding"><b>F07</b> (visual 1.2). Cape and Bab el-Mandeb move in opposite directions, the signature of Red Sea rerouting; Suez and Bab el-Mandeb move together.<br><span class="num">r(Cape, Bab) = -0.64; r(Suez, Bab) = 0.76</span><br><span class="cav">Caveat: Correlation of levels is driven by the 2024 step change; it is not a causal estimate.</span></div><h2>Visual 1.3: Tanker vs cargo mix, before and after</h2><p>Before = 12 months before 28 Feb 2026; after = 28 Feb to 27 Nov 2026.</p><figure><img src="figs/m1_13_mix.png" alt="Left bar of each pair = before, right = after."><figcaption>Left bar of each pair = before, right = after.</figcaption></figure><p class="muted">Hormuz by vessel class, mean ships per day.</p><div class="wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>vessel class</th>
+      <th>before</th>
+      <th>after</th>
+      <th>change %</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>tanker</td>
+      <td>47.6</td>
+      <td>2.3</td>
+      <td>-95.1</td>
+    </tr>
+    <tr>
+      <td>container</td>
+      <td>16.1</td>
+      <td>0.6</td>
+      <td>-96.5</td>
+    </tr>
+    <tr>
+      <td>dry bulk</td>
+      <td>13.2</td>
+      <td>1.9</td>
+      <td>-85.3</td>
+    </tr>
+    <tr>
+      <td>general cargo</td>
+      <td>4.9</td>
+      <td>1.1</td>
+      <td>-77.1</td>
+    </tr>
+    <tr>
+      <td>roro</td>
+      <td>3.0</td>
+      <td>0.0</td>
+      <td>-98.7</td>
+    </tr>
+  </tbody>
+</table></div><div class="finding"><b>F08</b> (visual 1.3). At Hormuz tankers fell harder than cargo ships, so the mix of what still passes flipped to mostly cargo.<br><span class="num">tanker share 56% -&gt; 39%</span><br><span class="cav">Caveat: AIS-based counts: Hormuz days after 28 Feb 2026 are flagged low_confidence (jamming, spoofing, dark ships); a low count is not proof of zero movement. Tankers going dark could bias the share.</span></div><div class="finding"><b>F09</b> (visual 1.3). The Cape&#x27;s tanker share rose slightly after the shock while its total stayed flat.<br><span class="num">18.7% -&gt; 21.6%</span><br><span class="cav">Caveat: Small change; check against seasonal variation before using it as an insight.</span></div><figure><img src="figs/m1_13_corr.png" alt="All 2,888 days. The shock drives most classes down together, which raises every r."><figcaption>All 2,888 days. The shock drives most classes down together, which raises every r.</figcaption></figure><h2>Visual 1.4: Daily Hormuz transits: 2025 regime vs 2026 regime</h2><p>2025 regime = calendar 2025. 2026 regime = 28 Feb to 27 Nov 2026. 1 Jan to 27 Feb 2026 shown separately.</p><figure><img src="figs/m1_14_box.png" alt="Box = middle 50%, line = median, dots = outliers."><figcaption>Box = middle 50%, line = median, dots = outliers.</figcaption></figure><p class="muted">Summary statistics.</p><div class="wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>regime</th>
+      <th>days</th>
+      <th>min</th>
+      <th>p25</th>
+      <th>median</th>
+      <th>p75</th>
+      <th>max</th>
+      <th>mean</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Calendar 2025</td>
+      <td>365</td>
+      <td>31</td>
+      <td>68.0</td>
+      <td>85.0</td>
+      <td>103.0</td>
+      <td>133</td>
+      <td>85.5</td>
+    </tr>
+    <tr>
+      <td>1 Jan - 27 Feb 2026</td>
+      <td>58</td>
+      <td>38</td>
+      <td>54.5</td>
+      <td>63.5</td>
+      <td>73.5</td>
+      <td>126</td>
+      <td>68.0</td>
+    </tr>
+    <tr>
+      <td>28 Feb - 27 Nov 2026</td>
+      <td>273</td>
+      <td>0</td>
+      <td>2.0</td>
+      <td>4.0</td>
+      <td>7.0</td>
+      <td>57</td>
+      <td>6.0</td>
+    </tr>
+  </tbody>
+</table></div><div class="finding"><b>F10</b> (visual 1.4). The 2025 and post-shock distributions of Hormuz transits hardly overlap.<br><span class="num">median 85 (2025) vs 4 (after); 4 of 273 post-shock days reach the 2025 minimum of 31</span><br><span class="cav">Caveat: AIS-based counts: Hormuz days after 28 Feb 2026 are flagged low_confidence (jamming, spoofing, dark ships); a low count is not proof of zero movement.</span></div><div class="finding"><b>F11</b> (visual 1.4). Post-shock days are right-skewed: most days are very low, with a burst in the MoU window.<br><span class="num">mean 6.0 vs median 4, max 57</span><br><span class="cav">Caveat: Use the median (and a box plot), not the mean alone, in the dashboard.</span></div></body></html>

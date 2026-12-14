@@ -1,0 +1,383 @@
+% Compile with pdfLaTeX (Overleaf works). Put report.tex next to the img folder.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{libertinus}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\definecolor{ink}{HTML}{1B2A41}
+\definecolor{sea}{HTML}{1F6F8B}
+\definecolor{sand}{HTML}{F4EFE6}
+\definecolor{coral}{HTML}{E4572E}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{sea}}{\thesubsection}{0.6em}{}
+\captionsetup{font=small,labelfont={bf,color=sea}}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\graphicspath{{img/}}
+
+\newtcolorbox{insight}[1]{enhanced,arc=4mm,boxrule=0pt,colback=sand,
+  left=4mm,right=4mm,top=2mm,bottom=2mm,
+  title={#1},fonttitle=\bfseries\color{white},colbacktitle=sea,
+  attach boxed title to top left={xshift=4mm,yshift=-2mm},
+  boxed title style={arc=3mm,boxrule=0pt}}
+\newtcolorbox{keybox}{enhanced,arc=4mm,boxrule=0pt,colback=ink,coltext=white,
+  left=5mm,right=5mm,top=3mm,bottom=3mm}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\color{sea}\large CS 366 Data Visualization \par}
+\vspace{1cm}
+{\color{ink}\Huge\bfseries When the Strait Closed \par}
+\vspace{0.4cm}
+{\color{ink}\Large Global shipping chokepoint shocks and what they mean for Pakistan's ports \par}
+\vspace{2cm}
+\includegraphics[width=\textwidth]{dash_D1.png}
+\vspace{2cm}
+
+{\large Saneha Akhtar \quad Munazza \quad Fatima \par}
+\vspace{0.4cm}
+{\color{sea} December 2026 \par}
+\end{titlepage}
+
+\section*{Summary}
+\begin{keybox}
+In 2026 war closed most of the Strait of Hormuz to ships. Before the war about 85 ships passed through it each day. After 28 February 2026 only about 6 passed each day, a fall of 93 percent. The other big sea routes did not pick up this lost traffic because ships from the Gulf have no other way out by sea. The oil price jumped to 138 dollars a barrel in April and then eased, but the traffic never came back.
+
+Pakistan sends almost all of its sea trade through two ports, Karachi and Port Qasim. Both ports mainly handle fuel and other mineral goods. So a closed Hormuz hits Pakistan's fuel supply first. We built three Tableau dashboards that let a planner, an insurer or a fuel company see this story and check the numbers for themselves.
+\end{keybox}
+
+\tableofcontents
+\newpage
+
+\section{Introduction and the problem}
+
+The Strait of Hormuz is a narrow stretch of sea between Iran and Oman. A large share of the world's oil and gas leaves the Gulf through it. On 28 February 2026 the United States and Israel began strikes on Iran and the Strait became a war zone. Ships stopped, insurers pulled cover and the oil price rose.
+
+Pakistan buys most of its fuel from the Gulf. Almost all of it arrives by sea. So we asked one main question.
+
+\begin{keybox}
+\textbf{Main question.} When a big shipping route like Hormuz shuts, where does the traffic go, how fast does it settle, and how exposed are Pakistan's ports?
+\end{keybox}
+
+To answer it we used open data on ship traffic, ports, oil prices, attacks on ships and natural disasters. We cleaned all of it in Tableau Prep, joined it into a few clear tables and built three dashboards in Tableau Desktop.
+
+\section{Data abstraction (a)}
+
+\subsection{The datasets}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lXrl@{}}
+\toprule
+Dataset & What it holds & Rows & One row is \\
+\midrule
+PortWatch ports daily & Ship calls, imports and exports for 70 ports & 202,160 & one port on one day \\
+PortWatch chokepoints daily & Ships passing 4 sea routes & 11,552 & one route on one day \\
+Ports database & Size, trade share and ship mix of each port & 1,373+ & one port \\
+Brent oil price (FRED) & Daily oil price in US dollars & 2,888 & one day \\
+JMIC and UKMTO reports & Attacks and other incidents at sea & 213 & one incident \\
+Events list & Key dates of the crisis with sources & 17 & one event \\
+Port disruptions & Storms, floods, quakes and wars that hit ports & 132 & one event \\
+Climate risk & Expected damage and downtime under warming & 41,025 & port, hazard and scenario \\
+Official port figures & Ship calls reported by Karachi and Qasim & 1,623 & one figure \\
+\bottomrule
+\end{tabularx}
+\caption{The datasets we used. All cover 1 January 2019 to 27 November 2026 where they have dates.}
+\end{table}
+
+\subsection{Types of data}
+
+Following Munzner we sorted every field by type.
+
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Categorical:} port name, country, route name, ship type, event type, zone.
+\item \textbf{Ordinal:} crisis phase (Pre war, Shock, Blockade, MoU window, Renewed conflict), warming scenario.
+\item \textbf{Quantitative:} ship counts, cargo tonnes, oil price, damage in dollars, days of downtime.
+\item \textbf{Temporal:} date, week, month and phase dates.
+\item \textbf{Spatial:} latitude and longitude of ports, routes and incidents.
+\end{itemize}
+
+We have three kinds of dataset. Most are \textbf{tables}. Ports and routes also have \textbf{geometry} as points on a map. Incidents, events and disruptions are \textbf{event lists} with a date.
+
+\subsection{Why this data is hard}
+
+\begin{itemize}[leftmargin=1.2em]
+\item The data comes in many shapes: daily counts, one row per port, yearly climate figures and short event lists.
+\item Ship counts come from satellite tracking. In the Gulf after the war began, ships turned off trackers and signals were jammed. So a low count does not always mean no ship.
+\item Official port figures sat inside PDF reports and press articles. We had to copy them out and match their dates.
+\item The oil price has no value on weekends and holidays, so some days needed the last known price.
+\item Joining daily traffic to incidents the wrong way can make up ships that do not exist. We show this in Section 5.
+\end{itemize}
+
+\section{Task abstraction (b)}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+Action & Target & Visuals \\
+\midrule
+Compare & traffic on four sea routes before and after the shock & 1.1, 1.3 \\
+Identify trend & when traffic on each route settled & 1.2, 1.4 \\
+Locate & the ports that hold most of a country's sea trade & 2.1, 2.2 \\
+Compare & the ship mix of Pakistan's ports with nearby hubs & 2.3 \\
+Correlate & oil price with traffic through Hormuz & 3.1 \\
+Summarize & how long disruptions last and how wide they reach & 3.2, 3.3, 3.4 \\
+Explore & long term climate risk at ports & 2.4 \\
+\bottomrule
+\end{tabularx}
+\caption{What users do with the dashboards, written as action and target.}
+\end{table}
+
+\section{Stakeholders (c)}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lXXl@{}}
+\toprule
+Who & Decision they make & What they need & Dashboard \\
+\midrule
+Port and trade planners & Where to send ships and how much stock to keep & Which routes still work and for how long & D1, D2 \\
+Marine insurers & How to price war and weather risk & How long events last and where attacks happen & D3 \\
+Oil marketing companies & When to buy fuel and how to hedge & How fast price reacts to a closure & D1, D3 \\
+Government and the public & How to plan for supply shocks & A clear picture of Pakistan's exposure & D2 \\
+\bottomrule
+\end{tabularx}
+\caption{The people the dashboards are for.}
+\end{table}
+
+\section{Data preparation and cleaning (d)}
+
+All cleaning was done in \textbf{Tableau Prep Builder}. We used Python only to check that Prep gave the right answer. Every rule was written down, approved by the team and saved in our decisions log.
+
+\subsection{Main cleaning rules}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lXr@{}}
+\toprule
+Branch & Problem and fix & Rows affected \\
+\midrule
+Ports & Text dates turned into real dates. Each port given a zone and its distance to Hormuz. Days with very low tracking flagged as low confidence & 202,160 \\
+Chokepoints & Route names made standard. All Hormuz days after 28 February marked low confidence & 11,552 \\
+Brent & Price stored as text with a dot for missing days. Turned into numbers and missing days filled with the last trading price, with a flag & 882 filled days \\
+Incidents & Rows copied from PDF tables. Dates read from the report text, ship types grouped and repeats removed & 213 \\
+Official figures & Same figure printed by several outlets kept once with a count of sources & 1,623 \\
+\bottomrule
+\end{tabularx}
+\caption{The main cleaning rules and how many rows they touched.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{prep_brent.png}
+\caption{The Brent oil price flow in Tableau Prep. Each step carries its rule and the expected row count.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{dim_date_03_distinct_days.png}\hfill
+\includegraphics[width=0.48\textwidth]{dim_port_03_gwadar_check.png}
+\caption{Two checks inside Prep. Left: the calendar has exactly 2,888 days with no gaps. Right: Gwadar is kept as context only because it had less than one ship call a day.}
+\end{figure}
+
+\subsection{How we joined the tables}
+
+We made three final tables in one Prep flow.
+
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{port\_day\_master:} 202,160 rows and 50 fields. One row per port per day with port details, calendar, crisis phase, oil price and the number of incidents that day.
+\item \textbf{chokepoint\_day:} 11,552 rows and 31 fields. One row per route per day with the same calendar, phase and price.
+\item \textbf{validation\_v12:} 21 rows. Official ship counts next to the satellite counts for the same period.
+\end{itemize}
+
+Incidents were counted per day \textbf{before} the join. If you join the raw incident list straight to the port table, every port day with two incidents shows up twice. We tried this on purpose. The wrong join gave 208,530 rows instead of 202,160 and added 42,027 ship calls that never happened. Counting first keeps the totals true.
+
+\subsection{Checks}
+
+We checked every output against a separate Python version of the same steps. All 39 checks passed. Row counts stayed the same through every join, every port has exactly 2,888 days, no oil price is missing and the total of 1,528,563 port calls matches the raw file exactly.
+
+\section{Exploring the data (e)}
+
+Before building the dashboards each of us explored one part of the story.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{m1_12_series.png}\hfill
+\includegraphics[width=0.49\textwidth]{m1_14_box.png}
+\caption{Time and distribution. Left: daily ships on the four routes since 2019. Right: Hormuz days in 2025 and after the shock.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{m2_21_scatter.png}\hfill
+\includegraphics[width=0.49\textwidth]{m2_23_profiles.png}
+\caption{Comparison. Left: how much of a country's trade each port holds. Right: ship mix at Pakistan's ports and nearby hubs.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{m3_31_timeline.png}\hfill
+\includegraphics[width=0.49\textwidth]{m3_32_duration.png}
+\caption{Relationship and events. Left: oil price and Hormuz traffic in 2026. Right: how long each kind of disruption lasts.}
+\end{figure}
+
+What we learned from this step:
+\begin{itemize}[leftmargin=1.2em]
+\item The big change at the Cape of Good Hope happened in 2024 during the Red Sea crisis, two years before the Hormuz shock. So we could not say the Cape took Hormuz traffic.
+\item Hormuz traffic came back a little only during the peace talks in June, then dropped again.
+\item The oil price and traffic moved in opposite ways in 2026 but the price calmed down much faster.
+\end{itemize}
+
+\section{Dashboards and insights (f)}
+
+\subsection{The three dashboards}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{dash_D1.png}
+\caption{D1 Chokepoint Rerouting Monitor. Default state: baseline 2025, shock date 28 February 2026, measure Vessels.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{dash_D2.png}
+\caption{D2 Port and Pakistan Exposure. Default state: study countries, Present climate, all hazards.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{dash_D3.png}
+\caption{D3 Oil and Disruption Mechanics. Default state: Strait of Hormuz, Brent spot price, closed events only.}
+\end{figure}
+
+\subsection{What, why and how}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lXXX@{}}
+\toprule
+Visual & What it shows & Why & How \\
+\midrule
+1.1 & Change in daily ships per route & Compare routes at a glance & Map with circles sized by change \\
+1.2 & Daily ships over time & See when traffic settled & Lines with a 7 day average \\
+1.3 & Tanker and cargo share & See which ships kept going & Stacked bars \\
+1.4 & Spread of daily Hormuz traffic & Show a new normal, not just a lower average & Box plot with every day as a dot \\
+2.1 & Port share of country trade & Find single points of failure & Scatter plot \\
+2.2 & Top cargo industry & See what goods are at risk & Treemap \\
+2.3 & Ship mix per port & Match ports to ship types & Stacked bars \\
+2.4 & Climate damage and downtime & Show the slow risk next to the sudden one & Scatter plot with log scale \\
+3.1 & Oil price and traffic by week & Link the price to the closure & Two lines on one time axis \\
+3.2 & Length of disruptions & Compare war and weather & Box plot \\
+3.3 & Ports hit and length of each event & Test if wider means longer & Scatter plot \\
+3.4 & Incidents per week & See how attacks built up & Stacked bars by type \\
+\bottomrule
+\end{tabularx}
+\caption{Design choices for the twelve visuals.}
+\end{table}
+
+\subsection{Insights}
+
+Every number below was read from the dashboard in its default state and checked against our data.
+
+\begin{insight}{1. Hormuz lost 93 percent of its ships (visual 1.1)}
+Hormuz went from 85.5 ships a day in 2025 to 6.0 after 28 February 2026. The Cape of Good Hope stayed at about 89, Suez went from 38.5 to 41.5 and Bab el Mandeb from 33.5 to 31.9. The lost Gulf traffic did not move to another sea route because there is none. Planners should not expect other routes to replace Gulf supply.
+\end{insight}
+
+\begin{insight}{2. Traffic never came back (visual 1.2)}
+The average per day in 2026 was 45.6 in the first quarter, 8.0 in the second, 6.2 in the third and 3.3 in the fourth. Only the peace talk window in June brought a short rise to about 20 a day. A closure like this should be planned for in months, not weeks.
+\end{insight}
+
+\begin{insight}{3. Fewer tankers still cross (visual 1.3)}
+Tankers made up 56 percent of Hormuz ships in 2025 but only 39 percent after the shock. Tankers are the main target and are hardest to insure, so fuel flows fell even more than total traffic.
+\end{insight}
+
+\begin{insight}{4. A new normal, tested and corrected (visual 1.4)}
+We first thought every day in 2026 was lower than every day in 2025. That was wrong because the busiest 2026 day (57 ships) beat the quietest 2025 day (31). But the middle half of days does not overlap at all. It was 68 to 103 ships in 2025 and only 2 to 7 after the shock. The median day fell from 85 to 4.
+\end{insight}
+
+\begin{insight}{5. Pakistan depends on two ports (visual 2.1)}
+Karachi and Port Qasim carry about 99.6 percent of Pakistan's sea imports. Karachi alone handles 72 percent of exports. Gwadar handles less than half a percent. If one of these two ports has trouble, only the other can help.
+\end{insight}
+
+\begin{insight}{6. The goods at risk are mostly fuel (visual 2.2)}
+Mineral products, which include fuels and ores, are the top industry at 291 of the 342 ports in the study countries that report one. This includes Karachi and Port Qasim.
+\end{insight}
+
+\begin{insight}{7. Each port has its own role (visual 2.3)}
+Karachi saw 1,359 ships, half of them container ships. Port Qasim saw 990 with more bulk ships and tankers. Gwadar saw only 9. Tankers fit Port Qasim best and containers fit Karachi.
+\end{insight}
+
+\begin{insight}{8. Climate is a second, slower risk (visual 2.4)}
+Under the worst warming path Karachi's expected yearly damage rises from about 2.9 million dollars to 35 million and its downtime from under 1 day to about 3 days a year. Port Qasim rises from 12.7 to 28.6 million dollars. These are model results, not real losses.
+\end{insight}
+
+\begin{insight}{9. Oil price jumped, then calmed (visual 3.1)}
+In 2026 weeks with fewer ships through Hormuz had higher oil prices. The link is strong (r = $-0.71$ over 48 weeks). The price peaked at 138.21 dollars on 7 April 2026, about five weeks after the shock, then eased while traffic stayed low. Fuel buyers should protect themselves most in the first one or two months.
+\end{insight}
+
+\begin{insight}{10. Weather events are short, wars are long (visual 3.2)}
+The typical cyclone lasts 6 days and the typical flood 6.5 days. Political events and droughts last many months. Insurers should not use one recovery time for both.
+\end{insight}
+
+\begin{insight}{11. Wider does not mean longer (visual 3.3)}
+Events that touched more ports were not clearly longer. Of the 132 events, 44 listed no port and the widest touched 37. The widest ones are mostly storms that pass in days.
+\end{insight}
+
+\begin{insight}{12. Attacks were packed into the Strait (visual 3.4)}
+There were 213 incidents from 1 March to 26 November 2026. The Strait of Hormuz had 94 of them. Most were attacks (141) and most hit tankers (129). Insurance prices should change when the crisis phase changes, not on a single date.
+\end{insight}
+
+\section{Limits and what we learned}
+
+\begin{itemize}[leftmargin=1.2em]
+\item Satellite ship tracking is weak in a war zone. We flag these days and never call a low count zero.
+\item The 2025 baseline is a choice. With a baseline from January 2025 to February 2026 the fall is 92.8 percent, so the result holds.
+\item We show links, not proof of cause. The oil price also moved because of stock releases and demand.
+\item Climate numbers come from a model. Gwadar is not in that data.
+\item Our data stops on 27 November 2026. Anything later is not included.
+\end{itemize}
+
+\section{Conclusion}
+
+When Hormuz closed, Gulf traffic did not go around it. It simply stopped, and it stayed low for the rest of the year. The oil price shock passed in about two months but the shipping shock did not. Pakistan is very exposed because almost all of its sea trade passes through two ports that mainly handle fuel. Planners should plan for long closures, keep fuel stock and make sure Karachi and Port Qasim can cover for each other.
+
+\section*{Team contributions}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Member & Work \\
+\midrule
+Saneha Akhtar & Project lead. Built the Prep merge flow and its checks. Cleaned the ports and chokepoints data in Prep. Wrote the data, cleaning and conclusion parts of the report. Led the slides. \\
+Munazza & Cleaned the official port figures and the incident reports in Prep. Explored the Pakistan side of the data. Wrote and checked the insights and the stakeholder and task parts of the report. \\
+Fatima & Built the charts and the three dashboards in Tableau Desktop. Cleaned the oil price and event dates in Prep. Wrote the dashboard design part of the report. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{Sources}
+\begin{itemize}[leftmargin=1.2em]\small
+\item IMF PortWatch, Daily Ports and Chokepoints Data and Port Disruptions. \url{https://portwatch.imf.org}
+\item Federal Reserve Bank of St. Louis, Brent crude oil price (DCOILBRENTEU). \url{https://fred.stlouisfed.org}
+\item Joint Maritime Information Center and UKMTO advisory updates, 2026.
+\item Karachi Port Trust newsletters and Port Qasim Authority press figures.
+\item Our full decisions log, rule list and data dictionary are in the project folder.
+\end{itemize}
+
+\end{document}

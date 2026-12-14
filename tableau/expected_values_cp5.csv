@@ -1,0 +1,21 @@
+check,expected,unit
+"% change, Karachi, baseline Mean 2022-24, window Mar-freeze, all ship types",28.16,%
+"% change, Muhammad Bin Qasim, baseline Mean 2022-24, window Mar-freeze, all ship types",12.14,%
+"% change, Jebel Ali, baseline Mean 2022-24, window Mar-freeze, all ship types",-82.76,%
+"% change, Mina Al Ahmadi, baseline Mean 2022-24, window Mar-freeze, all ship types",-92.59,%
+"% change, El Sokhna, baseline Mean 2022-24, window Mar-freeze, all ship types",91.07,%
+"% change, Karachi, baseline 2025, window Mar-freeze, all ship types",55.71,%
+"% change, Muhammad Bin Qasim, baseline 2025, window Mar-freeze, all ship types",45.64,%
+"% change, Jebel Ali, baseline 2025, window Mar-freeze, all ship types",-84.23,%
+"% change, Mina Al Ahmadi, baseline 2025, window Mar-freeze, all ship types",-93.33,%
+"% change, El Sokhna, baseline 2025, window Mar-freeze, all ship types",40.17,%
+"% change, Karachi, baseline 2019, window Mar-freeze, all ship types",82.19,%
+"% change, Muhammad Bin Qasim, baseline 2019, window Mar-freeze, all ship types",31.91,%
+"% change, Jebel Ali, baseline 2019, window Mar-freeze, all ship types",-75.47,%
+"% change, Mina Al Ahmadi, baseline 2019, window Mar-freeze, all ship types",-93.98,%
+"% change, El Sokhna, baseline 2019, window Mar-freeze, all ship types",181.56,%
+"Control median % change, baseline Mean 2022-24, window Mar-freeze",-4.88,%
+"Control median % change, baseline 2025, window Mar-freeze",-5.28,%
+"Control median % change, baseline 2019, window Mar-freeze",-1.15,%
+"Hormuz mean transits per day, 2025",85.53,transits/day
+Brent peak (USD) on 2026-04-07,138.21,USD

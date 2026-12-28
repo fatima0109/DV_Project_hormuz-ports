@@ -1,5 +1,7 @@
 # Viva preparation, from zero
 
+> **Read first:** most of this file describes the earlier v2 design (three dashboards). The version being presented is the one in the slides: dashboards D0, D1 and D3 in `tableau/hormuz_ports_FINAL.twbx`, and D2 (Winners and losers) in `tableau/hormuz_D2_improved.twbx`. The baseline there is the **2022-24 average**, not 2025. Use Parts 4 and 5 (data and cleaning) as background only.
+
 Read in this order. Parts 1 to 3 are the story. Parts 4 to 7 are how it was built. Part 8 is practice.
 
 ## 1. The project in one minute (learn this by heart)
@@ -32,7 +34,7 @@ Where things are:
 - `data/raw` original downloads, never edited
 - `data/clean` cleaned outputs
 - `prep/*.tfl` the Prep flows
-- `tableau/hormuz_v2.twbx` **the dashboards to show**
+- `tableau/hormuz_ports_FINAL.twbx` and `tableau/hormuz_D2_improved.twbx` **the dashboards to show** (`hormuz_v2.twbx` is the earlier design)
 - `docs/05_decisions_log.md` every decision and who approved it
 
 ## 4. The data
@@ -159,7 +161,7 @@ For each, say: the question, the chart, why that chart, the answer.
 
 ## 11. Be careful in the viva
 
-- Show **`tableau/hormuz_v2.twbx`** (3 dashboards, 12 visuals). `hormuz_ports_FINAL.twbx` is an older, unfinished design with only four sheets (V5, V7, V8, V9), even though its name says FINAL.
+- Show **`tableau/hormuz_ports_FINAL.twbx`** (D0, D1, D3) and **`tableau/hormuz_D2_improved.twbx`** (D2). The demo notes below this line were written for the earlier v2 design.
 - The climate figures are model results. Never call them real losses.
 - Say "we found a link", not "this caused".
 - Examiners ask each person about their own work. Describe what **you** did, and agree with Munazza and Fatima beforehand who explains which part.

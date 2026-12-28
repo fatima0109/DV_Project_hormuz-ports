@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Port and Pakistan Exposure</title><style>
+body{font-family:Segoe UI,system-ui,sans-serif;background:#fff;color:#191919;max-width:1100px;margin:0 auto;padding:24px 16px;line-height:1.5}
+h1{font-size:1.6rem;margin:0 0 4px} h2{font-size:1.25rem;border-bottom:2px solid #e6e6e6;padding-bottom:4px;margin-top:36px}
+h3{font-size:1.05rem} a{color:#257de0} .muted{color:#666} nav a{margin-right:14px}
+img{max-width:100%;height:auto;border:1px solid #e6e6e6;border-radius:4px}
+figure{margin:18px 0} figcaption{color:#666;font-size:.88rem}
+.wrap{overflow-x:auto} table{border-collapse:collapse;font-size:.85rem;margin:6px 0}
+th,td{border-bottom:1px solid #e6e6e6;padding:4px 10px;text-align:left;vertical-align:top}
+.finding{border-left:4px solid #257de0;background:#f5f9fe;padding:8px 12px;margin:10px 0;border-radius:0 4px 4px 0}
+.finding .num{font-weight:600} .finding .cav{color:#666;font-size:.88rem}
+details{margin:8px 0} summary{cursor:pointer;font-weight:600}
+</style></head><body><nav><a href="EDA_overview.html">Overview</a><a href="EDA_member1_rerouting.html">Member 1: Rerouting</a><a href="EDA_member2_exposure.html">Member 2: Exposure</a><a href="EDA_member3_mechanics.html">Member 3: Mechanics</a></nav><h1>Port and Pakistan Exposure</h1><p class="muted">CS 366 project, Task 5 EDA, design v2. Data frozen at 27 Nov 2026. Built by scripts/X01_eda_v2.py; all numbers computed from project files.</p><p class="muted">AIS-based counts: Hormuz days after 28 Feb 2026 are flagged low_confidence (jamming, spoofing, dark ships); a low count is not proof of zero movement.</p><h2>Visual 2.1: Maritime import and export shares</h2><p>Data: ports database (2,071 ports). Important: the two share fields add up to 100 inside each country, so they are each PORT&#x27;s share of its country&#x27;s maritime trade, not a country&#x27;s dependence on the sea.</p><figure><img src="figs/m2_21_hist.png" alt="Very skewed: most ports carry a tiny share; a few single-port countries sit at 100%."><figcaption>Very skewed: most ports carry a tiny share; a few single-port countries sit at 100%.</figcaption></figure><figure><img src="figs/m2_21_scatter.png" alt="Dotted line: equal import and export share."><figcaption>Dotted line: equal import and export share.</figcaption></figure><p class="muted">Concentration of maritime trade in few ports, region.</p><div class="wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>country</th>
+      <th>ports</th>
+      <th>largest port, import %</th>
+      <th>largest port, export %</th>
+      <th>two largest ports, import %</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Iraq</td>
+      <td>3</td>
+      <td>99.9</td>
+      <td>99.9</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>Kuwait</td>
+      <td>4</td>
+      <td>85.3</td>
+      <td>75.5</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>Pakistan</td>
+      <td>3</td>
+      <td>53.6</td>
+      <td>71.8</td>
+      <td>99.6</td>
+    </tr>
+    <tr>
+      <td>Qatar</td>
+      <td>4</td>
+      <td>77.2</td>
+      <td>80.4</td>
+      <td>99.4</td>
+    </tr>
+    <tr>
+      <td>Oman</td>
+      <td>6</td>
+      <td>55.5</td>
+      <td>49.2</td>
+      <td>95.9</td>
+    </tr>
+    <tr>
+      <td>Bangladesh</td>
+      <td>5</td>
+      <td>90.6</td>
+      <td>82.7</td>
+      <td>95.2</td>
+    </tr>
+    <tr>
+      <td>Sri Lanka</td>
+      <td>4</td>
+      <td>82.9</td>
+      <td>93.6</td>
+      <td>93.6</td>
+    </tr>
+    <tr>
+      <td>United Arab Emirates</td>
+      <td>15</td>
+      <td>61.5</td>
+      <td>34.4</td>
+      <td>79.1</td>
+    </tr>
+    <tr>
+      <td>Iran</td>
+      <td>15</td>
+      <td>53.0</td>
+      <td>45.2</td>
+      <td>73.7</td>
+    </tr>
+    <tr>
+      <td>Saudi Arabia</td>
+      <td>18</td>
+      <td>45.8</td>
+      <td>41.4</td>
+      <td>64.6</td>
+    </tr>
+    <tr>
+      <td>India</td>
+      <td>37</td>
+      <td>17.5</td>
+      <td>22.6</td>
+      <td>27.4</td>
+    </tr>
+  </tbody>
+</table></div><div class="finding"><b>F12</b> (visual 2.1). Pakistan&#x27;s seaborne trade sits almost entirely in two neighbouring ports, Karachi and Port Qasim.<br><span class="num">imports 99.6%, exports 99.9% (Karachi 46/72, Qasim 54/28; Gwadar 0.42/0.08)</span><br><span class="cav">Caveat: PortWatch AIS-based estimate of shares; Gwadar is context only.</span></div><div class="finding"><b>F13</b> (visual 2.1). The two &#x27;share_country_maritime&#x27; fields are port shares within a country (they sum to 100 per country), so visual 2.1 must be titled that way, not &#x27;country dependence on maritime trade&#x27;.<br><span class="num">180 countries: sums between 99.96 and 100.05</span><br><span class="cav">Caveat: Design wording correction for the group; country-level dependence is not in our data.</span></div><h2>Visual 2.2: Treemap of dominant industries</h2><p>Data: ports database industry_top1/2/3 (HS sections) and the 70 project ports joined by zone. Fields are rankings (top 1, 2, 3), not values, so box size = number of ports.</p><figure><img src="figs/m2_22_treemap.png" alt="Smallest categories are unlabelled; see the table."><figcaption>Smallest categories are unlabelled; see the table.</figcaption></figure><p class="muted">Counts.</p><div class="wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>industry_top1</th>
+      <th>ports</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Mineral Products</td>
+      <td>1126</td>
+    </tr>
+    <tr>
+      <td>not reported</td>
+      <td>698</td>
+    </tr>
+    <tr>
+      <td>Vegetable Products</td>
+      <td>96</td>
+    </tr>
+    <tr>
+      <td>Wood &amp; Wood Products</td>
+      <td>66</td>
+    </tr>
+    <tr>
+      <td>Prepared Foodstuffs &amp; Beverages</td>
+      <td>39</td>
+    </tr>
+    <tr>
+      <td>Metals</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <td>Chemical &amp; Allied Industries</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <td>Animal &amp; Animal Products</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <td>Machinery &amp; Electrical Equipment</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>Vehicles &amp; Equipment</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>Textiles &amp; Footwear</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>Plastics, Rubber, Leather</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table></div><figure><img src="figs/m2_22_zone.png" alt="Corridor link: zones group the 70 project ports around Hormuz and the Red Sea."><figcaption>Corridor link: zones group the 70 project ports around Hormuz and the Red Sea.</figcaption></figure><div class="finding"><b>F14</b> (visual 2.2). &#x27;Mineral Products&#x27; (which includes fuels) is the top industry for most ports that report one.<br><span class="num">1126 of 1373 reporting ports (82%); 698 of 2,071 not reported</span><br><span class="cav">Caveat: Industry ranks are PortWatch estimates; one third of ports have none (show &#x27;not reported&#x27;).</span></div><div class="finding"><b>F15</b> (visual 2.2). Karachi and Port Qasim both list Mineral Products first and Vegetable Products second.<br><span class="num">Karachi: Mineral Products, Vegetable Products, Chemical &amp; Allied Industries; Qasim: Mineral Products, Vegetable Products, Metals</span><br><span class="cav">Caveat: Rank only; no tonnage or value behind it.</span></div><h2>Visual 2.3: Vessel-class profiles and daily port calls</h2><p>Data: ports database vessel counts, and daily port calls for 70 project ports.</p><figure><img src="figs/m2_23_profiles.png" alt="n = vessel_count_total in the ports database. Gwadar&#x27;s bar rests on 9 vessels."><figcaption>n = vessel_count_total in the ports database. Gwadar&#x27;s bar rests on 9 vessels.</figcaption></figure><p class="muted">Raw counts.</p><div class="wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>portname</th>
+      <th>vessel_count_total</th>
+      <th>tanker</th>
+      <th>container</th>
+      <th>dry bulk</th>
+      <th>general cargo</th>
+      <th>RoRo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Karachi</td>
+      <td>1359</td>
+      <td>313</td>
+      <td>681</td>
+      <td>270</td>
+      <td>75</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <td>Muhammad Bin Qasim</td>
+      <td>990</td>
+      <td>250</td>
+      <td>393</td>
+      <td>317</td>
+      <td>30</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Gwadar</td>
+      <td>9</td>
+      <td>0</td>
+      <td>4</td>
+      <td>5</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Jebel Ali</td>
+      <td>7734</td>
+      <td>1373</td>
+      <td>4495</td>
+      <td>464</td>
+      <td>939</td>
+      <td>463</td>
+    </tr>
+    <tr>
+      <td>Port of Sohar</td>
+      <td>1967</td>
+      <td>624</td>
+      <td>505</td>
+      <td>544</td>
+      <td>107</td>
+      <td>187</td>
+    </tr>
+    <tr>
+      <td>Salalah</td>
+      <td>1645</td>
+      <td>187</td>
+      <td>1036</td>
+      <td>321</td>
+      <td>89</td>
+      <td>12</td>
+    </tr>
+    <tr>
+      <td>Fujairah</td>
+      <td>3462</td>
+      <td>3165</td>
+      <td>8</td>
+      <td>267</td>
+      <td>22</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Mundra</td>
+      <td>2815</td>
+      <td>214</td>
+      <td>1995</td>
+      <td>450</td>
+      <td>95</td>
+      <td>61</td>
+    </tr>
+    <tr>
+      <td>Mumbai-Jawaharlal Nehru (Nhava Sheva)</td>
+      <td>6559</td>
+      <td>1502</td>
+      <td>2071</td>
+      <td>1067</td>
+      <td>1818</td>
+      <td>101</td>
+    </tr>
+  </tbody>
+</table></div><div class="finding"><b>F16</b> (visual 2.3). Karachi is mainly a container port; Port Qasim carries relatively more dry bulk.<br><span class="num">container share Karachi 50% vs Qasim 40%; dry bulk 20% vs 32%</span><br><span class="cav">Caveat: Ports-database counts, a static profile, not the crisis period.</span></div><div class="finding"><b>F17</b> (visual 2.3). Gwadar has almost no recorded traffic, so it can only be context.<br><span class="num">9 vessels in the ports database vs 1,359 at Karachi</span><br><span class="cav">Caveat: Raw counts only (decision Q-E-23); no percentages or growth rates for Gwadar.</span></div><figure><img src="figs/m2_23_pk_series.png" alt="2024 onward. Shading = crisis phases."><figcaption>2024 onward. Shading = crisis phases.</figcaption></figure><div class="finding"><b>F18</b> (visual 2.3). Karachi and Port Qasim received more ship calls after the Hormuz shock, not fewer.<br><span class="num">Karachi: 3.0 -&gt; 5.0/day (+63%); Muhammad Bin Qasim: 2.2 -&gt; 3.2/day (+47%)</span><br><span class="cav">Caveat: Against the longer 2019 - Feb 2025 mean the rise is smaller (Karachi +30%; Muhammad Bin Qasim +14%). AIS counts; no causal claim.</span></div><div class="finding"><b>F19</b> (visual 2.3). The Pakistani rise starts about two months after the shock (May 2026), not on 28 February.<br><span class="num">Karachi calls/day: Mar-Apr 2026 2.9, May-Nov 2026 5.5</span><br><span class="cav">Caveat: Timing coincides with the blockade phase; transhipment is a hypothesis to test, not shown by these counts.</span></div><figure><img src="figs/m2_23_map.png" alt="Red = fall, blue = rise. Region only; context-only ports left out."><figcaption>Red = fall, blue = rise. Region only; context-only ports left out.</figcaption></figure><figure><img src="figs/m2_23_zone.png" alt="One point / observation per port. Z1 = inside Gulf; Z2 = Gulf of Oman / Arabian coast; Z3 = Pakistan; Z4 = India west; Z5 = Red Sea / Aden; Z6 = control hubs"><figcaption>One point / observation per port. Z1 = inside Gulf; Z2 = Gulf of Oman / Arabian coast; Z3 = Pakistan; Z4 = India west; Z5 = Red Sea / Aden; Z6 = control hubs</figcaption></figure><p class="muted">Zone comparison.</p><div class="wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>zone</th>
+      <th>ports</th>
+      <th>median port change %</th>
+      <th>calls/day before</th>
+      <th>calls/day after</th>
+      <th>zone total change %</th>
+      <th>% of post-shock port-days low_confidence</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Z1 inside Gulf</td>
+      <td>26</td>
+      <td>-63.2</td>
+      <td>120.6</td>
+      <td>40.0</td>
+      <td>-66.8</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <td>Z2 Gulf of Oman / Arabian coast</td>
+      <td>4</td>
+      <td>-1.5</td>
+      <td>22.2</td>
+      <td>16.8</td>
+      <td>-24.2</td>
+      <td>75.5</td>
+    </tr>
+    <tr>
+      <td>Z3 Pakistan</td>
+      <td>2</td>
+      <td>55.1</td>
+      <td>5.2</td>
+      <td>8.1</td>
+      <td>56.4</td>
+      <td>1.1</td>
+    </tr>
+    <tr>
+      <td>Z4 India west</td>
+      <td>12</td>
+      <td>28.5</td>
+      <td>45.3</td>
+      <td>63.9</td>
+      <td>40.8</td>
+      <td>2.6</td>
+    </tr>
+    <tr>
+      <td>Z5 Red Sea / Aden</td>
+      <td>11</td>
+      <td>-7.8</td>
+      <td>27.9</td>
+      <td>26.4</td>
+      <td>-5.5</td>
+      <td>3.1</td>
+    </tr>
+    <tr>
+      <td>Z6 control hubs</td>
+      <td>13</td>
+      <td>-3.4</td>
+      <td>318.5</td>
+      <td>309.9</td>
+      <td>-2.7</td>
+      <td>0.2</td>
+    </tr>
+  </tbody>
+</table></div><div class="finding"><b>F20</b> (visual 2.3). Ports inside the Gulf lost the most calls after 28 Feb 2026.<br><span class="num">Z1 total -67%, median port -63%; Jebel Ali -84%</span><br><span class="cav">Caveat: 100% of post-shock Z1 port-days are low_confidence: size of fall is uncertain.</span></div><div class="finding"><b>F21</b> (visual 2.3). Pakistan and west-India ports gained calls while Red Sea and control hubs changed little.<br><span class="num">zone totals: Z3 +56%, Z4 +41%, Z5 -5%, Z6 -3%</span><br><span class="cav">Caveat: Zone totals; Z3 = Karachi and Port Qasim (Gwadar excluded). Port calls are not cargo volume.</span></div><h2>Visual 2.4: Climate risk: annual asset damage vs downtime days</h2><p>Data: climate scenarios (RAW PARSE: filtered to &#x27;All hazards total&#x27;, measure pivoted to two columns, damage in USD million). Units are never summed across measures.</p><figure><img src="figs/m2_24_hist.png" alt="Both measures are strongly right-skewed, so log axes are needed."><figcaption>Both measures are strongly right-skewed, so log axes are needed.</figcaption></figure><figure><img src="figs/m2_24_scatter.png" alt="1,285 ports with both values above zero. Gwadar is not in the climate data."><figcaption>1,285 ports with both values above zero. Gwadar is not in the climate data.</figcaption></figure><figure><img src="figs/m2_24_scenarios.png" alt="Four scenarios for the two Pakistani ports."><figcaption>Four scenarios for the two Pakistani ports.</figcaption></figure><p class="muted">Present scenario by hazard. A missing row means the hazard is not modelled (not zero).</p><div class="wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>portid</th>
+      <th>hazard</th>
+      <th>measure</th>
+      <th>Karachi</th>
+      <th>Port Qasim</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th></th>
+      <td>Coastal flooding</td>
+      <td>damage (USD m/yr)</td>
+      <td>1.165</td>
+      <td>0.635</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Fluvial flooding</td>
+      <td>damage (USD m/yr)</td>
+      <td>0.480</td>
+      <td>1.316</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Fluvial flooding</td>
+      <td>downtime (days/yr)</td>
+      <td>0.073</td>
+      <td>0.011</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Pluvial flooding</td>
+      <td>damage (USD m/yr)</td>
+      <td>0.525</td>
+      <td>0.008</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Pluvial flooding</td>
+      <td>downtime (days/yr)</td>
+      <td>0.299</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Tropical cyclone</td>
+      <td>damage (USD m/yr)</td>
+      <td>0.764</td>
+      <td>10.714</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Tropical cyclone</td>
+      <td>downtime (days/yr)</td>
+      <td>0.427</td>
+      <td>0.583</td>
+    </tr>
+  </tbody>
+</table></div><figure><img src="figs/m2_24_map.png" alt="Darker = more downtime days per year."><figcaption>Darker = more downtime days per year.</figcaption></figure><div class="finding"><b>F22</b> (visual 2.4). Port Qasim carries the larger present-day expected asset damage; Karachi the longer downtime.<br><span class="num">damage USD 12.7m vs 2.9m per year; downtime 0.80 vs 0.59 days; damage percentile Qasim 92, Karachi 71; downtime percentile Karachi 55</span><br><span class="cav">Caveat: Modelled expected annual values, not observed losses. Climate file spells it &#x27;Muhamamad Bin Qasim&#x27; (join on port id).</span></div><div class="finding"><b>F23</b> (visual 2.4). Under the highest-emissions scenario (RCP8.5) Karachi&#x27;s expected downtime and damage rise sharply.<br><span class="num">downtime 0.80 -&gt; 3.05 days/yr; damage 2.9 -&gt; 35.1 USD m/yr</span><br><span class="cav">Caveat: Damage also rises under RCP2.6 and RCP4.5, but downtime jumps only under RCP8.5. Model output with no time stamp or uncertainty range in this file.</span></div></body></html>

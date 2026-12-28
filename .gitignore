@@ -4,3 +4,7 @@ data/interim/
 __pycache__/
 *.hyper
 !data/**/.gitkeep
+
+hyperd.log
+~*.twbr
+prep/local/

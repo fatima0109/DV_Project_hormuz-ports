@@ -94,5 +94,21 @@ Six sources: PortWatch ports, PortWatch chokepoints, the PortWatch ports databas
 
 ---
 
+## S-F · Design v2 additions (downloaded 8 Dec 2026, Lane F)
+
+Added for the design in `06_design_v2_chokepoint_shocks.md`. Script `scripts/F01_download_new_sources.py`; profile `scripts/F02_quick_profile.py`. Corrections to the design doc and proposed cleaning rules R-F1…R-F12 are in `06_…md` §3–§4.
+
+| Item | Detail |
+|---|---|
+| PortWatch disruptions | `portwatch_disruptions_database` → `data/raw/portwatch/disruptions_raw.csv`, **132 events** (TC 72, EQ 32, FL 14, OT 5, DR 4, WF 3, VO 2; 131 RED, 1 ORANGE), 2018-10-21 → 2026-08-14. `affectedports` holds 1–37 ids separated by `; `. Hormuz = `10000004` "HORMUZ-26", from 2026-03-01, no end date. No Pakistani port is listed |
+| PortWatch disruptions with ports | `disruptions_with_ports` → `disruption_ports_raw.csv`, **490 rows** (88 events × 284 ports), with `distance_km` |
+| PortWatch climate scenarios | `climate_scenarios_climate_risk` → `climate_scenarios_raw.csv`, **41,025 rows**, 1,332 ports, long format: scenario (Present, RCP2.6, RCP4.5, RCP8.5) × measure (asset damage, USD/yr; downtime, days/yr) × 7 hazards. Karachi and Port Qasim present; **Gwadar absent** |
+| straits.live oil | `data/raw/straits_live/oil.csv`, 3,687 snapshots (up to 24/day), **5 May → 8 Dec 2026**, Brent + WTI; `brent_symbol` = futures contract or empty (1,539). No `brent_basis` column |
+| straits.live events | `data/raw/straits_live/events.csv`, **52 headlines, 7–8 Dec 2026 only** (rolling feed), no coordinates |
+| Ports database (static) | Already downloaded by Lane E: `data/interim/ports_db.csv`, 2,071 ports with `industry_top1/2/3` (698 empty) and `share_country_maritime_import/export` |
+| Owner | Lane F (agent); human owners per D-13b |
+
+---
+
 ## Attribute count (Task 2: "8–10 meaningful attributes")
 The merged daily table alone has date, port, country, zone, lat, lon, 5 ship-type call counts, total calls, import tonnes, export tonnes, Brent price, daily incident count, distance to Hormuz, crisis phase, plus derived fields: **20+ meaningful attributes**.

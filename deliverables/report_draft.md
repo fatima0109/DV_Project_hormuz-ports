@@ -61,8 +61,8 @@ About ten charts from `reports/eda/EDA_S1–S3.html`, recreated in Tableau for t
 - Pakistan: Karachi vs its own history (E3.1); baseline sensitivity (E3.3); AIS vs official (E3.5).
 
 ## 7. Dashboard and insights (requirement f)
-Dashboards: D0 Overview (Figure: deliverables/figures/D0_Overview.png), D1 The Hormuz shock, V1–V4 (D1_Hormuz_shock.png), D2 Winners and losers, V5–V8, map acts as a filter, baseline and metric parameters (D2_Winners_losers.png), D3 Pakistan, V9–V12 (D3_Pakistan.png). All exported from tableau/hormuz_ports_FINAL.twbx with default settings.
-What–why–how per visual: from `docs/phases/phase5_dashboard.md` §1 (V1 line, V2 multi-line on a common scale, V3 connected scatter, V4 symbol map, V5 diverging-colour map, V6 sorted bars, V7 scatter with trend, V8 box plots, V9 index line with reference at 100, V10 100% bars, V11 dot plot with zero line, V12 ratio over time).
+Dashboards: D0 Overview (Figure: deliverables/figures/D0_Overview.png), D1 The Hormuz shock, V1–V4 with 5 KPI cards, ship type box and phase box (D1_Hormuz_shock.png), D2 Winners and losers, V5–V8, map acts as a filter, baseline and metric parameters (D2_Winners_losers.png), D3 Pakistan, V9–V12 (D3_Pakistan.png). All exported from tableau/hormuz_ports_FINAL.twbx with default settings.
+What–why–how per visual: from `docs/phases/phase5_dashboard.md` §1 (V1 line, V2 multi-line on a common scale, V3 Brent price line on the same dates as V1, V4 stacked bars by sea area, V5 diverging-colour map, V6 sorted bars, V7 scatter with trend, V8 box plots, V9 index line with reference at 100, V10 100% bars, V11 dot plot with zero line, V12 ratio over time).
 Insights: the 12 cards in `deliverables/insights.md`, each with a screenshot of the visual in the stated state.
 
 ## 8. Limitations and reflection

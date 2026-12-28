@@ -39,7 +39,7 @@ Type: Pattern      Visual: V4 (D1)
 Evidence: of 213 incidents, 94 in the Strait of Hormuz, 38 Arabian Gulf, 29 Red Sea/Gulf of Aden, 26 Gulf of Oman.
 Possible causes: the strait is the narrowest point that all traffic must pass.
 Implication for insurers: risk is concentrated at the chokepoint.
-Caveat: 186 incidents only have a zone point (not an exact position) and 20 none; the map shows zones, not exact locations.
+Caveat: 186 incidents only have a zone point (not an exact position) and 20 none; the chart shows sea areas, not exact locations.
 Checked by: Q_insights_cp6.py — partly supports H5 (Strait yes; the Gulf of Oman had fewer than the Gulf).
 
 ### I-6 · Ports inside the Gulf lost most: median −65%, every baseline
